@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.smarthome.model;
 
-public class SportsEquipment extends Appliance{
-    private String currentState;
+public abstract class SportsEquipment extends Appliance{
+    protected String currentState;
+    public abstract void startExercise();
 }
