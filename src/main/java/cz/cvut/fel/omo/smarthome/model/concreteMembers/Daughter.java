@@ -7,13 +7,10 @@ import cz.cvut.fel.omo.smarthome.model.observer.Subject;
 import java.util.List;
 
 public class Daughter extends HouseHoldMember implements Observer {
-    protected Daughter( List<Event> handledEvents) {
-        super( handledEvents);
-    }
 
-    @Override
-    protected void reactToEvent(Event event) {
 
+    protected Daughter(String name, int age) {
+        super(name, age);
     }
 
     @Override
