@@ -1,12 +1,19 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.observer.Subject;
 
 import java.util.List;
 
-public class Daughter extends HouseHoldMemberActions {
-    protected Daughter(List<Appliance> allowedAppliances, List<Event> handledEvents, List<Event> canHandleEvents, List<Event> canGenerateEvents) {
-        super(allowedAppliances, handledEvents, canHandleEvents, canGenerateEvents);
+public class Daughter extends HouseHoldMember implements Observer {
+    protected Daughter( List<Event> handledEvents) {
+        super( handledEvents);
+    }
+
+    @Override
+    protected void reactToEvent(Event event) {
+
     }
 
     @Override
@@ -42,4 +49,13 @@ public class Daughter extends HouseHoldMemberActions {
         // Implementation of saving the hamster
     }
 
+    @Override
+    public void update(Subject subject) {
+
+    }
+
+    @Override
+    public void update(Event event) {
+
+    }
 }

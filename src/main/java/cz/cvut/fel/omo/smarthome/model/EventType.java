@@ -1,7 +1,10 @@
 package cz.cvut.fel.omo.smarthome.model;
 
 public enum EventType {
-    USE_APPLIANCE,
-    REPAIR_APPLIANCE,
-    NOT_APPLIANCE_USE
+    FRIDGE_EMPTY,
+    FIRE_ALARM,
+    PIPELEAK,
+    FRIDGE_LOW_STOCK,
+    TIME_TO_COOK
+
 }

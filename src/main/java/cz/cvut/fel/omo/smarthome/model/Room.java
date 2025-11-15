@@ -9,10 +9,10 @@ public class Room implements InfoAboutRoom{
     private List<Sensor> sensors;
     private List<Appliance> appliances;
     private List<SportsEquipment> sportsEquipment;
-    private List<HouseHoldMemberActions> householdMembers;
+    private List<HouseHoldMember> householdMembers;
 
     @Override
-    public List<HouseHoldMemberActions> getMembers() {
+    public List<HouseHoldMember> getMembers() {
         return List.of();
     }
 

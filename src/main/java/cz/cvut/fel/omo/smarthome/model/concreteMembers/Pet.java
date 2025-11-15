@@ -1,13 +1,16 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.observer.Subject;
 
 import java.util.List;
 
-public class Pet extends HouseHoldMemberActions {
+public class Pet extends HouseHoldMember implements Observer {
 
-    protected Pet(List<Appliance> allowedAppliances, List<Event> handledEvents, List<Event> canHandleEvents, List<Event> canGenerateEvents) {
-        super(allowedAppliances, handledEvents, canHandleEvents, canGenerateEvents);
+
+    protected Pet(String name, int age) {
+        super(name, age);
     }
 
     @Override
@@ -32,6 +35,17 @@ public class Pet extends HouseHoldMemberActions {
 
     @Override
     public void moveToRoom(Room room) {
+
+    }
+
+    public void eat(){
+
+    }
+
+
+
+    @Override
+    public void update(Event event) {
 
     }
 }

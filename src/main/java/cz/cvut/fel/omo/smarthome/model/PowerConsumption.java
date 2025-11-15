@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.smarthome;
+package cz.cvut.fel.omo.smarthome.model;
 
 public interface PowerConsumption {
     int getPowerConsumption();

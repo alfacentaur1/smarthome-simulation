@@ -1,14 +1,22 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.observer.Subject;
 
 import java.util.List;
 
-public class Dad extends HouseHoldMemberActions {
+public class Dad extends HouseHoldMember implements Observer {
 
-    protected Dad(List<Appliance> allowedAppliances, List<Event> handledEvents, List<Event> canHandleEvents, List<Event> canGenerateEvents) {
-        super(allowedAppliances, handledEvents, canHandleEvents, canGenerateEvents);
+
+    protected Dad(String name, int age) {
+        super(name, age);
     }
+
+    @Override
+    public void update(Subject subject) {
+        // Implementation of update method
+        }
 
     @Override
     public void generateEvent() {
@@ -42,4 +50,9 @@ public class Dad extends HouseHoldMemberActions {
 
     public void closeMainWaterValve(){}
 
+
+    @Override
+    public void update(Event event) {
+
+    }
 }

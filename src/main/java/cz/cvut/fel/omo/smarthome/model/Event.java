@@ -7,4 +7,16 @@ public class Event {
     private int priority;
     private EventType eventType;
 
+    public Event(String name, Room room, int priority, EventType eventType) {
+        this.name = name;
+        this.handled = false;
+        this.room = room;
+        this.priority = priority;
+        this.eventType = eventType;
+    }
+
+    public EventType getEventType() {
+        return eventType;
+    }
+
 }

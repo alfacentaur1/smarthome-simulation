@@ -1,12 +1,16 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.observer.Subject;
 
 import java.util.List;
 
-public class Granny extends HouseHoldMemberActions {
-    protected Granny(List<Appliance> allowedAppliances, List<Event> handledEvents, List<Event> canHandleEvents, List<Event> canGenerateEvents) {
-        super(allowedAppliances, handledEvents, canHandleEvents, canGenerateEvents);
+public class Granny extends HouseHoldMember implements Observer {
+
+
+    protected Granny(String name, int age) {
+        super(name, age);
     }
 
     @Override
@@ -38,4 +42,9 @@ public class Granny extends HouseHoldMemberActions {
 
     }
 
+
+    @Override
+    public void update(Event event) {
+
+    }
 }

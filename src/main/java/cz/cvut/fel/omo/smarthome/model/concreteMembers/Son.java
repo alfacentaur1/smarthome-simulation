@@ -1,12 +1,29 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.observer.Subject;
 
 import java.util.List;
+import java.util.function.Consumer;
 
-public class Son extends HouseHoldMemberActions {
-    protected Son(List<Appliance> allowedAppliances, List<Event> handledEvents, List<Event> canHandleEvents, List<Event> canGenerateEvents) {
-        super(allowedAppliances, handledEvents, canHandleEvents, canGenerateEvents);
+public class Son extends HouseHoldMember {
+    protected Son( List<Event> handledEvents) {
+        super( handledEvents);
+    }
+
+    @Override
+    protected void reactToEvent(Event event) {
+        // Najdi v mapě správnou reakci...
+        Consumer<Event> handler = eventHandlers.get(event.getType());
+
+        if (handler != null) {
+            // ...a pokud existuje, spusť ji.
+            handler.accept(event);
+        } else {
+            // Event, na který syn nereaguje (třeba APPLIANCE_BROKEN), ignoruje.
+            System.out.println("SYN: Ignoruju event " + event.getType());
+        }
     }
 
     @Override
@@ -37,4 +54,5 @@ public class Son extends HouseHoldMemberActions {
     public void turnOffAlarm(){
 
     }
+
 }
