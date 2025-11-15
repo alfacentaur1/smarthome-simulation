@@ -3,10 +3,7 @@ package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Subject;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Queue;
+import java.util.*;
 
 public abstract class HouseHoldMember implements MemberActions {
 
@@ -18,6 +15,7 @@ public abstract class HouseHoldMember implements MemberActions {
 //    private final List<Event> canGenerateEvents;
     protected boolean isInAction = false;
     protected Queue<Event> queueOfEvents;
+    protected Queue<Event> todoList = new PriorityQueue<>();
 
 
 

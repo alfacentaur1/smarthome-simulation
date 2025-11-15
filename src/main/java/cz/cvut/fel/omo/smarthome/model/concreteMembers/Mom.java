@@ -3,14 +3,10 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Queue;
+import java.util.*;
 
 public class Mom extends HouseHoldMember implements Observer {
 
-    protected Queue<Event> todoList; // Holds tasks when Mom is busy
 
     protected Mom(String name, int age) {
         super(name, age);
@@ -75,7 +71,7 @@ public class Mom extends HouseHoldMember implements Observer {
      */
     public void updateSimulationTick() {
         if (!isInAction && !todoList.isEmpty()) {
-            Event eventToProcess = todoList.poll(); // Get the oldest task
+            Event eventToProcess = todoList.poll(); //biggest prio task
             System.out.println("MOM: Processing old task from queue: " + eventToProcess.getEventType());
 
             this.isInAction = true;

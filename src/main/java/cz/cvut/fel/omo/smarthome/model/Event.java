@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.smarthome.model;
 
-public class Event {
+public class Event implements Comparable<Event> {
     private String name;
     private boolean handled;
     private Room room;
@@ -19,4 +19,12 @@ public class Event {
         return eventType;
     }
 
+    public int getPriority() {
+        return priority;
+    }
+
+    @Override
+    public int compareTo(Event other) {
+        return Integer.compare(this.priority, other.priority);
+    }
 }
