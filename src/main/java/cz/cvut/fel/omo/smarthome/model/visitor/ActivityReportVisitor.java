@@ -29,14 +29,7 @@ public class ActivityReportVisitor implements ReportVisitor {
         eventsByHandler.put(member.getName(), new ArrayList<>(member.getHandledEvents()));
     }
 
-    /**
-     * extract it to this method, so we can use inline visit
-     * in events by handler map, we store the name of the member/appliance as key
-     * and the list of events they handled as value
-     **/
-    private void collectEvents(Appliance appliance) {
-        eventsByHandler.put(appliance.getName(), new ArrayList<>(appliance.getHandledEvents()));
-    }
+
 
     @Override public void visit(Mom mom) { collectEvents(mom); }
     @Override public void visit(Dad dad) { collectEvents(dad); }
@@ -46,16 +39,16 @@ public class ActivityReportVisitor implements ReportVisitor {
     @Override public void visit(Pet pet) { collectEvents(pet); }
 
 
-    @Override public void visit(HeatingSystem heater) { collectEvents(heater); }
-    @Override public void visit(Fridge fridge) { collectEvents(fridge); }
-    @Override public void visit(AlarmSystem alarm) { collectEvents(alarm); }
-    @Override public void visit(Blinds blinds) { collectEvents(blinds); }
-    @Override public void visit(CoffeeMachine coffee) { collectEvents(coffee); }
-    @Override public void visit(Door door) { collectEvents(door); }
-    @Override public void visit(LightningSystem lights) { collectEvents(lights); }
-    @Override public void visit(PetFeeder feeder) { collectEvents(feeder); }
-    @Override public void visit(Ventilation ventilation) { collectEvents(ventilation); }
-    @Override public void visit(WateringSystem watering) { collectEvents(watering); }
+    @Override public void visit(HeatingSystem heater) {}
+    @Override public void visit(Fridge fridge) { }
+    @Override public void visit(AlarmSystem alarm) {}
+    @Override public void visit(Blinds blinds) {}
+    @Override public void visit(CoffeeMachine coffee) {}
+    @Override public void visit(Door door) {}
+    @Override public void visit(LightningSystem lights) {}
+    @Override public void visit(PetFeeder feeder) { }
+    @Override public void visit(Ventilation ventilation) {}
+    @Override public void visit(WateringSystem watering) {}
 
     /**
      * Generates and prints the activity report
@@ -64,15 +57,16 @@ public class ActivityReportVisitor implements ReportVisitor {
     @Override
     public void getReport(){
         System.out.println("=== Activity Report ===");
-        for (String handlerName : eventsByHandler.keySet() ) {
+        for(String handlerName : eventsByHandler.keySet()){
             System.out.println("Handler: " + handlerName);
-            List<Event> events = eventsByHandler.get(handlerName);
-            if (events.isEmpty()) {
-                System.out.println("  No events handled.");
-            } else {
-                for (Event event : events) {
-                    System.out.println("  Handled Event: " + event.getEventType());
-                }
+            List<Event> handledEvents = eventsByHandler.get(handlerName);
+            Map<EventType, Integer> eventCount = new HashMap<>();
+            for(Event event : handledEvents){
+                eventCount.put(event.getEventType(),
+                        eventCount.getOrDefault(event.getEventType(), 0) + 1);
+            }
+            for(EventType eventType : eventCount.keySet()){
+                System.out.println("  Event: " + eventType + " - Count: " + eventCount.get(eventType));
             }
         }
     }
