@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model;
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 import cz.cvut.fel.omo.smarthome.model.state.ApplianceOffState;
 import cz.cvut.fel.omo.smarthome.model.state.ApplianceState;
+import cz.cvut.fel.omo.smarthome.model.strategy.ElectricityPricingStrategy;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import lombok.Getter;
@@ -81,8 +82,15 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
     @Override
     public abstract void accept(ReportVisitor visitor);
 
+    public double getConsumptionCost(ElectricityPricingStrategy strategy) {
+        if (strategy != null) {
+            return totalEnergyConsumed * strategy.calculateElectricityPrice();
+        }
+        return 0;
+    }
+
     @Override
-    public int getPowerConsumption() { return powerConsumption; }
+    public int getPowerConsumption() {return powerConsumption; }
 
     public void updatePowerAndLifetimeUsage() {
         this.totalEnergyConsumed += powerConsumption;

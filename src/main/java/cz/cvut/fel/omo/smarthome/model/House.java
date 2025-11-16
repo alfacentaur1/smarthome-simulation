@@ -1,6 +1,9 @@
 package cz.cvut.fel.omo.smarthome.model;
 
+import cz.cvut.fel.omo.smarthome.model.strategy.ElectricityPricingStrategy;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +18,11 @@ public class House {
     private List<HouseHoldMember> members = new ArrayList<>();
     private List<Appliance> appliances = new ArrayList<>();
     private List<Sensor> sensors = new ArrayList<>();
+
+    //strategy
+    @Setter
+    @Getter
+    private ElectricityPricingStrategy pricingStrategy;
 
     public House(String name) {
     }
@@ -49,4 +57,18 @@ public class House {
         return Optional.empty();
 
     }
+
+public double calculateTotalConsumptionCost() {
+    double totalConsumption = appliances.stream()
+            .mapToDouble(Appliance::getTotalEnergyConsumed)
+            .sum();
+
+    if (pricingStrategy != null) {
+        return totalConsumption * pricingStrategy.calculateElectricityPrice();
+    }
+
+    //default is 0 if no pricing strategy
+    return 0;
 }
+}
+
