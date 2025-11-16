@@ -4,8 +4,12 @@ import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+
+import static java.util.Optional.empty;
 
 public class House {
+    private static House instance;
     private String name;
     private List<Room> rooms = new ArrayList<>();
     private List<HouseHoldMember> members = new ArrayList<>();
@@ -14,6 +18,8 @@ public class House {
 
     public House(String name) {
     }
+
+
     public void addRoom(Room room) { this.rooms.add(room); }
     public void addMember(HouseHoldMember member) { this.members.add(member); }
     public void addAppliance(Appliance appliance) { this.appliances.add(appliance); }
@@ -32,5 +38,15 @@ public class House {
         for(Appliance appliance : appliances){
             appliance.accept(visitor);
         }
+    }
+
+    public Optional<Room> getGarden() {
+        for (Room room : rooms) {
+            if (room.getName().equals("Garden")) {
+                return Optional.of(room);
+            }
+        }
+        return Optional.empty();
+
     }
 }

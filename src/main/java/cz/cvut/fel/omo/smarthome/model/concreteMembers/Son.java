@@ -26,11 +26,22 @@ public class Son extends HouseHoldMember {
                 actionSuccess = this.playOnComputer();
                 break;
 
+            case FIRE_ALARM:
+                this.moveToRoom(event.getItemToUse().get().getRoom());
+                actionSuccess = true;
+                break;
+
+            case BURGLAR_ALARM:
+                this.moveToRoom(event.getItemToUse().get().getRoom());
+                actionSuccess = true;
+                break;
+
             default:
                 System.out.println("    SON: Ignoring event: " + event.getEventType());
                 actionSuccess = true;
                 break;
         }
+
 
         if (actionSuccess) {
             handledEvents.add(event);
@@ -56,6 +67,11 @@ public class Son extends HouseHoldMember {
 
     private boolean playOnComputer() {
         System.out.println("    ...Son is playing on the computer...");
+        return true;
+    }
+    private boolean runToGarden(Room room){
+        this.moveToRoom(room);
+        System.out.println("    ...Son is running to the garden...");
         return true;
     }
 

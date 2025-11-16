@@ -37,6 +37,10 @@ public class Pet extends HouseHoldMember {
                 actionSuccess = this.panic();
                 break;
 
+            case BURGLAR_ALARM:
+                this.moveToRoom(event.getItemToUse().get().getRoom());
+                break;
+
             default:
                 System.out.println("    PET (" + getName() + "): Unknown event.");
                 return;
@@ -69,11 +73,17 @@ public class Pet extends HouseHoldMember {
             System.out.println("    ...Pet has no food to eat...");
             return false;
         }
-        
+
     }
 
     private boolean panic(){
         System.out.println("    ...Pet is running around panicked...");
+        return true;
+    }
+
+    private boolean runToGarden(Room room){
+        this.moveToRoom(room);
+        System.out.println("    ...Pet is running to the garden to escape the burglar...");
         return true;
     }
 

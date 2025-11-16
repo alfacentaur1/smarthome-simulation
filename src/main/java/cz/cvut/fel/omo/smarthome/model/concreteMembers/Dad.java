@@ -44,6 +44,15 @@ public class Dad extends HouseHoldMember {
                     actionSuccess = this.drinkCoffee((Appliance) itemOpt.get());
                 }
                 break;
+            case FIRE_ALARM:
+                this.moveToRoom(event.getItemToUse().get().getRoom());
+                actionSuccess = true;
+                break;
+
+            case BURGLAR_ALARM:
+                this.moveToRoom(event.getItemToUse().get().getRoom());
+                actionSuccess = true;
+                break;
 
             default:
                 System.out.println("    DAD: Ignoring event: " + event.getEventType());
@@ -98,6 +107,11 @@ public class Dad extends HouseHoldMember {
         System.out.println("    ...Dad is drinking coffee...");
 
         coffeeMachine.setInUse(false); // Free the machine
+        return true;
+    }
+    private boolean runToGarden(Room room){
+        this.moveToRoom(room);
+        System.out.println("    ...DAD is running to the garden...");
         return true;
     }
 

@@ -1,5 +1,5 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
-
+import cz.cvut.fel.omo.smarthome.model.House;
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
@@ -34,12 +34,20 @@ public class Mom extends HouseHoldMember {
                 actionSuccess = this.addItemsToShoppingList();
                 break;
 
-            case FIRE_ALARM:
-                actionSuccess = this.callFirefighters();
-                break;
 
             case TIME_TO_COOK:
                 actionSuccess = this.startCooking();
+                break;
+
+            case FIRE_ALARM:
+                actionSuccess = this.callFirefighters();
+                this.moveToRoom(event.getItemToUse().get().getRoom());
+                actionSuccess = true;
+                break;
+
+            case BURGLAR_ALARM:
+                this.moveToRoom(event.getItemToUse().get().getRoom());
+                actionSuccess = true;
                 break;
 
             default:
@@ -81,6 +89,12 @@ public class Mom extends HouseHoldMember {
 
     private boolean startCooking() {
         System.out.println("    ...Mom is starting to cook dinner...");
+        return true;
+    }
+
+    private boolean runToGarden(Room room){
+        this.moveToRoom(room);
+        System.out.println("    ...Mom is running to the garden...");
         return true;
     }
 

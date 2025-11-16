@@ -36,6 +36,16 @@ public class Granny extends HouseHoldMember {
                 actionSuccess = this.startKnitting();
                 break;
 
+            case FIRE_ALARM:
+                this.moveToRoom(event.getItemToUse().get().getRoom());
+                actionSuccess = true;
+                break;
+
+            case BURGLAR_ALARM:
+                this.moveToRoom(event.getItemToUse().get().getRoom());
+                actionSuccess = true;
+                break;
+
             default:
                 System.out.println("    GRANNY: Ignoring event: " + event.getEventType());
                 return;
@@ -72,6 +82,11 @@ public class Granny extends HouseHoldMember {
 
     private boolean startKnitting() {
         System.out.println("    ...Granny is starting to knit...");
+        return true;
+    }
+    private boolean runToGarden(Room room){
+        this.moveToRoom(room);
+        System.out.println("    ...GRANNY is running to the garden...");
         return true;
     }
 
