@@ -19,7 +19,7 @@ public class Ventilation extends Appliance {
 
         switch (event.getEventType()) {
 
-            case HIGH_HUMIDITY_DETECTED:
+            case LOW_HUMIDITY_DETECTED:
                 this.turnOn();
                 completeCurrentAction();
                 break;

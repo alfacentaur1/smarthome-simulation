@@ -3,6 +3,8 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
+import java.util.Optional;
+
 public class Son extends HouseHoldMember {
 
     protected Son(String name, int age, Room startRoom) {
@@ -14,16 +16,19 @@ public class Son extends HouseHoldMember {
      */
     @Override
     protected void processEvent(Event event) {
+        Optional<HouseholdItem> itemOpt = event.getItemToUse();
         boolean actionSuccess = false;
 
+        // 1. check if the event is in a different room, if so, move there
+        if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
+            System.out.println("    DAD: Moving to " + itemOpt.get().getRoom().getName() + " to handle: " + event.getEventType());
+            moveToRoom(itemOpt.get().getRoom());
+        }
         switch (event.getEventType()) {
-
-            case MORNING_ALARM:
-                actionSuccess = this.turnOffAlarm();
-                break;
-
-            case PLAY_GAMES:
-                actionSuccess = this.playOnComputer();
+            case STUDY:
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.drinkCoffee((Appliance) itemOpt.get());
+                }
                 break;
 
             case FIRE_ALARM:
@@ -36,9 +41,19 @@ public class Son extends HouseHoldMember {
                 actionSuccess = true;
                 break;
 
+            case SHOWERING:
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.startShowering((Appliance) itemOpt.get());
+                }
+
+            case HUNGER:
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.eat((Appliance) itemOpt.get());
+                }
+                break;
+
             default:
                 System.out.println("    SON: Ignoring event: " + event.getEventType());
-                actionSuccess = true;
                 break;
         }
 
@@ -60,18 +75,44 @@ public class Son extends HouseHoldMember {
 
     // --- Son's Unique Actions ---
 
-    private boolean turnOffAlarm(){
-        System.out.println("    ...Son hit the snooze button...");
+    private boolean drinkCoffee(Appliance coffeeMachine){
+        if(coffeeMachine.isInUse()){
+            return false;
+        }
+        if(coffeeMachine.getUsageLifetime() <=0){
+            return false;
+        }
+        coffeeMachine.setInUse(true);
+        coffeeMachine.useAppliance();
+        coffeeMachine.setInUse(false);
         return true;
     }
 
-    private boolean playOnComputer() {
-        System.out.println("    ...Son is playing on the computer...");
+    private boolean startShowering(Appliance ventilator){
+        if(ventilator.isInUse()){
+            return false;
+        }
+        if(ventilator.getUsageLifetime() <=0){
+            return false;
+        }
+        ventilator.setInUse(true);
+        ventilator.useAppliance();
+        System.out.println("    ...Son is showering...");
+        ventilator.setInUse(false); // Free the shower
         return true;
     }
-    private boolean runToGarden(Room room){
-        this.moveToRoom(room);
-        System.out.println("    ...Son is running to the garden...");
+
+    private boolean eat(Appliance fridge) {
+        if (fridge.isInUse()) {
+            return false;
+        }
+        if (fridge.getUsageLifetime() <= 0) {
+            return false;
+        }
+        fridge.setInUse(true);
+        fridge.useAppliance();
+        fridge.setInUse(false);
+        System.out.println("    ...Son is eating...");
         return true;
     }
 

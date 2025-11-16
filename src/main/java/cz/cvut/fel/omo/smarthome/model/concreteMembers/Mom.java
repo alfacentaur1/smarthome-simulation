@@ -26,21 +26,13 @@ public class Mom extends HouseHoldMember {
             moveToRoom(itemOpt.get().getRoom());
         }
         switch (event.getEventType()) {
-            case FRIDGE_EMPTY:
-                actionSuccess = this.orderGroceries();
-                break;
-
-            case FRIDGE_LOW_STOCK:
-                actionSuccess = this.addItemsToShoppingList();
-                break;
-
-
             case TIME_TO_COOK:
-                actionSuccess = this.startCooking();
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.startCooking((Appliance) itemOpt.get());
+                }
                 break;
 
             case FIRE_ALARM:
-                actionSuccess = this.callFirefighters();
                 this.moveToRoom(event.getItemToUse().get().getRoom());
                 actionSuccess = true;
                 break;
@@ -50,15 +42,22 @@ public class Mom extends HouseHoldMember {
                 actionSuccess = true;
                 break;
 
+            case TIME_TO_WATER:
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.startWatering((Appliance) itemOpt.get());
+                }
+                break;
+
             default:
-                System.out.println("    MOM: Ignoring event: " + event.getEventType());
+                System.out.println("MOM: Ignoring event: " + event.getEventType());
                 return;
+
         }
 
         if (actionSuccess) {
             handledEvents.add(event);
         } else {
-            System.out.println("    MOM: Action " + event.getEventType() + " failed. Re-queuing.");
+            System.out.println("MOM: Action " + event.getEventType() + " failed. Re-queuing.");
             this.todoList.add(event);
         }
 
@@ -72,31 +71,34 @@ public class Mom extends HouseHoldMember {
 
     // --- Mom's Unique Actions ---
 
-    private boolean orderGroceries() {
-        System.out.println("    ...Mom is ordering groceries online...");
+    private boolean startCooking(Appliance fridge) {
+        if(fridge.isInUse()){
+            return false;
+        }
+        if(fridge.getUsageLifetime() <=0){
+            return false;
+        }
+        fridge.setInUse(true);
+        fridge.useAppliance();
+        fridge.setInUse(false);
+        System.out.println("...Mom is starting to cook dinner...");
         return true;
     }
 
-    private boolean addItemsToShoppingList() {
-        System.out.println("    ...Mom added items to shopping list...");
+    private boolean startWatering(Appliance wateringSystem) {
+        if(wateringSystem.isInUse()){
+            return false;
+        }
+        if(wateringSystem.getUsageLifetime() <=0){
+            return false;
+        }
+        wateringSystem.setInUse(true);
+        wateringSystem.useAppliance();
+        wateringSystem.setInUse(false);
+        System.out.println("...Mom is starting to water the plants...");
         return true;
     }
 
-    private boolean callFirefighters() {
-        System.out.println("    ...Mom is calling 150...");
-        return true;
-    }
-
-    private boolean startCooking() {
-        System.out.println("    ...Mom is starting to cook dinner...");
-        return true;
-    }
-
-    private boolean runToGarden(Room room){
-        this.moveToRoom(room);
-        System.out.println("    ...Mom is running to the garden...");
-        return true;
-    }
 
     // --- Other Inherited Methods ---
 

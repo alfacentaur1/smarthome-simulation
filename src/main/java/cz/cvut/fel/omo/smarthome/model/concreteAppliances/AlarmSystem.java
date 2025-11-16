@@ -23,18 +23,18 @@ public class AlarmSystem extends Appliance {
             case BURGLAR_ALARM:
                 this.playAlarmSound();
                 this.callPolice();
-                completeCurrentAction(); // This is a fast action
+                completeCurrentAction();
                 break;
 
             case FIRE_ALARM:
                 this.playAlarmSound();
                 this.unlockALlDoors();
                 this.callEmergencyServices();
-                completeCurrentAction(); // This is a fast action
+                completeCurrentAction();
                 break;
 
             default:
-                completeCurrentAction(); // Ignore other events
+                completeCurrentAction();
                 break;
         }
         handledEvents.add(event);

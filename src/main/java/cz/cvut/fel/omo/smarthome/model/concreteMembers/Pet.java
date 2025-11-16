@@ -34,11 +34,13 @@ public class Pet extends HouseHoldMember {
 
             case FIRE_ALARM:
                 System.out.println("    PET (" + getName() + "): BARK BARK BARK!");
-                actionSuccess = this.panic();
+                this.moveToRoom(event.getItemToUse().get().getRoom());
+                actionSuccess = true;
                 break;
 
             case BURGLAR_ALARM:
                 this.moveToRoom(event.getItemToUse().get().getRoom());
+                actionSuccess = true;
                 break;
 
             default:
@@ -76,16 +78,7 @@ public class Pet extends HouseHoldMember {
 
     }
 
-    private boolean panic(){
-        System.out.println("    ...Pet is running around panicked...");
-        return true;
-    }
 
-    private boolean runToGarden(Room room){
-        this.moveToRoom(room);
-        System.out.println("    ...Pet is running to the garden to escape the burglar...");
-        return true;
-    }
 
     // --- Other Inherited Methods ---
 

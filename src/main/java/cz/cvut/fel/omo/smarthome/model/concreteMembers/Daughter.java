@@ -25,28 +25,36 @@ public class Daughter extends HouseHoldMember {
         }
         switch (event.getEventType()) {
             case FIRE_ALARM:
-                actionSuccess = this.saveHamster();
                 this.moveToRoom(event.getItemToUse().get().getRoom());
+                actionSuccess = true;
                 break;
 
             case TIME_TO_WAKE_UP:
-                actionSuccess = this.turnOffComputer();
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.getBlindsUp(event.getRoom(), (Appliance) event.getItemToUse().get());
+                }
                 break;
 
             case BURGLAR_ALARM :
                 this.moveToRoom(event.getItemToUse().get().getRoom());
                 break;
 
+            case HUNGER:
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.eat((Appliance) event.getItemToUse().get());
+                }
+                break;
+
 
             default:
-                System.out.println("    DAUGHTER: Ignoring event: " + event.getEventType());
+                System.out.println("DAUGHTER: Ignoring event: " + event.getEventType());
                 return;
         }
 
         if (actionSuccess) {
             handledEvents.add(event);
         } else {
-            System.out.println("    DAUGHTER: Action " + event.getEventType() + " failed. Re-queuing.");
+            System.out.println("DAUGHTER: Action " + event.getEventType() + " failed. Re-queuing.");
             this.todoList.add(event);
         }
 
@@ -58,20 +66,37 @@ public class Daughter extends HouseHoldMember {
         visitor.visit(this);
     }
 
+    public boolean getBlindsUp(Room room, Appliance blinds) {
+        if(blinds.isInUse()){
+            return false;
+        }
+        if(this.currentRoom != room){
+            this.moveToRoom(room);
+        }
+        if(blinds.getUsageLifetime() <=0){
+            return false;
+        }
+        blinds.setInUse(true);
+        blinds.useAppliance();
+        blinds.setInUse(false);
+        System.out.println("    ...Daughter is raising the blinds...");
+        return true;
+    }
+
     // --- Daughter's Unique Actions ---
 
-    private boolean turnOffComputer() {
-        System.out.println("    ...Daughter is turning off the computer...");
-        return true;
-    }
 
-    private boolean saveHamster() {
-        System.out.println("    ...Daughter is saving the hamster!...");
-        return true;
-    }
-    private boolean runToGarden(Room room){
-        this.moveToRoom(room);
-        System.out.println("    ...Daughter is running to the garden...");
+    private boolean eat(Appliance fridge) {
+        if (fridge.isInUse()) {
+            return false;
+        }
+        if (fridge.getUsageLifetime() <= 0) {
+            return false;
+        }
+        fridge.setInUse(true);
+        fridge.useAppliance();
+        fridge.setInUse(false);
+        System.out.println("...Son is eating...");
         return true;
     }
 

@@ -30,8 +30,9 @@ public class Dad extends HouseHoldMember {
         switch (event.getEventType()) {
 
             case PIPE_LEAK:
-                actionSuccess = this.closeMainWaterValve();
-                break;
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.closeMainWaterValve((Appliance) itemOpt.get());
+                }
 
             case REPAIR_NEEDED:
                 if (itemOpt.isPresent()) {
@@ -48,6 +49,12 @@ public class Dad extends HouseHoldMember {
                 this.moveToRoom(event.getItemToUse().get().getRoom());
                 actionSuccess = true;
                 break;
+
+            case SHOWERING:
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.startShowering((Appliance) itemOpt.get());
+                }
+
 
             case BURGLAR_ALARM:
                 this.moveToRoom(event.getItemToUse().get().getRoom());
@@ -78,14 +85,47 @@ public class Dad extends HouseHoldMember {
 
     // --- Dad's Unique Actions ---
 
-    private boolean closeMainWaterValve() {
+    private boolean closeMainWaterValve(Appliance wateringSystem) {
+        wateringSystem.setInUse(false);
+        //we are not checking lifetime, because in real life, closing valve does not wear it out
+        wateringSystem.useAppliance();
         System.out.println("    ...Dad is closing the main water valve...");
+        return true;
+    }
+
+    private boolean startShowering(Appliance ventilator){
+        if(ventilator.isInUse()){
+            return false;
+        }
+        if(ventilator.getUsageLifetime() <=0){
+            return false;
+        }
+        ventilator.setInUse(true);
+        ventilator.useAppliance();
+        System.out.println("    ...Dad is showering...");
+        ventilator.setInUse(false); // Free the shower
         return true;
     }
 
     private boolean repairAppliance(HouseholdItem item) {
         System.out.println("    ...Dad is repairing " + item.getName() + "...");
         item.repair();
+        return true;
+    }
+
+    private boolean startShower(Appliance shower){
+        if(shower.isInUse()){
+            System.out.println("    ...Dad CAN'T shower, shower is busy.");
+            return false;
+        }
+        if(shower.getUsageLifetime() <=0){
+            System.out.println("    ...Dad CAN'T shower, shower is broken.");
+            return false;
+        }
+        shower.setInUse(true);
+        shower.useAppliance();
+        System.out.println("    ...Dad is starting to shower...");
+        shower.setInUse(false); // Free the shower
         return true;
     }
 
@@ -102,10 +142,7 @@ public class Dad extends HouseHoldMember {
 
         coffeeMachine.setInUse(true);
         coffeeMachine.useAppliance();
-        coffeeMachine.decreaseUsageLifetime();
-
         System.out.println("    ...Dad is drinking coffee...");
-
         coffeeMachine.setInUse(false); // Free the machine
         return true;
     }

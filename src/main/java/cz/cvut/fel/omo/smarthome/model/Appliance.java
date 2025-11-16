@@ -79,6 +79,7 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
 
     public void useAppliance() {
         this.totalEnergyConsumed += powerConsumption;
+        this.decreaseUsageLifetime();
     }
 
 

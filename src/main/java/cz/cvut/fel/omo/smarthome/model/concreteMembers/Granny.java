@@ -33,7 +33,9 @@ public class Granny extends HouseHoldMember {
                 break;
 
             case START_KNITTING:
-                actionSuccess = this.startKnitting();
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.startKnitting((Appliance) itemOpt.get());
+                }
                 break;
 
             case FIRE_ALARM:
@@ -80,7 +82,17 @@ public class Granny extends HouseHoldMember {
         return true;
     }
 
-    private boolean startKnitting() {
+    private boolean startKnitting( Appliance lightingSystem) {
+        if(lightingSystem.isInUse()){
+            return false;
+        }
+        if(lightingSystem.getUsageLifetime() <=0){
+            return false;
+        }
+        lightingSystem.setInUse(true);
+        lightingSystem.useAppliance();
+        lightingSystem.setInUse(false);
+
         System.out.println("    ...Granny is starting to knit...");
         return true;
     }
