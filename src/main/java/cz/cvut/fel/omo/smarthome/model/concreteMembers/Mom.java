@@ -3,10 +3,12 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
+import java.util.Optional;
+
 public class Mom extends HouseHoldMember {
 
-    protected Mom(String name, int age) {
-        super(name, age);
+    protected Mom(String name, int age, Room startRoom) {
+        super(name, age, startRoom);
     }
 
     /**
@@ -14,34 +16,45 @@ public class Mom extends HouseHoldMember {
      */
     @Override
     protected void processEvent(Event event) {
+        boolean actionSuccess = false;
+        Optional<HouseholdItem> itemOpt = event.getItemToUse();
 
+
+        // 1. check if the event is in a different room, if so, move there
+        if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
+            System.out.println("    MOM: Moving to " + itemOpt.get().getRoom().getName() + " to handle: " + event.getEventType());
+            moveToRoom(itemOpt.get().getRoom());
+        }
         switch (event.getEventType()) {
             case FRIDGE_EMPTY:
-                this.orderGroceries();
-                completeCurrentAction();
+                actionSuccess = this.orderGroceries();
                 break;
 
             case FRIDGE_LOW_STOCK:
-                this.addItemsToShoppingList();
-                completeCurrentAction();
+                actionSuccess = this.addItemsToShoppingList();
                 break;
 
             case FIRE_ALARM:
-                this.callFirefighters();
-                completeCurrentAction();
+                actionSuccess = this.callFirefighters();
                 break;
 
             case TIME_TO_COOK:
-                this.startCooking();
-                completeCurrentAction();
+                actionSuccess = this.startCooking();
                 break;
 
             default:
                 System.out.println("    MOM: Ignoring event: " + event.getEventType());
-                completeCurrentAction();
-                break;
+                return;
         }
-        handledEvents.add(event);
+
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            System.out.println("    MOM: Action " + event.getEventType() + " failed. Re-queuing.");
+            this.todoList.add(event);
+        }
+
+        completeCurrentAction();
     }
 
     @Override
@@ -51,27 +64,29 @@ public class Mom extends HouseHoldMember {
 
     // --- Mom's Unique Actions ---
 
-    private void orderGroceries() {
+    private boolean orderGroceries() {
         System.out.println("    ...Mom is ordering groceries online...");
+        return true;
     }
 
-    private void addItemsToShoppingList() {
+    private boolean addItemsToShoppingList() {
         System.out.println("    ...Mom added items to shopping list...");
+        return true;
     }
 
-    private void callFirefighters() {
+    private boolean callFirefighters() {
         System.out.println("    ...Mom is calling 150...");
+        return true;
     }
 
-    private void startCooking() {
+    private boolean startCooking() {
         System.out.println("    ...Mom is starting to cook dinner...");
-
+        return true;
     }
 
-    // --- Other Inherited Methods (must be here because of MemberActions) ---
+    // --- Other Inherited Methods ---
 
     @Override
     public void generateEvent() {
     }
 }
-

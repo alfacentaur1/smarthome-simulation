@@ -5,8 +5,8 @@ import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class Son extends HouseHoldMember {
 
-    protected Son(String name, int age) {
-        super(name, age);
+    protected Son(String name, int age, Room startRoom) {
+        super(name, age, startRoom);
     }
 
     /**
@@ -14,47 +14,54 @@ public class Son extends HouseHoldMember {
      */
     @Override
     protected void processEvent(Event event) {
+        boolean actionSuccess = false;
 
         switch (event.getEventType()) {
 
             case MORNING_ALARM:
-                this.turnOffAlarm();
-                completeCurrentAction();
+                actionSuccess = this.turnOffAlarm();
                 break;
 
             case PLAY_GAMES:
-                this.playOnComputer();
-                completeCurrentAction();
+                actionSuccess = this.playOnComputer();
                 break;
 
             default:
                 System.out.println("    SON: Ignoring event: " + event.getEventType());
-                completeCurrentAction();
+                actionSuccess = true;
                 break;
         }
 
-        handledEvents.add(event);
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            System.out.println("    SON: Action " + event.getEventType() + " failed. Re-queuing.");
+            this.todoList.add(event);
+        }
+
+        completeCurrentAction();
     }
-
-    // --- Son's Unique Actions ---
-
-    private void turnOffAlarm(){
-        System.out.println("    ...Son hit the snooze button...");
-    }
-
-    private void playOnComputer() {
-        System.out.println("    ...Son is playing on the computer...");
-
-    }
-
-    // --- Other Inherited Methods (must be here because of MemberActions) ---
-
-    @Override
-    public void generateEvent() { }
 
     @Override
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
     }
+
+    // --- Son's Unique Actions ---
+
+    private boolean turnOffAlarm(){
+        System.out.println("    ...Son hit the snooze button...");
+        return true;
+    }
+
+    private boolean playOnComputer() {
+        System.out.println("    ...Son is playing on the computer...");
+        return true;
+    }
+
+    // --- Other Inherited Methods ---
+
+    @Override
+    public void generateEvent() { }
 
 }

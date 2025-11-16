@@ -24,5 +24,6 @@ public enum EventType {
     HANG_BOARD,
     INLINE_SKATES,
     PULL_UP_BAR,
-    TENNIS_RACKET
+    TENNIS_RACKET,
+    START_KNITTING
 }

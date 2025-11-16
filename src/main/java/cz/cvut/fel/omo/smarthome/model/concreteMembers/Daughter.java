@@ -3,10 +3,12 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
+import java.util.Optional;
+
 public class Daughter extends HouseHoldMember {
 
-    protected Daughter(String name, int age) {
-        super(name, age);
+    protected Daughter(String name, int age, Room startRoom) {
+        super(name, age, startRoom);
     }
 
     /**
@@ -14,47 +16,57 @@ public class Daughter extends HouseHoldMember {
      */
     @Override
     protected void processEvent(Event event) {
+        Optional<HouseholdItem> itemOpt = event.getItemToUse();
+        boolean actionSuccess = false;
 
+        if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
+            System.out.println("    DAD: Moving to " + itemOpt.get().getRoom().getName() + " to handle: " + event.getEventType());
+            moveToRoom(itemOpt.get().getRoom());
+        }
         switch (event.getEventType()) {
-
             case FIRE_ALARM:
-                this.saveHamster();
-                completeCurrentAction();
+                actionSuccess = this.saveHamster();
                 break;
 
             case TIME_TO_WAKE_UP:
-                this.turnOffComputer(); // Calls specific method
-                completeCurrentAction();
+                actionSuccess = this.turnOffComputer();
                 break;
 
             default:
                 System.out.println("    DAUGHTER: Ignoring event: " + event.getEventType());
-                completeCurrentAction();
-                break;
+                return;
         }
-        handledEvents.add(event);
+
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            System.out.println("    DAUGHTER: Action " + event.getEventType() + " failed. Re-queuing.");
+            this.todoList.add(event);
+        }
+
+        completeCurrentAction();
     }
 
-    // --- Daughter's Unique Actions ---
-
-    private void turnOffComputer() {
-        System.out.println("    ...Daughter is turning off the computer...");
-    }
-
-    private void saveHamster() {
-        System.out.println("    ...Daughter is saving the hamster!...");
-    }
-
-    // --- Other Inherited Methods (must be here because of MemberActions) ---
-
-    @Override
-    public void generateEvent() {
-    }
     @Override
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
     }
 
+    // --- Daughter's Unique Actions ---
 
+    private boolean turnOffComputer() {
+        System.out.println("    ...Daughter is turning off the computer...");
+        return true;
+    }
+
+    private boolean saveHamster() {
+        System.out.println("    ...Daughter is saving the hamster!...");
+        return true;
+    }
+
+    // --- Other Inherited Methods ---
+
+    @Override
+    public void generateEvent() {
+    }
 }
-

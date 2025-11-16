@@ -3,10 +3,12 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
+import java.util.Optional;
+
 public class Granny extends HouseHoldMember {
 
-    protected Granny(String name, int age) {
-        super(name, age);
+    protected Granny(String name, int age, Room startRoom) {
+        super(name, age, startRoom);
     }
 
     /**
@@ -14,50 +16,68 @@ public class Granny extends HouseHoldMember {
      */
     @Override
     protected void processEvent(Event event) {
+        boolean actionSuccess = false;
+        Optional<HouseholdItem> itemOpt = event.getItemToUse();
 
+        // 1. check if the event is in a different room, if so, move there
+        if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
+            System.out.println("    GRANNY: Moving to " + itemOpt.get().getRoom().getName() + " to handle: " + event.getEventType());
+            moveToRoom(itemOpt.get().getRoom());
+        }
         switch (event.getEventType()) {
 
             case TEMPERATURE_LOW:
-                System.out.println("    GRANNY: Brr, it's cold.");
-                this.putOnSweater();
-                completeCurrentAction();
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.putOnSweater((Appliance) itemOpt.get());
+                }
                 break;
 
-            case TIME_TO_COOK:
-                System.out.println("    GRANNY: It's time to cook, dear.");
-                this.startCooking();
-                completeCurrentAction();
+            case START_KNITTING:
+                actionSuccess = this.startKnitting();
                 break;
 
             default:
                 System.out.println("    GRANNY: Ignoring event: " + event.getEventType());
-                completeCurrentAction();
-                break;
+                return;
         }
-        handledEvents.add(event);
-    }
 
-    // --- Granny's Unique Actions ---
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            System.out.println("    GRANNY: Action " + event.getEventType() + " failed. Re-queuing.");
+            this.todoList.add(event);
+        }
 
-    private void putOnSweater() {
-        System.out.println("    ...Granny is putting on a sweater...");
-    }
-
-
-    private void startCooking() {
-        System.out.println("    ...Granny is starting to cook dinner...");
-        // This method must eventually call completeCurrentAction() itself
-    }
-
-    // --- Other Inherited Methods (must be here because of MemberActions) ---
-
-    @Override
-    public void generateEvent() {
+        completeCurrentAction();
     }
 
     @Override
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
     }
-}
 
+    // --- Granny's Unique Actions ---
+
+    private boolean putOnSweater(Appliance heatingSystem) {
+        System.out.println("    ...Granny is putting on a sweater...");
+        if( heatingSystem.isInUse() || heatingSystem.getUsageLifetime() <=0) {
+            System.out.println("    ...Heater is broken or in use...");
+            return false;
+        }
+        heatingSystem.setInUse(true);
+        heatingSystem.useAppliance();
+        heatingSystem.setInUse(false);
+        return true;
+    }
+
+    private boolean startKnitting() {
+        System.out.println("    ...Granny is starting to knit...");
+        return true;
+    }
+
+    // --- Other Inherited Methods ---
+
+    @Override
+    public void generateEvent() {
+    }
+}

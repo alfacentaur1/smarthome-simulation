@@ -17,11 +17,18 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     protected Queue<Event> todoList;
     protected final List<Event> handledEvents;
 
-    protected HouseHoldMember(String name, int age) {
+    protected Room currentRoom;
+
+    protected HouseHoldMember(String name, int age, Room startRoom) {
         this.name = name;
         this.age = age;
+        this.currentRoom = startRoom;
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();
+
+        if (startRoom != null) {
+            startRoom.addMember(this);
+        }
     }
 
     @Override
@@ -56,10 +63,17 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     public String getName() { return name; }
     public int getAge() { return age; }
 
-    public void moveToRoom(Room fromRoom, Room toRoom) {
-        System.out.println(this.name + " is moving from " + fromRoom.getName() + " to " + toRoom.getName());
-        fromRoom.removeMember(this);
+    public Room getCurrentRoom() {
+        return this.currentRoom;
+    }
+
+    public void moveToRoom(Room toRoom) {
+        if (this.currentRoom != null) {
+            System.out.println(this.name + " is moving from " + this.currentRoom.getName() + " to " + toRoom.getName());
+            this.currentRoom.removeMember(this);
+        }
         toRoom.addMember(this);
+        this.currentRoom = toRoom;
     };
 
     public List<Event> getHandledEvents() {

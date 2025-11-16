@@ -24,9 +24,16 @@ public abstract class HouseholdItem {
     public String getName() {
         return name;
     }
+    public Room getRoom() {
+        return room;
+    }
 
     public boolean isInUse() {
         return inUse;
+    }
+
+    public void setInUse(boolean inUse) {
+        this.inUse = inUse;
     }
 
     public void decreaseUsageLifetime() {
@@ -37,6 +44,7 @@ public abstract class HouseholdItem {
         this.usageLifetime = 10;
     }
 
-
-
+    public int getUsageLifetime() {
+        return usageLifetime;
+    }
 }

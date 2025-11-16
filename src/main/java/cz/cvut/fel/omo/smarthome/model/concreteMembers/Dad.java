@@ -3,10 +3,12 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
+import java.util.Optional;
+
 public class Dad extends HouseHoldMember {
 
-    protected Dad(String name, int age) {
-        super(name, age);
+    protected Dad(String name, int age, Room room) {
+        super(name, age,room);
     }
 
     /**
@@ -15,33 +17,49 @@ public class Dad extends HouseHoldMember {
     @Override
     protected void processEvent(Event event) {
 
+        Optional<HouseholdItem> itemOpt = event.getItemToUse();
+        boolean actionSuccess = false; // Flag to track if we handled it
+
+        // 1. check if the event is in a different room, if so, move there
+        if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
+            System.out.println("    DAD: Moving to " + itemOpt.get().getRoom().getName() + " to handle: " + event.getEventType());
+            moveToRoom(itemOpt.get().getRoom());
+        }
+
+        // 2. based on observers echo, decide what to do
         switch (event.getEventType()) {
+
             case PIPE_LEAK:
-                this.closeMainWaterValve();
-                completeCurrentAction();
+                actionSuccess = this.closeMainWaterValve();
                 break;
 
             case REPAIR_NEEDED:
-                if (event.getItemToUse().isPresent()) {
-                    HouseholdItem item = event.getItemToUse().get();
-                    this.repairAppliance(item);
-                } else {
-                    System.out.println("    DAD: Repair needed, but no item specified!");
+                if (itemOpt.isPresent()) {
+                    actionSuccess = this.repairAppliance(itemOpt.get());
                 }
-                completeCurrentAction();
                 break;
 
             case COFFEE_READY:
-                this.drinkCoffee();
-                completeCurrentAction();
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.drinkCoffee((Appliance) itemOpt.get());
+                }
                 break;
 
             default:
                 System.out.println("    DAD: Ignoring event: " + event.getEventType());
-                completeCurrentAction();
-                break;
+                return;
         }
-        handledEvents.add(event);
+
+        //3. if action succeeded, add to handled events, else re-add to list as to-do
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            todoList.add(event);
+            System.out.println("    DAD: Action " + event.getEventType() + " failed (e.g., item busy).");
+        }
+
+        // 4. Free up Dad for the next task
+        completeCurrentAction();
     }
 
     @Override
@@ -51,19 +69,37 @@ public class Dad extends HouseHoldMember {
 
     // --- Dad's Unique Actions ---
 
-    private void closeMainWaterValve() {
+    private boolean closeMainWaterValve() {
         System.out.println("    ...Dad is closing the main water valve...");
+        return true;
     }
 
-    private void repairAppliance(HouseholdItem item) {
+    private boolean repairAppliance(HouseholdItem item) {
         System.out.println("    ...Dad is repairing " + item.getName() + "...");
+        item.repair();
+        return true;
     }
 
-    private void drinkCoffee() {
+    private boolean drinkCoffee(Appliance coffeeMachine) {
+        if (coffeeMachine.isInUse()) {
+            System.out.println("    ...Dad CAN'T drink coffee, machine is busy.");
+            return false;
+        }
+        if (coffeeMachine.getUsageLifetime() <= 0) {
+            System.out.println("    ...Dad CAN'T drink coffee, machine is broken.");
+            return false;
+        }
+
+
+        coffeeMachine.setInUse(true);
+        coffeeMachine.useAppliance();
+        coffeeMachine.decreaseUsageLifetime();
+
         System.out.println("    ...Dad is drinking coffee...");
-    }
 
-    // --- Other Inherited Methods (must be here because of MemberActions) ---
+        coffeeMachine.setInUse(false); // Free the machine
+        return true;
+    }
 
     @Override
     public void generateEvent() { }
