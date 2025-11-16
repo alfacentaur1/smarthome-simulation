@@ -65,22 +65,7 @@ public class Mom extends HouseHoldMember implements Observer {
 
     }
 
-    /**
-     * Called by the main simulation loop (House) in each tick.
-     * Processes one item from the queue if Mom is free.
-     */
-    public void updateSimulationTick() {
-        if (!isInAction && !todoList.isEmpty()) {
-            Event eventToProcess = todoList.poll(); //biggest prio task
-            System.out.println("MOM: Processing old task from queue: " + eventToProcess.getEventType());
 
-            this.isInAction = true;
-            processEvent(eventToProcess);
-        }
-
-    }
-
-    // --- Public Actions (What Mom can do) ---
 
     public void orderGroceries() {
 
