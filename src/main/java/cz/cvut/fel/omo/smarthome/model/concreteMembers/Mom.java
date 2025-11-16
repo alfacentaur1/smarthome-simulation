@@ -1,120 +1,71 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
-import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 
-import java.util.*;
-
-public class Mom extends HouseHoldMember implements Observer {
-
+public class Mom extends HouseHoldMember {
 
     protected Mom(String name, int age) {
         super(name, age);
-        this.todoList = new LinkedList<>();
     }
 
     /**
-     * Called by a Sensor (Subject) when an event occurs.
+     * Mom's unique "brain".
      */
     @Override
-    public void update(Event event) {
-
-        if (this.isInAction) {
-            System.out.println("    MOM: Busy. Adding to to-do list.");
-            this.todoList.add(event); // Add to queue if busy
-        } else {
-            System.out.println("    MOM: Free. Processing event now.");
-            this.isInAction = true; // Set state to busy
-            processEvent(event);    // Process immediately
-        }
-    }
-
-    /**
-     * The internal "brain" to decide which action to take.
-     */
-    private void processEvent(Event event) {
+    protected void processEvent(Event event) {
 
         switch (event.getEventType()) {
-
             case FRIDGE_EMPTY:
-                System.out.println("    MOM: Fridge is empty. Ordering groceries.");
                 this.orderGroceries();
+                completeCurrentAction();
                 break;
 
             case FRIDGE_LOW_STOCK:
-                System.out.println("    MOM: Fridge stock is low. Updating shopping list.");
-                this.addItemsToShoppingList(List.of("Milk", "Eggs"));
+                this.addItemsToShoppingList();
+                completeCurrentAction();
                 break;
 
             case FIRE_ALARM:
-                System.out.println("    MOM: FIRE! Calling firefighters!");
                 this.callFirefighters();
+                completeCurrentAction();
                 break;
 
             case TIME_TO_COOK:
-                System.out.println("    MOM: It's time to cook.");
                 this.startCooking();
+                completeCurrentAction();
                 break;
 
             default:
                 System.out.println("    MOM: Ignoring event: " + event.getEventType());
+                completeCurrentAction();
                 break;
         }
-        handledEvents.add(event.getEventType());
-        completeCurrentAction();
-
+        handledEvents.add(event);
     }
 
+    // --- Mom's Unique Actions ---
 
-
-    public void orderGroceries() {
-
+    private void orderGroceries() {
         System.out.println("    ...Mom is ordering groceries online...");
     }
 
-    public void addItemsToShoppingList(List<String> items) {
+    private void addItemsToShoppingList() {
         System.out.println("    ...Mom added items to shopping list...");
     }
 
-    public void callFirefighters() {
+    private void callFirefighters() {
         System.out.println("    ...Mom is calling 150...");
     }
 
-    public void startCooking() {
+    private void startCooking() {
         System.out.println("    ...Mom is starting to cook dinner...");
-        // Note: This action should take time.
-        // completeCurrentAction() would be called later.
+        // This method must eventually call completeCurrentAction() itself
     }
 
-    // --- Other Inherited Methods ---
+    // --- Other Inherited Methods (must be here because of MemberActions) ---
 
     @Override
     public void generateEvent() {
-        // Mom can also generate events if needed
     }
-
-    @Override
-    public void useSportsEquipment(SportsEquipment sportsEquipment) {
-        // Not Mom's role
-    }
-
-    @Override
-    public void useAppliance(Appliance appliance) {
-    }
-
-    @Override
-    public void repairAppliance(Appliance appliance) {
-        // Not Mom's role
-    }
-
-    @Override
-    public void moveToRoom(Room room) {
-    }
-
-    public void completeCurrentAction() {
-        System.out.println("MOM: Completed current action.");
-        this.isInAction = false;
-    }
-
-
 }
+

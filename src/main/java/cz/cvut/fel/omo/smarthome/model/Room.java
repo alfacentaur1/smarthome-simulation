@@ -25,4 +25,16 @@ public class Room implements InfoAboutRoom{
     public List<Appliance> getAppliances() {
         return List.of();
     }
+
+    public void addMember(HouseHoldMember member) {
+        this.householdMembers.add(member);
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void removeMember(HouseHoldMember member) {
+        this.householdMembers.remove(member);
+    }
 }

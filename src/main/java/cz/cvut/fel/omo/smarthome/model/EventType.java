@@ -3,8 +3,21 @@ package cz.cvut.fel.omo.smarthome.model;
 public enum EventType {
     FRIDGE_EMPTY,
     FIRE_ALARM,
-    PIPELEAK,
+    PIPE_LEAK,
     FRIDGE_LOW_STOCK,
-    TIME_TO_COOK
-
+    TIME_TO_COOK,
+    REPAIR_NEEDED,
+    START_EXERCISE,
+    COFFEE_READY,
+    TIME_TO_WAKE_UP,
+    TEMPERATURE_LOW,
+    PET_NEEDS_FOOD,
+    MORNING_ALARM,
+    PLAY_GAMES,
+    BURGLAR_ALARM,
+    HIGH_WIND_DETECTED,
+    HIGH_HUMIDITY_DETECTED,
+    SMOKE_DETECTED,
+    TIME_TO_WATER,
+    EVENING_MODE
 }

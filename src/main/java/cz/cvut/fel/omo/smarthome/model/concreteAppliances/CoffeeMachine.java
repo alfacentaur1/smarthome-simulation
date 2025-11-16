@@ -1,10 +1,38 @@
 package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 
 import cz.cvut.fel.omo.smarthome.model.Appliance;
+import cz.cvut.fel.omo.smarthome.model.Event;
+import cz.cvut.fel.omo.smarthome.model.Room;
 
 public class CoffeeMachine extends Appliance {
 
-    public void makeCoffee() {
+    public CoffeeMachine(String name, String manufacturer, String model, Room room) {
+        super(name, manufacturer, model, room);
+    }
 
+    /**
+     * The CoffeeMachine's unique "brain".
+     */
+    @Override
+    protected void processEvent(Event event) {
+
+        switch (event.getEventType()) {
+
+            case TIME_TO_WAKE_UP:
+                this.makeCoffee();
+                completeCurrentAction();
+                break;
+
+            default:
+                completeCurrentAction();
+                break;
+        }
+        handledEvents.add(event);
+    }
+
+    // --- Unique Actions ---
+    public void makeCoffee() {
+        System.out.println("    ...Coffee machine is brewing coffee...");
+        System.out.println("    ...Coffee is ready...");
     }
 }

@@ -1,14 +1,45 @@
 package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 
 import cz.cvut.fel.omo.smarthome.model.Appliance;
+import cz.cvut.fel.omo.smarthome.model.Event;
+import cz.cvut.fel.omo.smarthome.model.Room;
 
 public class Ventilation extends Appliance {
 
-    public void turnOn() {
-
+    public Ventilation(String name, String manufacturer, String model, Room room) {
+        super(name, manufacturer, model, room);
     }
 
-    public void turnOff() {
+    /**
+     * The Ventilation's unique "brain".
+     */
+    @Override
+    protected void processEvent(Event event) {
 
+        switch (event.getEventType()) {
+
+            case HIGH_HUMIDITY_DETECTED:
+                this.turnOn();
+                completeCurrentAction();
+                break;
+
+            case SMOKE_DETECTED:
+                this.turnOn(); // Get smoke out
+                completeCurrentAction();
+                break;
+
+            default:
+                completeCurrentAction();
+                break;
+        }
+        handledEvents.add(event);
+    }
+
+    // --- Unique Actions ---
+    public void turnOn() {
+        System.out.println("    ...Ventilation is turning ON...");
+    }
+    public void turnOff() {
+        System.out.println("    ...Ventilation is turning OFF...");
     }
 }

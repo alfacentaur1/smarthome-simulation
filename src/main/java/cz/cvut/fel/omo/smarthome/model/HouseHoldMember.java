@@ -1,31 +1,61 @@
 package cz.cvut.fel.omo.smarthome.model;
 
+import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Queue;
+import java.util.PriorityQueue;
 
-import cz.cvut.fel.omo.smarthome.model.observer.Subject;
-
-import java.util.*;
-
-public abstract class HouseHoldMember implements MemberActions {
+public abstract class HouseHoldMember implements MemberActions, Observer {
 
     private String name;
     private int age;
-    //    private final List<Appliance> allowedAppliances;
-    protected final List<EventType> handledEvents;
-    //    private final List<Event> canHandleEvents;
-//    private final List<Event> canGenerateEvents;
     protected boolean isInAction = false;
-    protected Queue<Event> queueOfEvents;
-    protected Queue<Event> todoList = new PriorityQueue<>();
-
-
+    protected Queue<Event> todoList;
+    protected final List<Event> handledEvents;
 
     protected HouseHoldMember(String name, int age) {
-        this.handledEvents = new ArrayList<>();
-        this.queueOfEvents = new LinkedList<>();
         this.name = name;
         this.age = age;
-
+        this.handledEvents = new ArrayList<>();
+        this.todoList = new PriorityQueue<>();
     }
 
+    @Override
+    public void update(Event event) {
+        System.out.println(this.name + ": Received event: " + event.getEventType());
+        if (this.isInAction) {
+            System.out.println("    " + this.name + ": Busy. Adding to to-do list.");
+            this.todoList.add(event);
+        } else {
+            System.out.println("    " + this.name + ": Free. Processing event now.");
+            this.isInAction = true;
+            processEvent(event);
+        }
+    }
 
+    public void updateSimulationTick() {
+        if (!isInAction && !todoList.isEmpty()) {
+            Event eventToProcess = todoList.poll();
+            System.out.println(this.name + ": Processing old task from queue: " + eventToProcess.getEventType());
+            this.isInAction = true;
+            processEvent(eventToProcess);
+        }
+    }
+
+    public void completeCurrentAction() {
+        System.out.println(this.name + ": Completed current action.");
+        this.isInAction = false;
+    }
+
+    protected abstract void processEvent(Event event);
+
+    public String getName() { return name; }
+    public int getAge() { return age; }
+
+    public void moveToRoom(Room fromRoom, Room toRoom) {
+        System.out.println(this.name + " is moving from " + fromRoom.getName() + " to " + toRoom.getName());
+        fromRoom.removeMember(this);
+        toRoom.addMember(this);
+    };
 }

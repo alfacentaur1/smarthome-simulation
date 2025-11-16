@@ -1,58 +1,66 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
-import cz.cvut.fel.omo.smarthome.model.observer.Observer;
-import cz.cvut.fel.omo.smarthome.model.observer.Subject;
 
-import java.util.List;
-
-public class Dad extends HouseHoldMember implements Observer {
-
+public class Dad extends HouseHoldMember {
 
     protected Dad(String name, int age) {
         super(name, age);
     }
 
+    /**
+     * Dad's unique "brain".
+     */
     @Override
-    public void update(Subject subject) {
-        // Implementation of update method
+    protected void processEvent(Event event) {
+
+        switch (event.getEventType()) {
+            case PIPE_LEAK:
+                this.closeMainWaterValve();
+                completeCurrentAction();
+                break;
+
+            case REPAIR_NEEDED:
+                if (event.getItemToUse().isPresent()) {
+                    HouseholdItem item = event.getItemToUse().get();
+                    this.repairAppliance(item);
+                } else {
+                    System.out.println("    DAD: Repair needed, but no item specified!");
+                }
+                completeCurrentAction();
+                break;
+
+            case COFFEE_READY:
+                this.drinkCoffee();
+                completeCurrentAction();
+                break;
+
+            default:
+                System.out.println("    DAD: Ignoring event: " + event.getEventType());
+                completeCurrentAction();
+                break;
         }
+        handledEvents.add(event);
+    }
+
+    // --- Dad's Unique Actions ---
+
+    private void closeMainWaterValve() {
+        System.out.println("    ...Dad is closing the main water valve...");
+    }
+
+    private void repairAppliance(HouseholdItem item) {
+        System.out.println("    ...Dad is repairing " + item.getName() + "...");
+    }
+
+    private void drinkCoffee() {
+        System.out.println("    ...Dad is drinking coffee...");
+    }
+
+    // --- Other Inherited Methods (must be here because of MemberActions) ---
 
     @Override
-    public void generateEvent() {
-
-    }
-
-    public void repairAppliance(Appliance appliance) {
-        // Implementation of repairing an appliance
-    }
-
-    @Override
-    public void moveToRoom(Room room) {
-
-    }
-
-    public void useSportsEquipment(SportsEquipment sportsEquipment) {
-        // Implementation of using sports equipment
-    }
-
-    public void useAppliance(Appliance appliance) {
-        // Implementation of using an appliance
-    }
-
-    public void callPolice() {
-        // Implementation of calling the police
-    }
-
-    public void startShowering(){
-
-    }
-
-    public void closeMainWaterValve(){}
+    public void generateEvent() { }
 
 
-    @Override
-    public void update(Event event) {
-
-    }
 }

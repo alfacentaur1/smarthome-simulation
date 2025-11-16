@@ -7,11 +7,11 @@ import cz.cvut.fel.omo.smarthome.model.Sensor;
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 
 public class FridgeSensor extends Sensor {
-    public void generateFridgeEmptyEvent() {
+    private void generateFridgeEmptyEvent() {
 
     }
 
-    public void generateItemLowEvent() {
+    private void generateItemLowEvent() {
 
     }
 
@@ -27,10 +27,13 @@ public class FridgeSensor extends Sensor {
 
     @Override
     public void notifyObservers() {
-        Event event = new Event("FridgeSensor Event",
+        Event event = new Event(
+                "FridgeSensor Event",
                 new Room(),
                 10,
-                EventType.FRIDGE_EMPTY);
+                EventType.FRIDGE_EMPTY,
+                null
+        );
         for (Observer o : observers) {
             o.update(event);
         }
