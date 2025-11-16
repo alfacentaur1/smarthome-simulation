@@ -1,8 +1,11 @@
 package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.state.ApplianceOffState;
+import cz.cvut.fel.omo.smarthome.model.state.ApplianceState;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +24,10 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
     protected boolean isInAction = false;
     protected Queue<Event> todoList;
     protected final List<Event> handledEvents;
+
+    //state
+    @Getter
+    private ApplianceState state = new ApplianceOffState();
 
     public Appliance(String name, String manufacturer, String model, Room room) {
         super(name, manufacturer, model, room);
@@ -77,11 +84,26 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
     @Override
     public int getPowerConsumption() { return powerConsumption; }
 
-    public void useAppliance() {
+    public void updatePowerAndLifetimeUsage() {
         this.totalEnergyConsumed += powerConsumption;
         this.decreaseUsageLifetime();
     }
 
+    public void turnOn(){
+        this.state = state.turnOn(this);
+    }
+
+    public void turnOff(){
+        this.state = state.turnOff(this);
+    }
+
+    public void use(){
+        this.state = state.use(this);
+    }
+
+    public void repair(){
+        this.state = state.repair(this);
+    }
 
     public int getTotalEnergyConsumed() {
         return totalEnergyConsumed;

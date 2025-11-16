@@ -77,7 +77,7 @@ public class Granny extends HouseHoldMember {
             return false;
         }
         heatingSystem.setInUse(true);
-        heatingSystem.useAppliance();
+        heatingSystem.updatePowerAndLifetimeUsage();
         heatingSystem.setInUse(false);
         return true;
     }
@@ -90,7 +90,7 @@ public class Granny extends HouseHoldMember {
             return false;
         }
         lightingSystem.setInUse(true);
-        lightingSystem.useAppliance();
+        lightingSystem.updatePowerAndLifetimeUsage();
         lightingSystem.setInUse(false);
 
         System.out.println("    ...Granny is starting to knit...");

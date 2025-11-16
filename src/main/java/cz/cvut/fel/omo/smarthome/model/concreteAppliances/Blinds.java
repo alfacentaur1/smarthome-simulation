@@ -3,7 +3,6 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.EventType;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class Blinds extends Appliance {
@@ -44,7 +43,7 @@ public class Blinds extends Appliance {
     private boolean open() {
         if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
         this.setInUse(true);
-        this.useAppliance();
+        this.updatePowerAndLifetimeUsage();
         System.out.println("    ...Blinds are opening...");
         this.setInUse(false);
         return true;
@@ -53,7 +52,7 @@ public class Blinds extends Appliance {
     private boolean close() {
         if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
         this.setInUse(true);
-        this.useAppliance();
+        this.updatePowerAndLifetimeUsage();
         System.out.println("    ...Blinds are closing...");
         this.setInUse(false);
         return true;

@@ -77,7 +77,7 @@ public class Daughter extends HouseHoldMember {
             return false;
         }
         blinds.setInUse(true);
-        blinds.useAppliance();
+        blinds.updatePowerAndLifetimeUsage();
         blinds.setInUse(false);
         System.out.println("    ...Daughter is raising the blinds...");
         return true;
@@ -94,7 +94,7 @@ public class Daughter extends HouseHoldMember {
             return false;
         }
         fridge.setInUse(true);
-        fridge.useAppliance();
+        fridge.updatePowerAndLifetimeUsage();
         fridge.setInUse(false);
         System.out.println("...Son is eating...");
         return true;

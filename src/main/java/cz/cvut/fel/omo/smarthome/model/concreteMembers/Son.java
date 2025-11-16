@@ -84,7 +84,7 @@ public class Son extends HouseHoldMember {
             return false;
         }
         coffeeMachine.setInUse(true);
-        coffeeMachine.useAppliance();
+        coffeeMachine.updatePowerAndLifetimeUsage();
         coffeeMachine.setInUse(false);
         return true;
     }
@@ -97,7 +97,7 @@ public class Son extends HouseHoldMember {
             return false;
         }
         ventilator.setInUse(true);
-        ventilator.useAppliance();
+        ventilator.updatePowerAndLifetimeUsage();
         System.out.println("    ...Son is showering...");
         ventilator.setInUse(false); // Free the shower
         return true;
@@ -111,7 +111,7 @@ public class Son extends HouseHoldMember {
             return false;
         }
         fridge.setInUse(true);
-        fridge.useAppliance();
+        fridge.updatePowerAndLifetimeUsage();
         fridge.setInUse(false);
         System.out.println("    ...Son is eating...");
         return true;

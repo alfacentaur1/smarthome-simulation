@@ -3,7 +3,6 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.EventType;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class WateringSystem extends Appliance {
@@ -42,7 +41,7 @@ public class WateringSystem extends Appliance {
     private boolean startWatering() {
         if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
         this.setInUse(true);
-        this.useAppliance();
+        this.updatePowerAndLifetimeUsage();
         System.out.println("    ...Watering system is starting to water plants...");
         return true;
     }

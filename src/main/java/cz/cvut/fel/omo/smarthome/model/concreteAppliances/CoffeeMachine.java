@@ -3,7 +3,6 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.EventType;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class CoffeeMachine extends Appliance {
@@ -42,7 +41,7 @@ public class CoffeeMachine extends Appliance {
     private boolean makeCoffee() {
         if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
         this.setInUse(true);
-        this.useAppliance();
+        this.updatePowerAndLifetimeUsage();
         System.out.println("    ...Coffee machine is brewing coffee...");
         System.out.println("    ...Coffee is ready...");
         this.setInUse(false);

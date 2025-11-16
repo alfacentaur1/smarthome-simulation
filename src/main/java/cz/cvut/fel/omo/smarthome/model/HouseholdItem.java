@@ -1,5 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model;
 
+import lombok.Getter;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,6 +12,7 @@ public abstract class HouseholdItem {
     private List<Event> handledEvents = new ArrayList<>();
     private String model;
     private Room room;
+    @Getter
     private int usageLifetime;
 
     public HouseholdItem(String name, String manufacturer, String model, Room room) {
@@ -24,6 +27,7 @@ public abstract class HouseholdItem {
     public String getName() {
         return name;
     }
+
     public Room getRoom() {
         return room;
     }
@@ -44,7 +48,8 @@ public abstract class HouseholdItem {
         this.usageLifetime = 10;
     }
 
-    public int getUsageLifetime() {
-        return usageLifetime;
+    public void resetUsageLifetime() {
+        this.usageLifetime = 10;
     }
+
 }

@@ -3,7 +3,6 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.EventType;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class LightningSystem extends Appliance {
@@ -64,7 +63,7 @@ public class LightningSystem extends Appliance {
         }
 
         this.setInUse(true);
-        this.useAppliance();
+        this.updatePowerAndLifetimeUsage();
         System.out.println("    ...Lights turning ON (Mode: " + mode + ")...");
         this.setInUse(false);
         return true;
@@ -72,7 +71,7 @@ public class LightningSystem extends Appliance {
 
     private boolean turnOffLights() {
         this.setInUse(true);
-        this.useAppliance();
+        this.updatePowerAndLifetimeUsage();
         System.out.println("    ...Lights turning OFF...");
         this.setInUse(false);
         return true;

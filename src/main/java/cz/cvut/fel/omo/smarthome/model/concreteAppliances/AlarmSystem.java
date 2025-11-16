@@ -46,7 +46,7 @@ public class AlarmSystem extends Appliance {
         if (this.isInUse()) return false;
 
         this.setInUse(true);
-        this.useAppliance();
+        this.updatePowerAndLifetimeUsage();
         this.decreaseUsageLifetime();
 
         this.playAlarmSound();
