@@ -45,6 +45,7 @@ public class Son extends HouseHoldMember {
                 if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
                     actionSuccess = this.startShowering((Appliance) itemOpt.get());
                 }
+                break;
 
             case HUNGER:
                 if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {

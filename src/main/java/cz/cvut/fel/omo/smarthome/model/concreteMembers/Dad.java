@@ -33,6 +33,7 @@ public class Dad extends HouseHoldMember {
                 if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
                     actionSuccess = this.closeMainWaterValve((Appliance) itemOpt.get());
                 }
+                break;
 
             case REPAIR_NEEDED:
                 if (itemOpt.isPresent()) {
@@ -54,6 +55,7 @@ public class Dad extends HouseHoldMember {
                 if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
                     actionSuccess = this.startShowering((Appliance) itemOpt.get());
                 }
+                break;
 
 
             case BURGLAR_ALARM:
