@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
+import cz.cvut.fel.omo.smarthome.model.EventType;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class Ventilation extends Appliance {
@@ -11,41 +12,47 @@ public class Ventilation extends Appliance {
         super(name, manufacturer, model, room);
     }
 
-    /**
-     * The Ventilation's unique "brain".
-     */
     @Override
     protected void processEvent(Event event) {
+        boolean actionSuccess = false;
 
         switch (event.getEventType()) {
-
             case LOW_HUMIDITY_DETECTED:
-                this.turnOn();
-                completeCurrentAction();
-                break;
-
             case SMOKE_DETECTED:
-                this.turnOn(); // Get smoke out
-                completeCurrentAction();
+                actionSuccess = this.turnOn();
                 break;
-
             default:
-                completeCurrentAction();
+                actionSuccess = true;
                 break;
         }
-        handledEvents.add(event);
-    }
 
-    // --- Unique Actions ---
-    public void turnOn() {
-        System.out.println("    ...Ventilation is turning ON...");
-    }
-    public void turnOff() {
-        System.out.println("    ...Ventilation is turning OFF...");
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            this.todoList.add(event);
+        }
+
+        completeCurrentAction();
     }
 
     @Override
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
+    }
+
+    private boolean turnOn() {
+        if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
+        this.setInUse(true);
+        this.useAppliance();
+        this.decreaseUsageLifetime();
+        System.out.println("    ...Ventilation is turning ON...");
+        return true;
+    }
+
+    private boolean turnOff() {
+        if (!this.isInUse()) return true;
+        this.setInUse(false);
+        System.out.println("    ...Ventilation is turning OFF...");
+        return true;
     }
 }

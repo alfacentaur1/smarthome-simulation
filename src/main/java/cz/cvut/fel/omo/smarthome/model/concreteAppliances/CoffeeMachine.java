@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
+import cz.cvut.fel.omo.smarthome.model.EventType;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class CoffeeMachine extends Appliance {
@@ -11,34 +12,43 @@ public class CoffeeMachine extends Appliance {
         super(name, manufacturer, model, room);
     }
 
-    /**
-     * The CoffeeMachine's unique "brain".
-     */
     @Override
     protected void processEvent(Event event) {
+        boolean actionSuccess = false;
 
         switch (event.getEventType()) {
-
             case TIME_TO_WAKE_UP:
-                this.makeCoffee();
-                completeCurrentAction();
+                actionSuccess = this.makeCoffee();
                 break;
-
             default:
-                completeCurrentAction();
+                actionSuccess = true;
                 break;
         }
-        handledEvents.add(event);
-    }
 
-    // --- Unique Actions ---
-    public void makeCoffee() {
-        System.out.println("    ...Coffee machine is brewing coffee...");
-        System.out.println("    ...Coffee is ready...");
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            this.todoList.add(event);
+        }
+
+
     }
 
     @Override
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
     }
+
+    private boolean makeCoffee() {
+        if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
+        this.setInUse(true);
+        this.useAppliance();
+        System.out.println("    ...Coffee machine is brewing coffee...");
+        System.out.println("    ...Coffee is ready...");
+        this.setInUse(false);
+        this.completeCurrentAction();
+        return true;
+    }
+
+
 }

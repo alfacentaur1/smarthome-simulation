@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
+import cz.cvut.fel.omo.smarthome.model.EventType;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class PetFeeder extends Appliance {
@@ -11,33 +12,38 @@ public class PetFeeder extends Appliance {
         super(name, manufacturer, model, room);
     }
 
-    /**
-     * The PetFeeder's unique "brain".
-     */
     @Override
     protected void processEvent(Event event) {
+        boolean actionSuccess = false;
 
         switch (event.getEventType()) {
-
-            case PET_NEEDS_FOOD: // Reacts to the pet
-                this.dispenseFood();
-                completeCurrentAction();
+            case PET_NEEDS_FOOD:
+                actionSuccess = this.dispenseFood();
                 break;
-
             default:
-                completeCurrentAction();
+                actionSuccess = true;
                 break;
         }
-        handledEvents.add(event);
-    }
 
-    // --- Unique Actions ---
-    public void dispenseFood() {
-        System.out.println("    ...Pet Feeder is dispensing food...");
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            this.todoList.add(event);
+        }
+        completeCurrentAction();
     }
 
     @Override
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
+    }
+
+    private boolean dispenseFood() {
+        if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
+        this.setInUse(true);
+        this.useAppliance();
+        System.out.println("    ...Pet Feeder is dispensing food...");
+        this.setInUse(false);
+        return true;
     }
 }

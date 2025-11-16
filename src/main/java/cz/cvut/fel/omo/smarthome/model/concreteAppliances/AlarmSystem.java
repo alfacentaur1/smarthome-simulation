@@ -9,35 +9,32 @@ public class AlarmSystem extends Appliance {
 
     public AlarmSystem(String name, String manufacturer, String model, Room room) {
         super(name, manufacturer, model, room);
-
     }
 
-    /**
-     * The AlarmSystem's unique "brain".
-     */
     @Override
     protected void processEvent(Event event) {
+        boolean actionSuccess = false;
 
         switch (event.getEventType()) {
-
             case BURGLAR_ALARM:
-                this.playAlarmSound();
-                this.callPolice();
-                completeCurrentAction();
+                actionSuccess = this.activateAlarm(true);
                 break;
 
             case FIRE_ALARM:
-                this.playAlarmSound();
-                this.unlockALlDoors();
-                this.callEmergencyServices();
-                completeCurrentAction();
+                actionSuccess = this.activateAlarm(false);
                 break;
 
             default:
-                completeCurrentAction();
+                actionSuccess = true;
                 break;
         }
-        handledEvents.add(event);
+
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            this.todoList.add(event);
+        }
+        completeCurrentAction();
     }
 
     @Override
@@ -45,17 +42,35 @@ public class AlarmSystem extends Appliance {
         visitor.visit(this);
     }
 
-    // --- Unique Actions ---
-    public void playAlarmSound() {
+    private boolean activateAlarm(boolean isBurglar) {
+        if (this.isInUse()) return false;
+
+        this.setInUse(true);
+        this.useAppliance();
+        this.decreaseUsageLifetime();
+
+        this.playAlarmSound();
+        if (isBurglar) {
+            this.callPolice();
+        } else {
+            this.unlockALlDoors();
+            this.callEmergencyServices();
+        }
+
+        this.setInUse(false);
+        return true;
+    }
+
+    private void playAlarmSound() {
         System.out.println("    ...WEE WOO WEE WOO! Alarm is sounding!...");
     }
-    public void unlockALlDoors() {
+    private void unlockALlDoors() {
         System.out.println("    ...All doors unlocked for escape...");
     }
-    public void callEmergencyServices() {
+    private void callEmergencyServices() {
         System.out.println("    ...Calling 112...");
     }
-    public void callPolice() {
+    private void callPolice() {
         System.out.println("    ...Calling 158...");
     }
 }
