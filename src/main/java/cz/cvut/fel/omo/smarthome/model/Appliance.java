@@ -1,6 +1,9 @@
 package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.visitor.Element;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
@@ -10,10 +13,10 @@ import java.util.PriorityQueue;
  * The base abstract class for all appliances.
  * It is also an Observer and can process events from a queue.
  */
-public abstract class Appliance extends HouseholdItem implements PowerConsumption, Observer {
+public abstract class Appliance extends HouseholdItem implements PowerConsumption, Observer, Element {
 
-    private int powerConsumption;
-    private int totalEnergyConsumed = 0;
+    protected int powerConsumption;
+    protected int totalEnergyConsumed = 0;
 
     protected boolean isInAction = false;
     protected Queue<Event> todoList;
@@ -67,10 +70,23 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
      */
     protected abstract void processEvent(Event event);
 
+
+    @Override
+    public abstract void accept(ReportVisitor visitor);
+
     @Override
     public int getPowerConsumption() { return powerConsumption; }
 
     public void useAppliance() {
         this.totalEnergyConsumed += powerConsumption;
+    }
+
+
+    public int getTotalEnergyConsumed() {
+        return totalEnergyConsumed;
+    }
+
+    public List<Event> getHandledEvents() {
+        return handledEvents;
     }
 }

@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class Granny extends HouseHoldMember {
 
@@ -52,6 +53,11 @@ public class Granny extends HouseHoldMember {
 
     @Override
     public void generateEvent() {
+    }
+
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
     }
 }
 

@@ -3,11 +3,13 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class AlarmSystem extends Appliance {
 
     public AlarmSystem(String name, String manufacturer, String model, Room room) {
         super(name, manufacturer, model, room);
+
     }
 
     /**
@@ -36,6 +38,11 @@ public class AlarmSystem extends Appliance {
                 break;
         }
         handledEvents.add(event);
+    }
+
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
     }
 
     // --- Unique Actions ---

@@ -1,12 +1,15 @@
 package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.visitor.Element;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 import java.util.PriorityQueue;
 
-public abstract class HouseHoldMember implements MemberActions, Observer {
+public abstract class HouseHoldMember implements MemberActions, Observer, Element {
 
     private String name;
     private int age;
@@ -58,4 +61,11 @@ public abstract class HouseHoldMember implements MemberActions, Observer {
         fromRoom.removeMember(this);
         toRoom.addMember(this);
     };
+
+    public List<Event> getHandledEvents() {
+        return handledEvents;
+    }
+
+    @Override
+    public abstract void accept(ReportVisitor visitor);
 }

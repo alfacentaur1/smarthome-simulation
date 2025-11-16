@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class Blinds extends Appliance {
 
@@ -41,5 +42,10 @@ public class Blinds extends Appliance {
     }
     public void close() {
         System.out.println("    ...Blinds are closing due to high wind...");
+    }
+
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
     }
 }

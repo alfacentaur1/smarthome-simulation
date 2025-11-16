@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class PetFeeder extends Appliance {
 
@@ -33,5 +34,10 @@ public class PetFeeder extends Appliance {
     // --- Unique Actions ---
     public void dispenseFood() {
         System.out.println("    ...Pet Feeder is dispensing food...");
+    }
+
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
     }
 }

@@ -1,5 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model;
 
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,4 +21,16 @@ public class House {
     public List<HouseHoldMember> getMembers() { return members; }
     public List<Appliance> getAppliances() { return appliances; }
     public List<Sensor> getSensors() { return sensors; }
+
+    /**
+     * Collect data for report using Visitor pattern
+     **/
+    public void collectData(ReportVisitor visitor) {
+        for(HouseHoldMember member : members){
+            member.accept(visitor);
+        }
+        for(Appliance appliance : appliances){
+            appliance.accept(visitor);
+        }
+    }
 }

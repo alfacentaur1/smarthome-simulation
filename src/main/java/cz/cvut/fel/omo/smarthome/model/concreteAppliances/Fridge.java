@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class Fridge extends Appliance {
 
@@ -19,5 +20,10 @@ public class Fridge extends Appliance {
     protected void processEvent(Event event) {
         // This appliance is not smart, so it ignores all events
         completeCurrentAction();
+    }
+
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
     }
 }

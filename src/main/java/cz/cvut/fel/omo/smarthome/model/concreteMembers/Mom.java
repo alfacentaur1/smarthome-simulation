@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class Mom extends HouseHoldMember {
 
@@ -43,6 +44,11 @@ public class Mom extends HouseHoldMember {
         handledEvents.add(event);
     }
 
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
+    }
+
     // --- Mom's Unique Actions ---
 
     private void orderGroceries() {
@@ -59,7 +65,7 @@ public class Mom extends HouseHoldMember {
 
     private void startCooking() {
         System.out.println("    ...Mom is starting to cook dinner...");
-        // This method must eventually call completeCurrentAction() itself
+
     }
 
     // --- Other Inherited Methods (must be here because of MemberActions) ---

@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class Pet extends HouseHoldMember {
 
@@ -50,6 +51,11 @@ public class Pet extends HouseHoldMember {
 
     @Override
     public void generateEvent() { }
+
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
+    }
 
 }
 

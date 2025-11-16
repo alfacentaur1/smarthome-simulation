@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class LightningSystem extends Appliance {
 
@@ -46,5 +47,10 @@ public class LightningSystem extends Appliance {
     }
     public void turnOffLights(Room room) {
         System.out.println("    ...Lights are turning OFF in " +  room.getName() + "...");
+    }
+
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
     }
 }

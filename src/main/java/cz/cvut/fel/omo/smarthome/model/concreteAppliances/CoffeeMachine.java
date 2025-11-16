@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class CoffeeMachine extends Appliance {
 
@@ -34,5 +35,10 @@ public class CoffeeMachine extends Appliance {
     public void makeCoffee() {
         System.out.println("    ...Coffee machine is brewing coffee...");
         System.out.println("    ...Coffee is ready...");
+    }
+
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
     }
 }

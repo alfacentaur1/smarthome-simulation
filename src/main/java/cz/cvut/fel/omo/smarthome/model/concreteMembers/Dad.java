@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class Dad extends HouseHoldMember {
 
@@ -41,6 +42,11 @@ public class Dad extends HouseHoldMember {
                 break;
         }
         handledEvents.add(event);
+    }
+
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
     }
 
     // --- Dad's Unique Actions ---
