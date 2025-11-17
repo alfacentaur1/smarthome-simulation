@@ -1,1 +1,8 @@
 //start of changelog
+
+16.11. basic structure of project 
+ -- event handling, observer, visitor, factory, builder
+ -- observer for notifying for handling events
+ -- visitor for generating reports
+ -- factory for creating sports equipment and appliances
+ -- builder for bulding house structure
