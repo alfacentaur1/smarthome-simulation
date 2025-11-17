@@ -22,7 +22,6 @@ public class WindSensor extends Sensor {
     }
 
     public void notifyObservers() {
-
     }
     public void generateWindyEvent() {
 

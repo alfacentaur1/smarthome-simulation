@@ -23,15 +23,14 @@ public class LightSensor extends Sensor {
 
     public void notifyObservers() {
     }
-    public void generateDaylightEvent() {
 
-    }
 
-    public void generateNightEvent() {
-
-    }
 
     public void generateRoomDarkEvent() {
+
+    }
+
+    public void generateRoomBrightEvent() {
 
     }
 }

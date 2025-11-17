@@ -19,5 +19,8 @@ public enum EventType {
     SMOKE_DETECTED,
     TIME_TO_WATER,
     EVENING_MODE,
-    SPORTS_TIME
+    SPORTS_TIME,
+    HUNGER,
+    START_KNITTING,
+    STUDY
 }

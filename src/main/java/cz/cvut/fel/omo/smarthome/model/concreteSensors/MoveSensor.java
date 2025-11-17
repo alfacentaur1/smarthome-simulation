@@ -24,23 +24,8 @@ public class MoveSensor extends Sensor {
     public void notifyObservers() {
 
     }
-    public void generateMoveInLivingRoomEvent() {
 
-    }
-
-    public void generateMoveInKitchenEvent() {
-
-    }
-
-    public void generateMoveInBedroomEvent() {
-
-    }
-
-    public void generateMoveInGardenEvent() {
-
-    }
-
-    public void generateNoMoveInHouseEvent() {
+    public void generateMovementDetectedEvent() {
 
     }
 }
