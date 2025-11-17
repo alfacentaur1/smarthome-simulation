@@ -11,7 +11,20 @@ public abstract class Sensor implements Subject {
 
     private String name;
     private String model;
-    private boolean eventActive;
+
+    public Sensor(String name, String model) {
+        this.name = name;
+        this.model = model;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
 
 
 }

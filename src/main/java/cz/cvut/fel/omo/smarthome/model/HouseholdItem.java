@@ -10,7 +10,6 @@ public abstract class HouseholdItem {
     private List<Event> handledEvents = new ArrayList<>();
     private String model;
     private Room room;
-    private int usageLifetime;
 
     public HouseholdItem(String name, String manufacturer, String model, Room room) {
         this.name = name;
@@ -18,7 +17,6 @@ public abstract class HouseholdItem {
         this.model = model;
         this.room = room;
         this.inUse = false;
-        this.usageLifetime = 10;
     }
 
     public String getName() {
@@ -36,15 +34,5 @@ public abstract class HouseholdItem {
         this.inUse = inUse;
     }
 
-    public void decreaseUsageLifetime() {
-        this.usageLifetime--;
-    }
 
-    public void repair() {
-        this.usageLifetime = 10;
-    }
-
-    public int getUsageLifetime() {
-        return usageLifetime;
-    }
 }

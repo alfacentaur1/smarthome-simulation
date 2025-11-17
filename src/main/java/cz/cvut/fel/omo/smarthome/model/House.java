@@ -41,4 +41,8 @@ public class House {
         return Optional.empty();
 
     }
+
+    public void addRoom(Room room) {
+        this.rooms.add(room);
+    }
 }

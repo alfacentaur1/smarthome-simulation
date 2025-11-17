@@ -99,10 +99,4 @@ public class Mom extends HouseHoldMember {
         return true;
     }
 
-
-    // --- Other Inherited Methods ---
-
-    @Override
-    public void generateEvent() {
-    }
 }

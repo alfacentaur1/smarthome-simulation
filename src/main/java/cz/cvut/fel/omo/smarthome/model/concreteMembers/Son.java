@@ -117,9 +117,5 @@ public class Son extends HouseHoldMember {
         return true;
     }
 
-    // --- Other Inherited Methods ---
-
-    @Override
-    public void generateEvent() { }
 
 }

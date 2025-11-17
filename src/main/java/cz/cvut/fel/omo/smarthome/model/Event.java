@@ -7,7 +7,6 @@ import java.util.Optional;
 
 public class Event implements Comparable<Event> {
     private String name;
-    private boolean handled;
     private Room room;
     private int priority;
     private EventType eventType;
@@ -16,7 +15,6 @@ public class Event implements Comparable<Event> {
     public Event(String name, Room room, int priority, EventType eventType, Optional<HouseholdItem> itemToUse) {
         this.itemToUse = itemToUse;
         this.name = name;
-        this.handled = false;
         this.room = room;
         this.priority = priority;
         this.eventType = eventType;
