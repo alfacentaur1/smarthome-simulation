@@ -1,12 +1,16 @@
 package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.state.ApplianceOffState;
+import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentOperationalState;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.util.*;
+
+import static java.util.Optional.empty;
 
 @Getter
 @Setter
@@ -22,9 +26,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     protected List<HouseholdItem> allowedItems;
 
     protected Room currentRoom;
-
-    //bag for finding free item to use, to generate events
-    //in simulation class we will be calling this method, we need to build the house first
+    //we need to manually call this reference when creating members AFTER creating the house :)
     protected House house;
 
     protected HouseHoldMember(String name, int age, Room startRoom) {
@@ -34,11 +36,9 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();
         this.allowedItems = new ArrayList<>();
-
-        if (startRoom != null) {
-            startRoom.addMember(this);
-        }
+        startRoom.addMember(this);
     }
+
 
     @Override
     public void update(Event event) {
@@ -100,4 +100,26 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
 
     @Override
     public abstract void generateEvent();
+
+    private Optional<SportsEquipment> getFreeSportsEquipment(List<HouseholdItem> sportsEquipments) {
+        for (HouseholdItem item : sportsEquipments) {
+            if (item instanceof SportsEquipment equipment) {
+                if (!equipment.isInUse() && isAllowedToUse(equipment) && equipment.getState() instanceof SportsEquipmentOperationalState) {
+                    return Optional.of(equipment);
+                }
+            }
+        }
+        return empty(); // no free equipment found
+    }
+
+    private Optional<Appliance> getFreeAppliance(List<HouseholdItem> appliances) {
+        for (HouseholdItem item : appliances) {
+            if (item instanceof Appliance appliance) {
+                if (!appliance.isInUse() && isAllowedToUse(appliance) && appliance.getState() instanceof ApplianceOffState) {
+                    return Optional.of(appliance);
+                }
+            }
+        }
+        return empty(); // no free appliance found
+    }
 }

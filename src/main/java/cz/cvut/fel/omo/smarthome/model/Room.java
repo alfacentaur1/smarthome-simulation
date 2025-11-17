@@ -14,16 +14,18 @@ public class Room implements InfoAboutRoom {
     private List<Appliance> appliances;
     private List<SportsEquipment> sportsEquipment;
     private List<HouseHoldMember> householdMembers;
+    private House house;
 
     public Room(String name, int areaSquareMeters, List<Sensor> sensors,
                 List<Appliance> appliances, List<SportsEquipment> sportsEquipment,
-                List<HouseHoldMember> householdMembers) {
+                List<HouseHoldMember> householdMembers, House house) {
         this.name = name;
         this.areaSquareMeters = areaSquareMeters;
         this.sensors = sensors;
         this.appliances = appliances;
         this.sportsEquipment = sportsEquipment;
         this.householdMembers = householdMembers;
+        this.house = house;
     }
 
 

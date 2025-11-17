@@ -24,7 +24,7 @@ public class Dad extends HouseHoldMember {
             HouseholdItem item = itemOpt.get();
             //if is not allowed to use, skip
             if (!isAllowedToUse(item)) {
-                System.out.println("    DAD: I'm not allowed to use" + item.getName();
+                System.out.println("    DAD: I'm not allowed to use" + item.getName());
                 completeCurrentAction();
                 return;
             }

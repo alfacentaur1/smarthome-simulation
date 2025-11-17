@@ -3,7 +3,11 @@ package cz.cvut.fel.omo.smarthome.model;
 import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentState;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 public abstract class SportsEquipment extends HouseholdItem {
     protected SportsEquipmentState state;
 
