@@ -40,7 +40,7 @@ public class Door extends Appliance {
     private boolean lock() {
         if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
         this.setInUse(true);
-        this.useAppliance();
+        this.updatePowerAndLifetimeUsage();
         System.out.println("Door " + this.getName() + " locked.");
         this.setInUse(false);
         this.completeCurrentAction();
@@ -50,7 +50,7 @@ public class Door extends Appliance {
     private boolean unlock() {
         if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
         this.setInUse(true);
-        this.useAppliance();
+        this.updatePowerAndLifetimeUsage();
         System.out.println("    ...Door " + getName() + " is unlocking for safety...");
         this.setInUse(false);
         this.completeCurrentAction();

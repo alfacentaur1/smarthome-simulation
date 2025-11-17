@@ -1,5 +1,4 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
-import cz.cvut.fel.omo.smarthome.model.House;
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
@@ -79,7 +78,7 @@ public class Mom extends HouseHoldMember {
             return false;
         }
         fridge.setInUse(true);
-        fridge.useAppliance();
+        fridge.updatePowerAndLifetimeUsage();
         fridge.setInUse(false);
         System.out.println("...Mom is starting to cook dinner...");
         return true;
@@ -93,7 +92,7 @@ public class Mom extends HouseHoldMember {
             return false;
         }
         wateringSystem.setInUse(true);
-        wateringSystem.useAppliance();
+        wateringSystem.updatePowerAndLifetimeUsage();
         wateringSystem.setInUse(false);
         System.out.println("...Mom is starting to water the plants...");
         return true;

@@ -14,23 +14,18 @@ public class Ventilation extends Appliance {
 
     @Override
     protected void processEvent(Event event) {
-        boolean actionSuccess = false;
-
         switch (event.getEventType()) {
             case LOW_HUMIDITY_DETECTED:
             case SMOKE_DETECTED:
-                actionSuccess = this.turnOn();
+                this.turnOn();
                 break;
             default:
-                actionSuccess = true;
+                //no action needed for other events
                 break;
         }
 
-        if (actionSuccess) {
-            handledEvents.add(event);
-        } else {
-            this.todoList.add(event);
-        }
+        //assuming the action is always succeeds in starting, and the state handles whether it can actually be performed.
+        handledEvents.add(event);
 
         completeCurrentAction();
     }
@@ -40,19 +35,20 @@ public class Ventilation extends Appliance {
         visitor.visit(this);
     }
 
-    private boolean turnOn() {
-        if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
-        this.setInUse(true);
-        this.useAppliance();
-        this.decreaseUsageLifetime();
-        System.out.println("    ...Ventilation is turning ON...");
-        return true;
-    }
-
-    private boolean turnOff() {
-        if (!this.isInUse()) return true;
-        this.setInUse(false);
-        System.out.println("    ...Ventilation is turning OFF...");
-        return true;
-    }
+//    private boolean turnOn() {
+//        if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
+//        this.setInUse(true);
+//        this.useAppliance();
+//        this.decreaseUsageLifetime();
+//        System.out.println("    ...Ventilation is turning ON...");
+//        return true;
+//    }
+//
+//    @Override
+//    public boolean turnOff() {
+//        if (!this.isInUse()) return true;
+//        this.setInUse(false);
+//        System.out.println("    ...Ventilation is turning OFF...");
+//        return true;
+//    }
 }

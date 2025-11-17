@@ -1,15 +1,23 @@
 package cz.cvut.fel.omo.smarthome.model;
 
+import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentState;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public abstract class SportsEquipment extends HouseholdItem {
-    protected String currentState;
-    protected boolean isInUse;
+    protected SportsEquipmentState state;
 
 
     public SportsEquipment(String name, String manufacturer, String model, Room room) {
         super(name, manufacturer, model, room);
+    }
+
+    public void use(){
+        this.state = state.use(this);
+    }
+
+    public void repair(){
+        this.state = state.repair(this);
     }
 
     public abstract void startExercise();

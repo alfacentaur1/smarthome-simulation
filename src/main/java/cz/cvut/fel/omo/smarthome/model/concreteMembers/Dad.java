@@ -90,7 +90,7 @@ public class Dad extends HouseHoldMember {
     private boolean closeMainWaterValve(Appliance wateringSystem) {
         wateringSystem.setInUse(false);
         //we are not checking lifetime, because in real life, closing valve does not wear it out
-        wateringSystem.useAppliance();
+        wateringSystem.updatePowerAndLifetimeUsage();
         System.out.println("    ...Dad is closing the main water valve...");
         return true;
     }
@@ -103,7 +103,7 @@ public class Dad extends HouseHoldMember {
             return false;
         }
         ventilator.setInUse(true);
-        ventilator.useAppliance();
+        ventilator.updatePowerAndLifetimeUsage();
         System.out.println("    ...Dad is showering...");
         ventilator.setInUse(false); // Free the shower
         return true;
@@ -125,7 +125,7 @@ public class Dad extends HouseHoldMember {
             return false;
         }
         shower.setInUse(true);
-        shower.useAppliance();
+        shower.updatePowerAndLifetimeUsage();
         System.out.println("    ...Dad is starting to shower...");
         shower.setInUse(false); // Free the shower
         return true;
@@ -143,7 +143,7 @@ public class Dad extends HouseHoldMember {
 
 
         coffeeMachine.setInUse(true);
-        coffeeMachine.useAppliance();
+        coffeeMachine.updatePowerAndLifetimeUsage();
         System.out.println("    ...Dad is drinking coffee...");
         coffeeMachine.setInUse(false); // Free the machine
         return true;
