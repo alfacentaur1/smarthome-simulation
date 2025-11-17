@@ -54,7 +54,14 @@ public double calculateTotalConsumptionCost() {
     //default is 0 if no pricing strategy
     return 0;
 }
-
+    public List<HouseholdItem> getAllHouseholdItems() {
+        List<HouseholdItem> items = new ArrayList<>();
+        for (Room room : rooms) {
+            items.addAll(room.getAppliances());
+            items.addAll(room.getEquipments());
+        }
+        return items;
+    }
 
     public void addRoom(Room room) {
         this.rooms.add(room);

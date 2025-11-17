@@ -101,10 +101,10 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     @Override
     public abstract void generateEvent();
 
-    private Optional<SportsEquipment> getFreeSportsEquipment(List<HouseholdItem> sportsEquipments) {
+    protected Optional<SportsEquipment> getFreeSportsEquipment(List<HouseholdItem> sportsEquipments) {
         for (HouseholdItem item : sportsEquipments) {
             if (item instanceof SportsEquipment equipment) {
-                if (!equipment.isInUse() && isAllowedToUse(equipment) && equipment.getState() instanceof SportsEquipmentOperationalState) {
+                if (!equipment.isInUse() && isAllowedToUse(equipment) && equipment.isAvailable()) {
                     return Optional.of(equipment);
                 }
             }
@@ -112,10 +112,10 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         return empty(); // no free equipment found
     }
 
-    private Optional<Appliance> getFreeAppliance(List<HouseholdItem> appliances) {
+    protected Optional<Appliance> getFreeAppliance(List<HouseholdItem> appliances) {
         for (HouseholdItem item : appliances) {
             if (item instanceof Appliance appliance) {
-                if (!appliance.isInUse() && isAllowedToUse(appliance) && appliance.getState() instanceof ApplianceOffState) {
+                if (!appliance.isInUse() && isAllowedToUse(appliance) && appliance.isAvailable()) {
                     return Optional.of(appliance);
                 }
             }

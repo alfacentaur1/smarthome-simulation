@@ -1,9 +1,12 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
+import java.util.Random;
 
 public class Dad extends HouseHoldMember {
 
@@ -72,6 +75,9 @@ public class Dad extends HouseHoldMember {
                 actionSuccess = true;
                 break;
 
+            case SPORTS_TIME:
+                this.startSport(itemOpt);
+
             default:
                 System.out.println("    DAD: Ignoring event: " + event.getEventType());
                 return;
@@ -124,21 +130,6 @@ public class Dad extends HouseHoldMember {
         return true;
     }
 
-    private boolean startShower(Appliance shower){
-        if(shower.isInUse()){
-            System.out.println("    ...Dad CAN'T shower, shower is busy.");
-            return false;
-        }
-        if(shower.getUsageLifetime() <=0){
-            System.out.println("    ...Dad CAN'T shower, shower is broken.");
-            return false;
-        }
-        shower.setInUse(true);
-        shower.updatePowerAndLifetimeUsage();
-        System.out.println("    ...Dad is starting to shower...");
-        shower.setInUse(false); // Free the shower
-        return true;
-    }
 
     private boolean drinkCoffee(Appliance coffeeMachine) {
         if (coffeeMachine.isInUse()) {
@@ -160,22 +151,93 @@ public class Dad extends HouseHoldMember {
 
     @Override
     public void generateEvent(){
-        double dice = Math.random();
-        //if dad is busy, he cannot generate new events
-        if(this.isInAction){
+        Random rand = new Random();
+        if (this.isInAction) {
             return;
         }
 
-        // 40% chance dad does nothing - prevent spamming :)
-        if(dice > 0.4){
+        //60% chance, that dad does nothing - prevent spamming
+        double dice = rand.nextDouble();
+        if (dice > 0.4) {
             return;
         }
 
+        if (this.house == null) {
+            return;
+        }
+        //tag for fallback to action if first choice fails
+        boolean actionStarted = false;
 
-
-
+        if (dice < 0.2) {
+            actionStarted = trySport();
+            if (!actionStarted) {
+                actionStarted = tryAppliance();
+            }
+        } else {
+            actionStarted = tryAppliance();
+            if (!actionStarted) {
+                actionStarted = trySport();
+            }
+        }
+    }
+    //DAD can use everything
+    //assign implicit prio 10
+    private boolean trySport(){
+        Optional<SportsEquipment> equipmentOpt = getFreeSportsEquipment(this.house.getAllHouseholdItems());
+        if(equipmentOpt.isPresent()){
+            Event sportEvent = new Event(
+                    "SPORTS_ACTIVITY",
+                    equipmentOpt.get().getRoom(),
+                    10,
+                    EventType.SPORTS_TIME,
+                    Optional.of(equipmentOpt.get())
+            );
+            // dad is his own observer for sports events :)
+            this.update(sportEvent);
+            return true;
+        }
+        return false;
     }
 
+    //TODO implement this using state pattern later
+    //based on passed instance, call appropriate method on the current instance
+    private boolean startSport(Optional<HouseholdItem> itemOpt){
+        //if instance is free, use it else return false
+        return true;
+    };
 
+    //assign implicit prio 10
+    private boolean tryAppliance(){
+        Optional <Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
+        if(applianceOpt.isPresent()){
+            //decide which appliance to use based on type
+            if(applianceOpt.get() instanceof Ventilation){
+                Event applianceEvent = new Event(
+                        "SHOWER_TIME",
+                        applianceOpt.get().getRoom(),
+                        10,
+                        EventType.SHOWERING,
+                        Optional.of(applianceOpt.get())
+                );
+                this.update(applianceEvent);
+                return true;
+                // dad is his own observer for appliance events :)
+            }
+            else if(applianceOpt.get() instanceof CoffeeMachine){
+                Event applianceEvent = new Event(
+                        "COFFEE_TIME",
+                        applianceOpt.get().getRoom(),
+                        10,
+                        EventType.COFFEE_READY,
+                        Optional.of(applianceOpt.get())
+                );
+                this.update(applianceEvent);
+                return true;
+            }
+        return false;
+
+    }
+        return false;
+    }
 
 }

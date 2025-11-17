@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.smarthome.model;
 
+import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentNotInUseState;
 import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentState;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
@@ -18,6 +19,10 @@ public abstract class SportsEquipment extends HouseholdItem {
 
     public void use(){
         this.state = state.use(this);
+    }
+
+    public boolean isAvailable(){
+        return !(this.state instanceof SportsEquipmentNotInUseState);
     }
 
 

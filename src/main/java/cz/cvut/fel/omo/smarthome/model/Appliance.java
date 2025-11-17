@@ -39,6 +39,10 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
         this.usageLifetime = 10; // Default usage lifetime
     }
 
+    public boolean isAvailable(){
+        return this.state instanceof ApplianceOffState;
+    }
+
     /**
      * Called directly by a Sensor (Subject).
      */
