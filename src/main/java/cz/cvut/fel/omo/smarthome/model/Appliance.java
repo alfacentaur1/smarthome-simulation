@@ -111,6 +111,8 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
         this.state = state.use(this);
     }
 
+
+
     public void repair(){
         this.state = state.repair(this);
     }
@@ -127,9 +129,6 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
         this.usageLifetime--;
     }
 
-    public void repair() {
-        this.usageLifetime = 10;
-    }
 
     public int getUsageLifetime() {
         return usageLifetime;
