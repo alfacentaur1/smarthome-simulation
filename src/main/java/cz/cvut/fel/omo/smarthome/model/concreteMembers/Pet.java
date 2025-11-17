@@ -79,10 +79,4 @@ public class Pet extends HouseHoldMember {
     }
 
 
-
-    // --- Other Inherited Methods ---
-
-    @Override
-    public void generateEvent() { }
-
 }
