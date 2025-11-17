@@ -22,6 +22,8 @@ public class Blinds extends Appliance {
             case TIME_TO_WAKE_UP:
                 actionSuccess = this.open();
                 break;
+
+            case
             default:
                 actionSuccess = true;
                 break;

@@ -22,5 +22,5 @@ public enum EventType {
     SPORTS_TIME,
     HUNGER,
     START_KNITTING,
-    STUDY
+    STUDY,
 }
