@@ -11,19 +11,38 @@ public class Room implements InfoAboutRoom{
     private List<SportsEquipment> sportsEquipment;
     private List<HouseHoldMember> householdMembers;
 
+    public Room(String name, boolean isOutdoor, int areaSquareMeters, List<Sensor> sensors,
+                List<Appliance> appliances, List<SportsEquipment> sportsEquipment,
+                List<HouseHoldMember> householdMembers) {
+        this.name = name;
+        this.isOutdoor = isOutdoor;
+        this.areaSquareMeters = areaSquareMeters;
+        this.sensors = sensors;
+        this.appliances = appliances;
+        this.sportsEquipment = sportsEquipment;
+        this.householdMembers = householdMembers;
+    }
+
+
+
     @Override
     public List<HouseHoldMember> getMembers() {
-        return List.of();
+        return householdMembers;
     }
 
     @Override
     public List<SportsEquipment> getEquipments() {
-        return List.of();
+        return sportsEquipment;
     }
 
     @Override
     public List<Appliance> getAppliances() {
-        return List.of();
+        return appliances;
+    }
+
+    @Override
+    public List<Sensor> getSensors() {
+        return sensors;
     }
 
     public void addMember(HouseHoldMember member) {
@@ -37,4 +56,14 @@ public class Room implements InfoAboutRoom{
     public void removeMember(HouseHoldMember member) {
         this.householdMembers.remove(member);
     }
+
+    public boolean isOutdoor() {
+        return isOutdoor;
+    }
+
+    public int getAreaSquareMeters() {
+        return areaSquareMeters;
+    }
+
+
 }

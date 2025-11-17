@@ -9,34 +9,26 @@ import java.util.Optional;
 import static java.util.Optional.empty;
 
 public class House {
-    private static House instance;
     private String name;
+    private String location;
     private List<Room> rooms = new ArrayList<>();
-    private List<HouseHoldMember> members = new ArrayList<>();
-    private List<Appliance> appliances = new ArrayList<>();
-    private List<Sensor> sensors = new ArrayList<>();
 
-    public House(String name) {
+    public House(String name, String location) {
+        this.name = name;
+        this.location = location;
     }
-
-
-    public void addRoom(Room room) { this.rooms.add(room); }
-    public void addMember(HouseHoldMember member) { this.members.add(member); }
-    public void addAppliance(Appliance appliance) { this.appliances.add(appliance); }
-    public void addSensor(Sensor sensor) { this.sensors.add(sensor); }
-    public List<HouseHoldMember> getMembers() { return members; }
-    public List<Appliance> getAppliances() { return appliances; }
-    public List<Sensor> getSensors() { return sensors; }
 
     /**
      * Collect data for report using Visitor pattern
      **/
     public void collectData(ReportVisitor visitor) {
-        for(HouseHoldMember member : members){
-            member.accept(visitor);
-        }
-        for(Appliance appliance : appliances){
-            appliance.accept(visitor);
+        for(Room room : rooms){
+            for(HouseHoldMember member : room.getMembers()){
+                member.accept(visitor);
+            }
+            for(Appliance appliance : room.getAppliances()){
+                appliance.accept(visitor);
+            }
         }
     }
 

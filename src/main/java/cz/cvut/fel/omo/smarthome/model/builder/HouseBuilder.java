@@ -8,8 +8,8 @@ import java.util.List;
 public class HouseBuilder {
     private House house;
 
-    public HouseBuilder(String name) {
-        this.house = new House(name);
+    public HouseBuilder(String name, String location) {
+        this.house = new House(name, location);
     }
 
     public HouseBuilder addRoom(Room room) {
@@ -17,18 +17,18 @@ public class HouseBuilder {
         return this;
     }
 
-    public HouseBuilder addMember(HouseHoldMember member) {
-        this.house.addMember(member);
+    public HouseBuilder addMember(HouseHoldMember member, Room room) {
+        room.addMember(member);
         return this;
     }
 
-    public HouseBuilder addAppliance(Appliance appliance) {
-        this.house.addAppliance(appliance);
+    public HouseBuilder addAppliance(Appliance appliance, Room room) {
+        room.getAppliances().add(appliance);
         return this;
     }
 
-    public HouseBuilder addSensor(Sensor sensor) {
-        this.house.addSensor(sensor);
+    public HouseBuilder addSensor(Sensor sensor, Room room) {
+        room.getSensors().add(sensor);
         return this;
     }
 

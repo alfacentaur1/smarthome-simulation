@@ -6,6 +6,7 @@ public interface InfoAboutRoom {
     List<HouseHoldMember> getMembers();
     List<SportsEquipment> getEquipments();
     List<Appliance> getAppliances();
+    List<Sensor> getSensors();
 
 
 }

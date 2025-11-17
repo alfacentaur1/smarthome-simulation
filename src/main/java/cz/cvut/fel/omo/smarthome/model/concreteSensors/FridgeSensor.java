@@ -27,15 +27,15 @@ public class FridgeSensor extends Sensor {
 
     @Override
     public void notifyObservers() {
-        Event event = new Event(
-                "FridgeSensor Event",
-                new Room(),
-                10,
-                EventType.FRIDGE_EMPTY,
-                null
-        );
-        for (Observer o : observers) {
-            o.update(event);
-        }
+//        Event event = new Event(
+//                "FridgeSensor Event",
+//                new Room(),
+//                10,
+//                EventType.FRIDGE_EMPTY,
+//                null
+//        );
+//        for (Observer o : observers) {
+//            o.update(event);
+//        }
     }
 }
