@@ -16,10 +16,7 @@ public class Door extends Appliance {
         boolean actionSuccess = false;
 
         switch (event.getEventType()) {
-            case FIRE_ALARM:
-                actionSuccess = this.lock();
-                break;
-            case BURGLAR_ALARM:
+            case FIRE_ALARM, BURGLAR_ALARM:
                 actionSuccess = this.unlock();
                 break;
             default:
