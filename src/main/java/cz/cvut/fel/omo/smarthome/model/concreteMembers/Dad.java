@@ -18,16 +18,26 @@ public class Dad extends HouseHoldMember {
     protected void processEvent(Event event) {
 
         Optional<HouseholdItem> itemOpt = event.getItemToUse();
-        boolean actionSuccess = false; // Flag to track if we handled it
+        boolean actionSuccess = false;
 
-        // 1. check if the event is in a different room, if so, move there
-        if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
-            System.out.println("    DAD: Moving to " + itemOpt.get().getRoom().getName() + " to handle: " + event.getEventType());
-            moveToRoom(itemOpt.get().getRoom());
+        if (itemOpt.isPresent()) {
+            HouseholdItem item = itemOpt.get();
+            //if is not allowed to use, skip
+            if (!isAllowedToUse(item)) {
+                System.out.println("    DAD: I'm not allowed to use" + item.getName();
+                completeCurrentAction();
+                return;
+            }
+            //if the event is in a different room, move there
+            if (item.getRoom() != this.currentRoom) {
+                System.out.println("    DAD: Moving to " + item.getRoom().getName() + " due to: " + event.getEventType());
+                moveToRoom(item.getRoom());
+            }
         }
 
         // 2. based on observers echo, decide what to do
         switch (event.getEventType()) {
+
 
             case PIPE_LEAK:
                 if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
@@ -56,7 +66,6 @@ public class Dad extends HouseHoldMember {
                     actionSuccess = this.startShowering((Appliance) itemOpt.get());
                 }
                 break;
-
 
             case BURGLAR_ALARM:
                 this.moveToRoom(event.getItemToUse().get().getRoom());
@@ -148,11 +157,25 @@ public class Dad extends HouseHoldMember {
         coffeeMachine.setInUse(false); // Free the machine
         return true;
     }
-    private boolean runToGarden(Room room){
-        this.moveToRoom(room);
-        System.out.println("    ...DAD is running to the garden...");
-        return true;
+
+    @Override
+    public void generateEvent(){
+        double dice = Math.random();
+        //if dad is busy, he cannot generate new events
+        if(this.isInAction){
+            return;
+        }
+
+        // 40% chance dad does nothing - prevent spamming :)
+        if(dice > 0.4){
+            return;
+        }
+
+
+
+
     }
+
 
 
 }

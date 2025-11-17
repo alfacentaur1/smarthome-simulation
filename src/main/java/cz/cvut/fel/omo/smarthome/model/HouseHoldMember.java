@@ -3,21 +3,29 @@ package cz.cvut.fel.omo.smarthome.model;
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+import lombok.Getter;
+import lombok.Setter;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Queue;
-import java.util.PriorityQueue;
+import java.util.*;
 
+@Getter
+@Setter
 public abstract class HouseHoldMember implements MemberActions, Observer, Element {
+
+
 
     private String name;
     private int age;
     protected boolean isInAction = false;
     protected Queue<Event> todoList;
     protected final List<Event> handledEvents;
+    protected List<HouseholdItem> allowedItems;
 
     protected Room currentRoom;
+
+    //bag for finding free item to use, to generate events
+    //in simulation class we will be calling this method, we need to build the house first
+    protected House house;
 
     protected HouseHoldMember(String name, int age, Room startRoom) {
         this.name = name;
@@ -25,6 +33,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         this.currentRoom = startRoom;
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();
+        this.allowedItems = new ArrayList<>();
 
         if (startRoom != null) {
             startRoom.addMember(this);
@@ -44,6 +53,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         }
     }
 
+
     public void updateSimulationTick() {
         if (!isInAction && !todoList.isEmpty()) {
             Event eventToProcess = todoList.poll();
@@ -60,12 +70,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
 
     protected abstract void processEvent(Event event);
 
-    public String getName() { return name; }
-    public int getAge() { return age; }
 
-    public Room getCurrentRoom() {
-        return this.currentRoom;
-    }
 
     public void moveToRoom(Room toRoom) {
         if (this.currentRoom != null) {
@@ -76,10 +81,23 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         this.currentRoom = toRoom;
     };
 
-    public List<Event> getHandledEvents() {
-        return handledEvents;
+    //method called by builder
+    public void addPermission(HouseholdItem item) {
+        if (item != null) {
+            this.allowedItems.add(item);
+        }}
+
+
+    //check if member is allowed to use the item (mainly used for sports equipment)
+    protected boolean isAllowedToUse(HouseholdItem item) {
+        return this.allowedItems.contains(item);
     }
+
+
 
     @Override
     public abstract void accept(ReportVisitor visitor);
+
+    @Override
+    public abstract void generateEvent();
 }

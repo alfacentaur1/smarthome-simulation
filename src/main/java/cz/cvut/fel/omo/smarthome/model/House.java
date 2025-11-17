@@ -21,7 +21,9 @@ public class House {
     @Getter
     private ElectricityPricingStrategy pricingStrategy;
 
-    public House(String name) {
+    public House(String name, String location) {
+        this.name = name;
+        this.location = location;
     }
 
     /**
@@ -38,20 +40,12 @@ public class House {
         }
     }
 
-    public Optional<Room> getGarden() {
-        for (Room room : rooms) {
-            if (room.getName().equals("Garden")) {
-                return Optional.of(room);
-            }
-        }
-        return Optional.empty();
-
-    }
-
 public double calculateTotalConsumptionCost() {
-    double totalConsumption = appliances.stream()
-            .mapToDouble(Appliance::getTotalEnergyConsumed)
-            .sum();
+    double totalConsumption = 0;
+    for(Room room : rooms){
+        for(Appliance appliance : room.getAppliances()){
+            totalConsumption = appliance.getTotalEnergyConsumed();
+        }}
 
     if (pricingStrategy != null) {
         return totalConsumption * pricingStrategy.calculateElectricityPrice();
@@ -60,5 +54,11 @@ public double calculateTotalConsumptionCost() {
     //default is 0 if no pricing strategy
     return 0;
 }
+
+
+    public void addRoom(Room room) {
+        this.rooms.add(room);
+    }
 }
+
 

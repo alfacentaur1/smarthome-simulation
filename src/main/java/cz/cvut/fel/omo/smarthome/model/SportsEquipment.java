@@ -16,9 +16,6 @@ public abstract class SportsEquipment extends HouseholdItem {
         this.state = state.use(this);
     }
 
-    public void repair(){
-        this.state = state.repair(this);
-    }
 
     public abstract void startExercise();
 
