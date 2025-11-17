@@ -21,7 +21,6 @@ public abstract class HouseholdItem {
         this.model = model;
         this.room = room;
         this.inUse = false;
-        this.usageLifetime = 10;
     }
 
     public String getName() {
@@ -40,9 +39,6 @@ public abstract class HouseholdItem {
         this.inUse = inUse;
     }
 
-    public void decreaseUsageLifetime() {
-        this.usageLifetime--;
-    }
 
     public void repair() {
         this.usageLifetime = 10;

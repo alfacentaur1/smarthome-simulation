@@ -36,8 +36,8 @@ public class Dad extends HouseHoldMember {
                 break;
 
             case REPAIR_NEEDED:
-                if (itemOpt.isPresent()) {
-                    actionSuccess = this.repairAppliance(itemOpt.get());
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
+                    actionSuccess = this.repairAppliance((Appliance)itemOpt.get());
                 }
                 break;
 
@@ -109,7 +109,7 @@ public class Dad extends HouseHoldMember {
         return true;
     }
 
-    private boolean repairAppliance(HouseholdItem item) {
+    private boolean repairAppliance(Appliance item) {
         System.out.println("    ...Dad is repairing " + item.getName() + "...");
         item.repair();
         return true;
@@ -153,9 +153,6 @@ public class Dad extends HouseHoldMember {
         System.out.println("    ...DAD is running to the garden...");
         return true;
     }
-
-    @Override
-    public void generateEvent() { }
 
 
 }

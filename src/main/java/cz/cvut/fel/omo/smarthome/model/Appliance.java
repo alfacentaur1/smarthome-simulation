@@ -21,6 +21,7 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
 
     protected int powerConsumption;
     protected int totalEnergyConsumed = 0;
+    private int usageLifetime;
 
     protected boolean isInAction = false;
     protected Queue<Event> todoList;
@@ -34,6 +35,7 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
         super(name, manufacturer, model, room);
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();
+        this.usageLifetime = 10; // Default usage lifetime
     }
 
     /**
@@ -119,5 +121,17 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
 
     public List<Event> getHandledEvents() {
         return handledEvents;
+    }
+
+    public void decreaseUsageLifetime() {
+        this.usageLifetime--;
+    }
+
+    public void repair() {
+        this.usageLifetime = 10;
+    }
+
+    public int getUsageLifetime() {
+        return usageLifetime;
     }
 }
