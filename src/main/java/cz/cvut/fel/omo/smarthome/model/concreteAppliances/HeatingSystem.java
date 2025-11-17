@@ -1,0 +1,58 @@
+package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
+
+import cz.cvut.fel.omo.smarthome.model.Appliance;
+import cz.cvut.fel.omo.smarthome.model.Event;
+import cz.cvut.fel.omo.smarthome.model.Room;
+import cz.cvut.fel.omo.smarthome.model.EventType;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+
+public class HeatingSystem extends Appliance {
+
+    public HeatingSystem(String name, String manufacturer, String model, Room room) {
+        super(name, manufacturer, model, room);
+    }
+
+    @Override
+    protected void processEvent(Event event) {
+        boolean actionSuccess = false;
+
+        switch (event.getEventType()) {
+            case TEMPERATURE_LOW:
+                actionSuccess = this.startHeating();
+                break;
+            case TEMPERATURE_HIGH:
+                actionSuccess = this.stopHeating();
+                break;
+            default:
+                actionSuccess = true;
+                break;
+        }
+
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            this.todoList.add(event);
+        }
+        completeCurrentAction();
+    }
+
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
+    }
+
+    private boolean startHeating() {
+        if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
+        this.setInUse(true);
+        this.useAppliance();
+        System.out.println("    ...HeatingSystem is starting to heat...");
+        return true;
+    }
+
+    private boolean stopHeating() {
+        if (!this.isInUse()) return true; // Already off
+        this.setInUse(false);
+        System.out.println("    ...HeatingSystem is stopping...");
+        return true;
+    }
+}

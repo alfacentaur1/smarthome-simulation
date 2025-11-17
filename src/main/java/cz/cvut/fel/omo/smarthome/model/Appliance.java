@@ -1,0 +1,93 @@
+package cz.cvut.fel.omo.smarthome.model;
+
+import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.visitor.Element;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Queue;
+import java.util.PriorityQueue;
+
+/**
+ * The base abstract class for all appliances.
+ * It is also an Observer and can process events from a queue.
+ */
+public abstract class Appliance extends HouseholdItem implements PowerConsumption, Observer, Element {
+
+    protected int powerConsumption;
+    protected int totalEnergyConsumed = 0;
+
+    protected boolean isInAction = false;
+    protected Queue<Event> todoList;
+    protected final List<Event> handledEvents;
+
+    public Appliance(String name, String manufacturer, String model, Room room) {
+        super(name, manufacturer, model, room);
+        this.handledEvents = new ArrayList<>();
+        this.todoList = new PriorityQueue<>();
+    }
+
+    /**
+     * Called directly by a Sensor (Subject).
+     */
+    @Override
+    public void update(Event event) {
+        System.out.println("APPLIANCE (" + getName() + "): Received event: " + event.getEventType());
+
+        if (this.isInAction) {
+            System.out.println("    APPLIANCE (" + getName() + "): Busy. Adding to to-do list.");
+            this.todoList.add(event);
+        } else {
+            System.out.println("    APPLIANCE (" + getName() + "): Free. Processing event now.");
+            this.isInAction = true;
+            processEvent(event);
+        }
+    }
+    /**
+     * Called by the main Simulation (House) in each tick.
+     */
+    public void updateSimulationTick() {
+        if (!isInAction && !todoList.isEmpty()) {
+            Event eventToProcess = todoList.poll();
+            System.out.println("APPLIANCE (" + getName() + "): Processing old task from queue: " + eventToProcess.getEventType());
+
+            this.isInAction = true;
+            processEvent(eventToProcess);
+        }
+    }
+
+    /**
+     * Called by this appliance when an action is finished.
+     */
+    public void completeCurrentAction() {
+        System.out.println("APPLIANCE (" + getName() + "): Completed current action.");
+        this.isInAction = false;
+    }
+
+    /**
+     * The unique "brain" for each appliance.
+     */
+    protected abstract void processEvent(Event event);
+
+
+    @Override
+    public abstract void accept(ReportVisitor visitor);
+
+    @Override
+    public int getPowerConsumption() { return powerConsumption; }
+
+    public void useAppliance() {
+        this.totalEnergyConsumed += powerConsumption;
+        this.decreaseUsageLifetime();
+    }
+
+
+    public int getTotalEnergyConsumed() {
+        return totalEnergyConsumed;
+    }
+
+    public List<Event> getHandledEvents() {
+        return handledEvents;
+    }
+}
