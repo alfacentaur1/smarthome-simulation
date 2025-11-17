@@ -18,8 +18,7 @@ public class Fridge extends Appliance {
      */
     @Override
     protected void processEvent(Event event) {
-        //todo add cooking handling later
-        completeCurrentAction();
+
     }
 
     @Override
