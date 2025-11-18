@@ -1,8 +1,6 @@
 package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
-import cz.cvut.fel.omo.smarthome.model.state.ApplianceOffState;
-import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentOperationalState;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import lombok.Getter;
@@ -16,14 +14,12 @@ import static java.util.Optional.empty;
 @Setter
 public abstract class HouseHoldMember implements MemberActions, Observer, Element {
 
-
-
     private String name;
     private int age;
     protected boolean isInAction = false;
     protected Queue<Event> todoList;
     protected final List<Event> handledEvents;
-    protected List<HouseholdItem> allowedItems;
+    protected Set<Class<? extends HouseholdItem>> allowedItems = new HashSet<>();
 
     protected Room currentRoom;
     //we need to manually call this reference when creating members AFTER creating the house :)
@@ -35,7 +31,6 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         this.currentRoom = startRoom;
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();
-        this.allowedItems = new ArrayList<>();
         startRoom.addMember(this);
     }
 
@@ -82,15 +77,17 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     };
 
     //method called by builder
-    public void addPermission(HouseholdItem item) {
-        if (item != null) {
-            this.allowedItems.add(item);
-        }}
+    public void addPermission(Collection<Class<? extends HouseholdItem>> types) {
+        if (types != null) {
+            this.allowedItems.addAll(types);
+        }
+    }
+
 
 
     //check if member is allowed to use the item (mainly used for sports equipment)
     protected boolean isAllowedToUse(HouseholdItem item) {
-        return this.allowedItems.contains(item);
+        return this.allowedItems.contains(item.getClass());
     }
 
 

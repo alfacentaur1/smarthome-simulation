@@ -4,6 +4,7 @@ import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentNotInUseState;
 import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentOperationalState;
 import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentState;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
@@ -11,7 +12,6 @@ import lombok.Setter;
 public abstract class SportsEquipment extends HouseholdItem {
 
     protected SportsEquipmentState state;
-
     public SportsEquipment(String name, String manufacturer, String model, Room room) {
         super(name, manufacturer, model, room);
         this.state = new SportsEquipmentNotInUseState();

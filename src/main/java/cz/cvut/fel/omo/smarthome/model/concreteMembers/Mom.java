@@ -3,14 +3,21 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Fridge;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.WateringSystem;
+import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
+import java.util.Set;
 
 public class Mom extends HouseHoldMember {
+    private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
+            JogaMat.class,
+            Treadmill.class
+    );
 
     protected Mom(String name, int age, Room startRoom) {
         super(name, age, startRoom);
+        this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
     }
 
     @Override
