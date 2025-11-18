@@ -1,31 +1,22 @@
 package cz.cvut.fel.omo.smarthome.model.concreteSensors;
 
-import cz.cvut.fel.omo.smarthome.model.Event;
-import cz.cvut.fel.omo.smarthome.model.EventType;
-import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.Sensor;
-import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.AlarmSystem;
+
+import java.util.Optional;
+import java.util.Random;
 
 public class MoveSensor extends Sensor {
-    public MoveSensor(String name, String model) {
-        super(name, model);
+    public MoveSensor(String name, String model, Room room) {
+        super(name, model, room);
     }
 
     @Override
-    public void attach(Observer o) {
-
-    }
-
-    @Override
-    public void detach(Observer o) {
-
-    }
-
-    public void notifyObservers() {
-
-    }
-
-    public void generateMovementDetectedEvent() {
-
+    public void generateEvent() {
+        Random rand = new Random();
+        if (rand.nextDouble() < 0.02) {
+            Optional<HouseholdItem> alarmOpt = findApplianceInCurrentRoom(AlarmSystem.class);
+            notifyObservers(new Event("MOVEMENT_BURGLAR", this.getRoom(), 10, EventType.BURGLAR_ALARM, alarmOpt));
+        }
     }
 }

@@ -1,10 +1,10 @@
 package cz.cvut.fel.omo.smarthome.model.concreteSensors;
 
-import cz.cvut.fel.omo.smarthome.model.Event;
-import cz.cvut.fel.omo.smarthome.model.EventType;
-import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.Sensor;
-import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Blinds;
+
+import java.util.Optional;
+import java.util.Random;
 
 public class WindSensor extends Sensor {
     public WindSensor(String name, String model) {
@@ -12,22 +12,11 @@ public class WindSensor extends Sensor {
     }
 
     @Override
-    public void attach(Observer o) {
-
-    }
-
-    @Override
-    public void detach(Observer o) {
-
-    }
-
-    public void notifyObservers() {
-    }
-    public void generateWindyEvent() {
-
-    }
-
-    public void generateCalmEvent() {
-
+    public void generateEvent() {
+        Random rand = new Random();
+        if (rand.nextDouble() < 0.05) {
+            Optional<HouseholdItem> blindsOpt = findApplianceInCurrentRoom(Blinds.class);
+            notifyObservers(new Event("WIND_HIGH_DETECTED", this.getRoom(), 10, EventType.HIGH_WIND_DETECTED, blindsOpt));
+        }
     }
 }
