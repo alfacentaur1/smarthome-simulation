@@ -76,7 +76,7 @@ public class Dad extends HouseHoldMember {
                 break;
 
             case SPORTS_TIME:
-                this.startSport(itemOpt);
+                actionSuccess = this.startSport(itemOpt);
 
             default:
                 System.out.println("    DAD: Ignoring event: " + event.getEventType());
@@ -149,55 +149,6 @@ public class Dad extends HouseHoldMember {
         return true;
     }
 
-    @Override
-    public void generateEvent(){
-        Random rand = new Random();
-        if (this.isInAction) {
-            return;
-        }
-
-        //60% chance, that dad does nothing - prevent spamming
-        double dice = rand.nextDouble();
-        if (dice > 0.4) {
-            return;
-        }
-
-        if (this.house == null) {
-            return;
-        }
-        //tag for fallback to action if first choice fails
-        boolean actionStarted = false;
-
-        if (dice < 0.2) {
-            actionStarted = trySport();
-            if (!actionStarted) {
-                actionStarted = tryAppliance();
-            }
-        } else {
-            actionStarted = tryAppliance();
-            if (!actionStarted) {
-                actionStarted = trySport();
-            }
-        }
-    }
-    //DAD can use everything
-    //assign implicit prio 10
-    private boolean trySport(){
-        Optional<SportsEquipment> equipmentOpt = getFreeSportsEquipment(this.house.getAllHouseholdItems());
-        if(equipmentOpt.isPresent()){
-            Event sportEvent = new Event(
-                    "SPORTS_ACTIVITY",
-                    equipmentOpt.get().getRoom(),
-                    10,
-                    EventType.SPORTS_TIME,
-                    Optional.of(equipmentOpt.get())
-            );
-            // dad is his own observer for sports events :)
-            this.update(sportEvent);
-            return true;
-        }
-        return false;
-    }
 
     //TODO implement this using state pattern later
     //based on passed instance, call appropriate method on the current instance
@@ -207,7 +158,8 @@ public class Dad extends HouseHoldMember {
     };
 
     //assign implicit prio 10
-    private boolean tryAppliance(){
+    @Override
+    protected boolean tryAppliance(){
         Optional <Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
         if(applianceOpt.isPresent()){
             //decide which appliance to use based on type

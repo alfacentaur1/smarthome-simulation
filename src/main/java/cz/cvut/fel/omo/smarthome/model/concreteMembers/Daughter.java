@@ -1,9 +1,12 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Blinds; // Předpokládám existenci, případně uprav
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Fridge; // Předpokládám existenci, případně uprav
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
+import java.util.Random;
 
 public class Daughter extends HouseHoldMember {
 
@@ -20,9 +23,10 @@ public class Daughter extends HouseHoldMember {
         boolean actionSuccess = false;
 
         if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
-            System.out.println("    DAD: Moving to " + itemOpt.get().getRoom().getName() + " to handle: " + event.getEventType());
+            System.out.println("    DAUGHTER: Moving to " + itemOpt.get().getRoom().getName() + " to handle: " + event.getEventType());
             moveToRoom(itemOpt.get().getRoom());
         }
+
         switch (event.getEventType()) {
             case FIRE_ALARM:
                 this.moveToRoom(event.getItemToUse().get().getRoom());
@@ -35,7 +39,7 @@ public class Daughter extends HouseHoldMember {
                 }
                 break;
 
-            case BURGLAR_ALARM :
+            case BURGLAR_ALARM:
                 this.moveToRoom(event.getItemToUse().get().getRoom());
                 break;
 
@@ -45,16 +49,19 @@ public class Daughter extends HouseHoldMember {
                 }
                 break;
 
+            case SPORTS_TIME:
+                actionSuccess = this.startSport(itemOpt);
+                break;
 
             default:
-                System.out.println("DAUGHTER: Ignoring event: " + event.getEventType());
+                System.out.println("    DAUGHTER: Ignoring event: " + event.getEventType());
                 return;
         }
 
         if (actionSuccess) {
             handledEvents.add(event);
         } else {
-            System.out.println("DAUGHTER: Action " + event.getEventType() + " failed. Re-queuing.");
+            System.out.println("    DAUGHTER: Action " + event.getEventType() + " failed. Re-queuing.");
             this.todoList.add(event);
         }
 
@@ -66,25 +73,64 @@ public class Daughter extends HouseHoldMember {
         visitor.visit(this);
     }
 
+    @Override
+    protected boolean tryAppliance() {
+        Optional<Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
+        if (applianceOpt.isPresent()) {
+            Appliance app = applianceOpt.get();
+
+            if (app instanceof Blinds) {
+                Event applianceEvent = new Event(
+                        "SUNNY_DAY",
+                        app.getRoom(),
+                        10,
+                        EventType.TIME_TO_WAKE_UP,
+                        Optional.of(app)
+                );
+                this.update(applianceEvent);
+                return true;
+            }
+            else if (app instanceof Fridge) {
+                Event applianceEvent = new Event(
+                        "SNACK_TIME",
+                        app.getRoom(),
+                        10,
+                        EventType.HUNGER,
+                        Optional.of(app)
+                );
+                this.update(applianceEvent);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //TODO implement this using state pattern later
+    //based on passed instance, call appropriate method on the current instance
+
+    private boolean startSport(Optional<HouseholdItem> itemOpt) {
+        if(itemOpt.isPresent()) {
+            return true;
+        }
+        return false;
+    }
+
     public boolean getBlindsUp(Room room, Appliance blinds) {
-        if(blinds.isInUse()){
+        if (blinds.isInUse()) {
             return false;
         }
-        if(this.currentRoom != room){
+        if (this.currentRoom != room) {
             this.moveToRoom(room);
         }
-        if(blinds.getUsageLifetime() <=0){
+        if (blinds.getUsageLifetime() <= 0) {
             return false;
         }
         blinds.setInUse(true);
         blinds.updatePowerAndLifetimeUsage();
-        blinds.setInUse(false);
         System.out.println("    ...Daughter is raising the blinds...");
+        blinds.setInUse(false);
         return true;
     }
-
-    // --- Daughter's Unique Actions ---
-
 
     private boolean eat(Appliance fridge) {
         if (fridge.isInUse()) {
@@ -95,9 +141,8 @@ public class Daughter extends HouseHoldMember {
         }
         fridge.setInUse(true);
         fridge.updatePowerAndLifetimeUsage();
+        System.out.println("    ...Daughter is eating...");
         fridge.setInUse(false);
-        System.out.println("...Son is eating...");
         return true;
     }
-
 }

@@ -98,9 +98,6 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     @Override
     public abstract void accept(ReportVisitor visitor);
 
-    @Override
-    public abstract void generateEvent();
-
     protected Optional<SportsEquipment> getFreeSportsEquipment(List<HouseholdItem> sportsEquipments) {
         for (HouseholdItem item : sportsEquipments) {
             if (item instanceof SportsEquipment equipment) {
@@ -122,4 +119,53 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         }
         return empty(); // no free appliance found
     }
+
+    public void generateEvent() {
+        Random rand = new Random();
+        if (this.isInAction) {
+            return;
+        }
+
+        double dice = rand.nextDouble();
+        if (dice > 0.4) {
+            return;
+        }
+
+        if (this.house == null) {
+            return;
+        }
+
+        boolean actionStarted = false;
+
+        // Logika: buď sport nebo spotřebič
+        if (dice < 0.2) {
+            actionStarted = trySport();
+            if (!actionStarted) {
+                actionStarted = tryAppliance();
+            }
+        } else {
+            actionStarted = tryAppliance();
+            if (!actionStarted) {
+                actionStarted = trySport();
+            }
+        }
+    }
+    protected boolean trySport() {
+        Optional<SportsEquipment> equipmentOpt = getFreeSportsEquipment(this.house.getAllHouseholdItems());
+
+        if (equipmentOpt.isPresent()) {
+            Event sportEvent = new Event(
+                    "SPORTS_ACTIVITY",
+                    equipmentOpt.get().getRoom(),
+                    10,
+                    EventType.SPORTS_TIME,
+                    Optional.of(equipmentOpt.get())
+            );
+            this.update(sportEvent);
+            return true;
+        }
+        return false;
+    }
+
+    protected abstract boolean tryAppliance();
 }

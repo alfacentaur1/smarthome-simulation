@@ -61,6 +61,11 @@ public class Pet extends HouseHoldMember {
         visitor.visit(this);
     }
 
+    @Override
+    protected boolean tryAppliance() {
+        return false;
+    }
+
     // --- Pet's Unique Actions ---
 
     private boolean eat(Appliance petFeeder) {

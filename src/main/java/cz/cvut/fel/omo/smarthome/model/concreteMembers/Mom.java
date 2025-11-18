@@ -73,6 +73,11 @@ public class Mom extends HouseHoldMember {
 
     }
 
+    @Override
+    protected boolean tryAppliance() {
+        return false;
+    }
+
     // --- Mom's Unique Actions ---
 
     private boolean startCooking(Appliance fridge) {
