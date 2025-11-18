@@ -74,6 +74,11 @@ public class Son extends HouseHoldMember {
         visitor.visit(this);
     }
 
+    @Override
+    protected boolean tryAppliance() {
+        return false;
+    }
+
     // --- Son's Unique Actions ---
 
     private boolean drinkCoffee(Appliance coffeeMachine){

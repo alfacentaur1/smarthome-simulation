@@ -68,6 +68,11 @@ public class Granny extends HouseHoldMember {
         visitor.visit(this);
     }
 
+    @Override
+    protected boolean tryAppliance() {
+        return false;
+    }
+
     // --- Granny's Unique Actions ---
 
     private boolean putOnSweater(Appliance heatingSystem) {
