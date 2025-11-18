@@ -11,11 +11,11 @@ public class SportsEquipmentFactory extends HouseholdItemsFactory{
     public SportsEquipment createItem(String itemType, String name, String manufacturer, String model, Room room) {
 
         return switch (itemType.toLowerCase()) {
-            case "bicycle" -> new Bicycle(name, manufacturer, model, room);
+            case "treadmill" -> new Treadmill(name, manufacturer, model, room);
             case "hangboard" -> new HangBoard(name, manufacturer, model, room);
-            case "inlineskates" -> new InlineSkates(name, manufacturer, model, room);
+            case "jogamat" -> new JogaMat(name, manufacturer, model, room);
             case "pullupbar" -> new PullUpBar(name, manufacturer, model, room);
-            case "tennisracket" -> new TennisRacket(name, manufacturer, model, room);
+            case "dumbbells" -> new Dumbbells(name, manufacturer, model, room);
             default -> throw new IllegalArgumentException("Unknown sports equipment type: " + itemType);
         };
     }

@@ -15,8 +15,7 @@ public class Ventilation extends Appliance {
     @Override
     protected void processEvent(Event event) {
         switch (event.getEventType()) {
-            case LOW_HUMIDITY_DETECTED:
-            case SMOKE_DETECTED:
+            case FIRE_ALARM:
                 this.turnOn();
                 break;
             default:

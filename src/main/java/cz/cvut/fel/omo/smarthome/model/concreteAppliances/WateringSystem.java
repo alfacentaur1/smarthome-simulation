@@ -16,7 +16,7 @@ public class WateringSystem extends Appliance {
         boolean actionSuccess = false;
 
         switch (event.getEventType()) {
-            case TIME_TO_WATER:
+            case LOW_HUMIDITY_DETECTED:
                 actionSuccess = this.startWatering();
                 break;
             default:

@@ -7,6 +7,7 @@ import cz.cvut.fel.omo.smarthome.model.strategy.ElectricityPricingStrategy;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +18,8 @@ import java.util.PriorityQueue;
  * The base abstract class for all appliances.
  * It is also an Observer and can process events from a queue.
  */
+@Getter
+@Setter
 public abstract class Appliance extends HouseholdItem implements PowerConsumption, Observer, Element {
 
     protected int powerConsumption;
@@ -27,8 +30,6 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
     protected Queue<Event> todoList;
     protected final List<Event> handledEvents;
 
-    //state
-    @Getter
     private ApplianceState state = new ApplianceOffState();
 
     public Appliance(String name, String manufacturer, String model, Room room) {
@@ -36,6 +37,10 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();
         this.usageLifetime = 10; // Default usage lifetime
+    }
+
+    public boolean isAvailable(){
+        return this.state instanceof ApplianceOffState;
     }
 
     /**
@@ -117,20 +122,8 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
         this.state = state.repair(this);
     }
 
-    public int getTotalEnergyConsumed() {
-        return totalEnergyConsumed;
-    }
-
-    public List<Event> getHandledEvents() {
-        return handledEvents;
-    }
-
     public void decreaseUsageLifetime() {
         this.usageLifetime--;
     }
 
-
-    public int getUsageLifetime() {
-        return usageLifetime;
-    }
 }

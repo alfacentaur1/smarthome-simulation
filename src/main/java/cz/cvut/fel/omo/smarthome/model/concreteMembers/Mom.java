@@ -68,6 +68,11 @@ public class Mom extends HouseHoldMember {
         visitor.visit(this);
     }
 
+    @Override
+    public void generateEvent() {
+
+    }
+
     // --- Mom's Unique Actions ---
 
     private boolean startCooking(Appliance fridge) {

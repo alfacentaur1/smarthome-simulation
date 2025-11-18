@@ -1,9 +1,14 @@
 package cz.cvut.fel.omo.smarthome.model;
 
+import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentNotInUseState;
 import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentState;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 public abstract class SportsEquipment extends HouseholdItem {
     protected SportsEquipmentState state;
 
@@ -16,9 +21,10 @@ public abstract class SportsEquipment extends HouseholdItem {
         this.state = state.use(this);
     }
 
-    public void repair(){
-        this.state = state.repair(this);
+    public boolean isAvailable(){
+        return !(this.state instanceof SportsEquipmentNotInUseState);
     }
+
 
     public abstract void startExercise();
 

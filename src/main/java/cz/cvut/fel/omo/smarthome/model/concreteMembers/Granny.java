@@ -96,10 +96,9 @@ public class Granny extends HouseHoldMember {
         System.out.println("    ...Granny is starting to knit...");
         return true;
     }
-    private boolean runToGarden(Room room){
-        this.moveToRoom(room);
-        System.out.println("    ...GRANNY is running to the garden...");
-        return true;
-    }
+
+    //generating events of granny
+
+
 
 }

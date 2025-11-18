@@ -7,6 +7,10 @@ import cz.cvut.fel.omo.smarthome.model.Sensor;
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 
 public class SmokeSensor extends Sensor {
+    public SmokeSensor(String name, String model) {
+        super(name, model);
+    }
+
     @Override
     public void attach(Observer o) {
 

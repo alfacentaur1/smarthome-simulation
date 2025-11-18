@@ -18,8 +18,7 @@ public class Fridge extends Appliance {
      */
     @Override
     protected void processEvent(Event event) {
-        // This appliance is not smart, so it ignores all events
-        completeCurrentAction();
+
     }
 
     @Override

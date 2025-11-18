@@ -1,9 +1,12 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
+import java.util.Random;
 
 public class Dad extends HouseHoldMember {
 
@@ -18,16 +21,26 @@ public class Dad extends HouseHoldMember {
     protected void processEvent(Event event) {
 
         Optional<HouseholdItem> itemOpt = event.getItemToUse();
-        boolean actionSuccess = false; // Flag to track if we handled it
+        boolean actionSuccess = false;
 
-        // 1. check if the event is in a different room, if so, move there
-        if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
-            System.out.println("    DAD: Moving to " + itemOpt.get().getRoom().getName() + " to handle: " + event.getEventType());
-            moveToRoom(itemOpt.get().getRoom());
+        if (itemOpt.isPresent()) {
+            HouseholdItem item = itemOpt.get();
+            //if is not allowed to use, skip
+            if (!isAllowedToUse(item)) {
+                System.out.println("    DAD: I'm not allowed to use" + item.getName());
+                completeCurrentAction();
+                return;
+            }
+            //if the event is in a different room, move there
+            if (item.getRoom() != this.currentRoom) {
+                System.out.println("    DAD: Moving to " + item.getRoom().getName() + " due to: " + event.getEventType());
+                moveToRoom(item.getRoom());
+            }
         }
 
         // 2. based on observers echo, decide what to do
         switch (event.getEventType()) {
+
 
             case PIPE_LEAK:
                 if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
@@ -57,11 +70,13 @@ public class Dad extends HouseHoldMember {
                 }
                 break;
 
-
             case BURGLAR_ALARM:
                 this.moveToRoom(event.getItemToUse().get().getRoom());
                 actionSuccess = true;
                 break;
+
+            case SPORTS_TIME:
+                this.startSport(itemOpt);
 
             default:
                 System.out.println("    DAD: Ignoring event: " + event.getEventType());
@@ -115,21 +130,6 @@ public class Dad extends HouseHoldMember {
         return true;
     }
 
-    private boolean startShower(Appliance shower){
-        if(shower.isInUse()){
-            System.out.println("    ...Dad CAN'T shower, shower is busy.");
-            return false;
-        }
-        if(shower.getUsageLifetime() <=0){
-            System.out.println("    ...Dad CAN'T shower, shower is broken.");
-            return false;
-        }
-        shower.setInUse(true);
-        shower.updatePowerAndLifetimeUsage();
-        System.out.println("    ...Dad is starting to shower...");
-        shower.setInUse(false); // Free the shower
-        return true;
-    }
 
     private boolean drinkCoffee(Appliance coffeeMachine) {
         if (coffeeMachine.isInUse()) {
@@ -148,11 +148,96 @@ public class Dad extends HouseHoldMember {
         coffeeMachine.setInUse(false); // Free the machine
         return true;
     }
-    private boolean runToGarden(Room room){
-        this.moveToRoom(room);
-        System.out.println("    ...DAD is running to the garden...");
-        return true;
+
+    @Override
+    public void generateEvent(){
+        Random rand = new Random();
+        if (this.isInAction) {
+            return;
+        }
+
+        //60% chance, that dad does nothing - prevent spamming
+        double dice = rand.nextDouble();
+        if (dice > 0.4) {
+            return;
+        }
+
+        if (this.house == null) {
+            return;
+        }
+        //tag for fallback to action if first choice fails
+        boolean actionStarted = false;
+
+        if (dice < 0.2) {
+            actionStarted = trySport();
+            if (!actionStarted) {
+                actionStarted = tryAppliance();
+            }
+        } else {
+            actionStarted = tryAppliance();
+            if (!actionStarted) {
+                actionStarted = trySport();
+            }
+        }
+    }
+    //DAD can use everything
+    //assign implicit prio 10
+    private boolean trySport(){
+        Optional<SportsEquipment> equipmentOpt = getFreeSportsEquipment(this.house.getAllHouseholdItems());
+        if(equipmentOpt.isPresent()){
+            Event sportEvent = new Event(
+                    "SPORTS_ACTIVITY",
+                    equipmentOpt.get().getRoom(),
+                    10,
+                    EventType.SPORTS_TIME,
+                    Optional.of(equipmentOpt.get())
+            );
+            // dad is his own observer for sports events :)
+            this.update(sportEvent);
+            return true;
+        }
+        return false;
     }
 
+    //TODO implement this using state pattern later
+    //based on passed instance, call appropriate method on the current instance
+    private boolean startSport(Optional<HouseholdItem> itemOpt){
+        //if instance is free, use it else return false
+        return true;
+    };
+
+    //assign implicit prio 10
+    private boolean tryAppliance(){
+        Optional <Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
+        if(applianceOpt.isPresent()){
+            //decide which appliance to use based on type
+            if(applianceOpt.get() instanceof Ventilation){
+                Event applianceEvent = new Event(
+                        "SHOWER_TIME",
+                        applianceOpt.get().getRoom(),
+                        10,
+                        EventType.SHOWERING,
+                        Optional.of(applianceOpt.get())
+                );
+                this.update(applianceEvent);
+                return true;
+                // dad is his own observer for appliance events :)
+            }
+            else if(applianceOpt.get() instanceof CoffeeMachine){
+                Event applianceEvent = new Event(
+                        "COFFEE_TIME",
+                        applianceOpt.get().getRoom(),
+                        10,
+                        EventType.COFFEE_READY,
+                        Optional.of(applianceOpt.get())
+                );
+                this.update(applianceEvent);
+                return true;
+            }
+        return false;
+
+    }
+        return false;
+    }
 
 }

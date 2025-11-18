@@ -1,23 +1,33 @@
 package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.state.ApplianceOffState;
+import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentOperationalState;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+import lombok.Getter;
+import lombok.Setter;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Queue;
-import java.util.PriorityQueue;
+import java.util.*;
 
+import static java.util.Optional.empty;
+
+@Getter
+@Setter
 public abstract class HouseHoldMember implements MemberActions, Observer, Element {
+
+
 
     private String name;
     private int age;
     protected boolean isInAction = false;
     protected Queue<Event> todoList;
     protected final List<Event> handledEvents;
+    protected List<HouseholdItem> allowedItems;
 
     protected Room currentRoom;
+    //we need to manually call this reference when creating members AFTER creating the house :)
+    protected House house;
 
     protected HouseHoldMember(String name, int age, Room startRoom) {
         this.name = name;
@@ -25,11 +35,10 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         this.currentRoom = startRoom;
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();
-
-        if (startRoom != null) {
-            startRoom.addMember(this);
-        }
+        this.allowedItems = new ArrayList<>();
+        startRoom.addMember(this);
     }
+
 
     @Override
     public void update(Event event) {
@@ -43,6 +52,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
             processEvent(event);
         }
     }
+
 
     public void updateSimulationTick() {
         if (!isInAction && !todoList.isEmpty()) {
@@ -60,12 +70,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
 
     protected abstract void processEvent(Event event);
 
-    public String getName() { return name; }
-    public int getAge() { return age; }
 
-    public Room getCurrentRoom() {
-        return this.currentRoom;
-    }
 
     public void moveToRoom(Room toRoom) {
         if (this.currentRoom != null) {
@@ -76,10 +81,45 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         this.currentRoom = toRoom;
     };
 
-    public List<Event> getHandledEvents() {
-        return handledEvents;
+    //method called by builder
+    public void addPermission(HouseholdItem item) {
+        if (item != null) {
+            this.allowedItems.add(item);
+        }}
+
+
+    //check if member is allowed to use the item (mainly used for sports equipment)
+    protected boolean isAllowedToUse(HouseholdItem item) {
+        return this.allowedItems.contains(item);
     }
+
+
 
     @Override
     public abstract void accept(ReportVisitor visitor);
+
+    @Override
+    public abstract void generateEvent();
+
+    protected Optional<SportsEquipment> getFreeSportsEquipment(List<HouseholdItem> sportsEquipments) {
+        for (HouseholdItem item : sportsEquipments) {
+            if (item instanceof SportsEquipment equipment) {
+                if (!equipment.isInUse() && isAllowedToUse(equipment) && equipment.isAvailable()) {
+                    return Optional.of(equipment);
+                }
+            }
+        }
+        return empty(); // no free equipment found
+    }
+
+    protected Optional<Appliance> getFreeAppliance(List<HouseholdItem> appliances) {
+        for (HouseholdItem item : appliances) {
+            if (item instanceof Appliance appliance) {
+                if (!appliance.isInUse() && isAllowedToUse(appliance) && appliance.isAvailable()) {
+                    return Optional.of(appliance);
+                }
+            }
+        }
+        return empty(); // no free appliance found
+    }
 }

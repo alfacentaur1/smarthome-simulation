@@ -7,6 +7,10 @@ import cz.cvut.fel.omo.smarthome.model.Sensor;
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 
 public class TemperatureInsideSensor extends Sensor {
+    public TemperatureInsideSensor(String name, String model) {
+        super(name, model);
+    }
+
     @Override
     public void attach(Observer o) {
 
@@ -18,12 +22,6 @@ public class TemperatureInsideSensor extends Sensor {
     }
 
     public void notifyObservers() {
-        Event event = new Event("FridgeSensor Event",
-                new Room(),
-                10,
-                EventType.FRIDGE_EMPTY);
-        for (Observer o : observers) {
-            o.update(event);}
     }
     public void generateTemperatureTooHighEvent() {
 

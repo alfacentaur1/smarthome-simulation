@@ -7,6 +7,10 @@ import cz.cvut.fel.omo.smarthome.model.Sensor;
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 
 public class MoveSensor extends Sensor {
+    public MoveSensor(String name, String model) {
+        super(name, model);
+    }
+
     @Override
     public void attach(Observer o) {
 
@@ -18,30 +22,10 @@ public class MoveSensor extends Sensor {
     }
 
     public void notifyObservers() {
-        Event event = new Event("FridgeSensor Event",
-                new Room(),
-                10,
-                EventType.FRIDGE_EMPTY);
-        for (Observer o : observers) {
-            o.update(event);}
-    }
-    public void generateMoveInLivingRoomEvent() {
 
     }
 
-    public void generateMoveInKitchenEvent() {
-
-    }
-
-    public void generateMoveInBedroomEvent() {
-
-    }
-
-    public void generateMoveInGardenEvent() {
-
-    }
-
-    public void generateNoMoveInHouseEvent() {
+    public void generateMovementDetectedEvent() {
 
     }
 }
