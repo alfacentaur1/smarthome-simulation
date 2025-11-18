@@ -1,6 +1,8 @@
 package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
+import cz.cvut.fel.omo.smarthome.model.state.ApplianceInUseState;
 import cz.cvut.fel.omo.smarthome.model.state.ApplianceOffState;
 import cz.cvut.fel.omo.smarthome.model.state.ApplianceState;
 import cz.cvut.fel.omo.smarthome.model.strategy.ElectricityPricingStrategy;
