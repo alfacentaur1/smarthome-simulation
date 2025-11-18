@@ -27,6 +27,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
 
     protected int powerConsumption;
     protected int totalEnergyConsumed = 0;
+    private int usageLifetime;
 
     //protected boolean isInAction = false;
     protected Queue<Event> todoList;
@@ -47,6 +48,10 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     /**
      * Called directly by a Sensor (Subject).
      */
+    // totalEnergyConsumed field removed
+
+    // ...
+
     @Override
     public void update(Event event) {
         System.out.println("APPLIANCE (" + getName() + "): Received event: " + event.getEventType());
@@ -80,6 +85,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         System.out.println("APPLIANCE (" + getName() + "): Completed current action.");
     }
 
+
     /**
      * The unique "brain" for each appliance.
      */
@@ -88,12 +94,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     @Override
     public abstract void accept(ReportVisitor visitor);
 
-    public double getConsumptionCost(ElectricityPricingStrategy strategy) {
-        if (strategy != null) {
-            return totalEnergyConsumed * strategy.calculateElectricityPrice();
-        }
-        return 0;
-    }
+
 
     @Override
     public int getPowerConsumption() {

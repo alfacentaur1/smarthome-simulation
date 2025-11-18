@@ -18,17 +18,17 @@ public class ApplianceOnState implements ApplianceState {
 
     @Override
     public ApplianceState use(Appliance appliance) {
-        ApplianceInUseState applianceOnState = new ApplianceInUseState();
-        appliance.setState(applianceOnState);
         System.out.println("Using " + appliance.getName());
-        appliance.updatePowerAndLifetimeUsage();
-        if (appliance.getUsageLifetime() <= 0 ) {
-            System.out.println(appliance.getName() + " broken!");
+        appliance.setState(new ApplianceInUseState()); // Temporarily set to InUse
+        appliance.decreaseUsageLifetime();
+        if (appliance.getUsageLifetime() <= 0) {
+            System.out.println(appliance.getName() + " broke!");
             return new ApplianceBrokenState();
         }
-        return this;
-
+        System.out.println(appliance.getName() + " finished using.");
+        return new ApplianceOffState(); // Return to Off state
     }
+
 
     @Override
     public ApplianceState repair(Appliance appliance) {
