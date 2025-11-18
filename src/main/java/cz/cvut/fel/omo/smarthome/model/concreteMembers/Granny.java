@@ -1,6 +1,8 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.HeatingSystem; // Uprav dle potřeby
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.LightningSystem; // Uprav dle potřeby
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
@@ -11,99 +13,56 @@ public class Granny extends HouseHoldMember {
         super(name, age, startRoom);
     }
 
-    /**
-     * Granny's unique "brain".
-     */
     @Override
     protected void processEvent(Event event) {
         boolean actionSuccess = false;
         Optional<HouseholdItem> itemOpt = event.getItemToUse();
 
-        // 1. check if the event is in a different room, if so, move there
         if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
-            System.out.println("    GRANNY: Moving to " + itemOpt.get().getRoom().getName() + " to handle: " + event.getEventType());
             moveToRoom(itemOpt.get().getRoom());
         }
+
         switch (event.getEventType()) {
-
             case TEMPERATURE_LOW:
-                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
-                    actionSuccess = this.putOnSweater((Appliance) itemOpt.get());
-                }
-                break;
-
             case START_KNITTING:
-                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
-                    actionSuccess = this.startKnitting((Appliance) itemOpt.get());
-                }
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance)
+                    actionSuccess = this.useAppliance((Appliance) itemOpt.get());
                 break;
 
-            case FIRE_ALARM:
-                this.moveToRoom(event.getItemToUse().get().getRoom());
+            case SPORTS_TIME:
                 actionSuccess = true;
                 break;
 
+            case FIRE_ALARM:
             case BURGLAR_ALARM:
                 this.moveToRoom(event.getItemToUse().get().getRoom());
                 actionSuccess = true;
                 break;
 
-            default:
-                System.out.println("    GRANNY: Ignoring event: " + event.getEventType());
-                return;
+            default: return;
         }
 
-        if (actionSuccess) {
-            handledEvents.add(event);
-        } else {
-            System.out.println("    GRANNY: Action " + event.getEventType() + " failed. Re-queuing.");
-            this.todoList.add(event);
-        }
-
+        if (actionSuccess) handledEvents.add(event);
+        else todoList.add(event);
         completeCurrentAction();
     }
 
     @Override
-    public void accept(ReportVisitor visitor) {
-        visitor.visit(this);
-    }
+    public void accept(ReportVisitor visitor) { visitor.visit(this); }
 
     @Override
     protected boolean tryAppliance() {
+        Optional<Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
+        if (applianceOpt.isPresent()) {
+            Appliance app = applianceOpt.get();
+            if (app instanceof HeatingSystem) {
+                this.update(new Event("COLD_FEET", app.getRoom(), 10, EventType.TEMPERATURE_LOW, Optional.of(app)));
+                return true;
+            } else if (app instanceof LightningSystem) {
+                this.update(new Event("KNITTING_TIME", app.getRoom(), 10, EventType.START_KNITTING, Optional.of(app)));
+                return true;
+            }
+        }
         return false;
     }
-
-    // --- Granny's Unique Actions ---
-
-    private boolean putOnSweater(Appliance heatingSystem) {
-        System.out.println("    ...Granny is putting on a sweater...");
-        if( heatingSystem.isInUse() || heatingSystem.getUsageLifetime() <=0) {
-            System.out.println("    ...Heater is broken or in use...");
-            return false;
-        }
-        heatingSystem.setInUse(true);
-        heatingSystem.updatePowerAndLifetimeUsage();
-        heatingSystem.setInUse(false);
-        return true;
-    }
-
-    private boolean startKnitting( Appliance lightingSystem) {
-        if(lightingSystem.isInUse()){
-            return false;
-        }
-        if(lightingSystem.getUsageLifetime() <=0){
-            return false;
-        }
-        lightingSystem.setInUse(true);
-        lightingSystem.updatePowerAndLifetimeUsage();
-        lightingSystem.setInUse(false);
-
-        System.out.println("    ...Granny is starting to knit...");
-        return true;
-    }
-
-    //generating events of granny
-
-
-
 }

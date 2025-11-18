@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.PetFeeder;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
@@ -11,76 +12,49 @@ public class Pet extends HouseHoldMember {
         super(name, age, startRoom);
     }
 
-    /**
-     * Pet's unique "brain".
-     */
     @Override
     protected void processEvent(Event event) {
         boolean actionSuccess = false;
         Optional<HouseholdItem> itemOpt = event.getItemToUse();
+
         if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
-            System.out.println("    PET: Moving to " + itemOpt.get().getRoom().getName() + " to handle: " + event.getEventType());
             moveToRoom(itemOpt.get().getRoom());
         }
 
         switch (event.getEventType()) {
-
             case PET_NEEDS_FOOD:
-                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance) {
-                    actionSuccess = this.eat((Appliance) itemOpt.get());
-                }
+                if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance)
+                    actionSuccess = this.useAppliance((Appliance) itemOpt.get());
                 break;
 
-            case FIRE_ALARM:
-                System.out.println("    PET (" + getName() + "): BARK BARK BARK!");
-                this.moveToRoom(event.getItemToUse().get().getRoom());
+            case SPORTS_TIME:
                 actionSuccess = true;
                 break;
 
+            case FIRE_ALARM:
             case BURGLAR_ALARM:
                 this.moveToRoom(event.getItemToUse().get().getRoom());
                 actionSuccess = true;
                 break;
 
-            default:
-                System.out.println("    PET (" + getName() + "): Unknown event.");
-                return;
+            default: return;
         }
 
-        if (actionSuccess) {
-            handledEvents.add(event);
-        } else {
-            this.todoList.add(event);
-        }
-
+        if (actionSuccess) handledEvents.add(event);
+        else todoList.add(event);
         completeCurrentAction();
     }
 
     @Override
-    public void accept(ReportVisitor visitor) {
-        visitor.visit(this);
-    }
+    public void accept(ReportVisitor visitor) { visitor.visit(this); }
 
     @Override
     protected boolean tryAppliance() {
+        Optional<Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
+        if (applianceOpt.isPresent() && applianceOpt.get() instanceof PetFeeder) {
+            this.update(new Event("YUMMY", applianceOpt.get().getRoom(), 10, EventType.PET_NEEDS_FOOD, Optional.of(applianceOpt.get())));
+            return true;
+        }
         return false;
     }
-
-    // --- Pet's Unique Actions ---
-
-    private boolean eat(Appliance petFeeder) {
-        if( !petFeeder.isInUse() && petFeeder.getUsageLifetime() >0){
-            petFeeder.setInUse(true);
-            petFeeder.updatePowerAndLifetimeUsage();
-            petFeeder.setInUse(false);
-            System.out.println("    ...Pet is eating...");
-            return true;
-        } else {
-            System.out.println("    ...Pet has no food to eat...");
-            return false;
-        }
-
-    }
-
-
 }
