@@ -9,3 +9,8 @@
 
  17.11. event handling
  -- added generating events on member and sensor side, notifying uses observer
+ 18.11. 
+ -- refactored event generating on member side
+ -- implemented event handling on sports equipment, refactored state pattern
+ -- proxy pattern
+ -- refactored appliances event handling
