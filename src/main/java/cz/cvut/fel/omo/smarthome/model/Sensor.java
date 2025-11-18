@@ -26,6 +26,13 @@ public abstract class Sensor implements Subject {
         this.room = room;
     }
 
+    public Sensor(String name, String model){
+        this.name = name;
+        this.model = model;
+        observers = new ArrayList<>();
+        this.room = null;
+    }
+
     @Override
     public void attach(Observer observer) {
         if (!observers.contains(observer)) {
@@ -57,6 +64,5 @@ public abstract class Sensor implements Subject {
 
         return Optional.empty();
     }
-
 
 }
