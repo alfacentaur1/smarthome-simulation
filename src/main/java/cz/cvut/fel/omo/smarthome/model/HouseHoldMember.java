@@ -168,4 +168,21 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     }
 
     protected abstract boolean tryAppliance();
+
+    protected boolean useAppliance(Appliance appliance) {
+        if (appliance.isInUse()) {
+            return false;
+        }
+        if (appliance.getUsageLifetime() <= 0) {
+            return false;
+        }
+
+        appliance.setInUse(true);
+        appliance.updatePowerAndLifetimeUsage();
+
+        System.out.println("    ..." + this.name + " is using " + appliance.getName() + "...");
+
+        appliance.setInUse(false);
+        return true;
+    }
 }
