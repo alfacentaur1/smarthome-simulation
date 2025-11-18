@@ -14,3 +14,4 @@
  -- implemented event handling on sports equipment, refactored state pattern
  -- proxy pattern
  -- refactored appliances event handling
+ --sensor event generating (they suppose, that they are in the same place, as appliance, that should react to the event)
