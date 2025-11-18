@@ -8,6 +8,7 @@ import cz.cvut.fel.omo.smarthome.model.state.ApplianceState;
 import cz.cvut.fel.omo.smarthome.model.strategy.ElectricityPricingStrategy;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -16,7 +17,8 @@ import java.util.PriorityQueue;
 import java.util.Queue;
 
 @Getter
-public abstract class Appliance extends HouseholdItem implements PowerConsumption, Observer, Element {
+@Setter
+public abstract class Appliance extends HouseholdItem implements ApplianceInterface, PowerConsumption, Observer, Element {
 
     protected int powerConsumption;
     protected int totalEnergyConsumed = 0;
@@ -125,6 +127,10 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
         return true;
     }
 
+    public void setState(ApplianceState state) {
+        this.state = state;
+    }
+
     protected boolean turnOffState() {
         if (!this.isInUse()) return true;
 
@@ -132,4 +138,5 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
         System.out.println("    ..." + getName() + " stopping operation...");
         return true;
     }
+
 }
