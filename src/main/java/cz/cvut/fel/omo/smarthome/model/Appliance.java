@@ -1,11 +1,14 @@
 package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
+import cz.cvut.fel.omo.smarthome.model.state.ApplianceInUseState;
 import cz.cvut.fel.omo.smarthome.model.state.ApplianceOffState;
 import cz.cvut.fel.omo.smarthome.model.state.ApplianceState;
 import cz.cvut.fel.omo.smarthome.model.strategy.ElectricityPricingStrategy;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -20,7 +23,7 @@ import java.util.PriorityQueue;
  */
 @Getter
 @Setter
-public abstract class Appliance extends HouseholdItem implements PowerConsumption, Observer, Element {
+public abstract class Appliance extends HouseholdItem implements ApplianceInterface, PowerConsumption, Observer, Element {
 
     protected int powerConsumption;
     protected int totalEnergyConsumed = 0;
@@ -116,7 +119,13 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
         this.state = state.use(this);
     }
 
-
+    @Override
+    public boolean isInUse(){
+        if (this.getState() instanceof ApplianceInUseState) {
+            return true;
+        }
+        return false;
+    }
 
     public void repair(){
         this.state = state.repair(this);
@@ -126,4 +135,7 @@ public abstract class Appliance extends HouseholdItem implements PowerConsumptio
         this.usageLifetime--;
     }
 
+    public void setState(ApplianceState state) {
+        this.state = state;
+    }
 }
