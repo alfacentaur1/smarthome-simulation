@@ -1,37 +1,28 @@
 package cz.cvut.fel.omo.smarthome.model.concreteSensors;
 
-import cz.cvut.fel.omo.smarthome.model.Event;
-import cz.cvut.fel.omo.smarthome.model.EventType;
-import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.Sensor;
-import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.AlarmSystem;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
+
+import java.util.Optional;
+import java.util.Random;
 
 public class SmokeSensor extends Sensor {
-    public SmokeSensor(String name, String model) {
-        super(name, model);
+    public SmokeSensor(String name, String model, Room room) {
+        super(name, model, room);
     }
 
     @Override
-    public void attach(Observer o) {
+    public void generateEvent() {
+        Random rand = new Random();
+        if (rand.nextDouble() < 0.01) {
+            Optional<HouseholdItem> alarmOpt = findApplianceInCurrentRoom(AlarmSystem.class);
 
+            if (alarmOpt.isEmpty()) {
+                alarmOpt = findApplianceInCurrentRoom(Ventilation.class);
+            }
+
+            notifyObservers(new Event("SMOKE_FIRE_ALARM", this.getRoom(), 10, EventType.FIRE_ALARM, alarmOpt));
+        }
     }
-
-    @Override
-    public void detach(Observer o) {
-
-    }
-
-    public void notifyObservers() {
-//        Event event = new Event("FridgeSensor Event",
-//                new Room(),
-//                10,
-//                EventType.FRIDGE_EMPTY);
-//        for (Observer o : observers) {
-//            o.update(event);}
-    }
-    public void generateSmokeDetectedEvent() {
-
-    }
-
-
 }

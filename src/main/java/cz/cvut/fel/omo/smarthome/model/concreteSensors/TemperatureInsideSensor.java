@@ -1,10 +1,11 @@
 package cz.cvut.fel.omo.smarthome.model.concreteSensors;
 
-import cz.cvut.fel.omo.smarthome.model.Event;
-import cz.cvut.fel.omo.smarthome.model.EventType;
-import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.Sensor;
-import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.HeatingSystem;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
+
+import java.util.Optional;
+import java.util.Random;
 
 public class TemperatureInsideSensor extends Sensor {
     public TemperatureInsideSensor(String name, String model, Room room) {
@@ -12,37 +13,16 @@ public class TemperatureInsideSensor extends Sensor {
     }
 
     @Override
-    public void attach(Observer o) {
-
-    }
-
-    @Override
-    public void detach(Observer o) {
-
-    }
-
-    @Override
-    public void notifyObservers(Event event) {
-        for (Observer o : observers) {
-            o.update(event);
-        }
-
-    }
-
-    @Override
     public void generateEvent() {
-
+        Random rand = new Random();
+        double random = rand.nextDouble();
+        if (random < 0.05) {
+            Optional<HouseholdItem> heatingOpt = findApplianceInCurrentRoom(HeatingSystem.class);
+            notifyObservers(new Event("TEMP_LOW_COLD", this.getRoom(), 10, EventType.TEMPERATURE_LOW, heatingOpt));
+        }
+        else if (random < 0.1) {
+            Optional<HouseholdItem> ventOpt = findApplianceInCurrentRoom(Ventilation.class);
+            notifyObservers(new Event("TEMP_HIGH_HOT", this.getRoom(), 10, EventType.TEMPERATURE_HIGH, ventOpt));
+        }
     }
-
-    public void notifyObservers() {
-    }
-    public void generateTemperatureTooHighEvent() {
-
-    }
-
-    public void generateTemperatureTooLowEvent() {
-
-    }
-
-
 }

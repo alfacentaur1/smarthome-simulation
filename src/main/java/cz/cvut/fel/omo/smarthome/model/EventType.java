@@ -22,4 +22,5 @@ public enum EventType {
     HUNGER,
     START_KNITTING,
     STUDY,
+    EMPTY
 }
