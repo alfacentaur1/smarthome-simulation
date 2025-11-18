@@ -16,6 +16,10 @@ import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Queue;
 
+/**
+ * The base abstract class for all appliances.
+ * It is also an Observer and can process events from a queue.
+ */
 @Getter
 @Setter
 public abstract class Appliance extends HouseholdItem implements ApplianceInterface, PowerConsumption, Observer, Element {
@@ -23,7 +27,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     protected int powerConsumption;
     protected int totalEnergyConsumed = 0;
 
-    protected boolean isInAction = false;
+    //protected boolean isInAction = false;
     protected Queue<Event> todoList;
     protected final List<Event> handledEvents;
 
@@ -39,33 +43,35 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         return this.state instanceof ApplianceOffState;
     }
 
+    /**
+     * Called directly by a Sensor (Subject).
+     */
     @Override
     public void update(Event event) {
         System.out.println("APPLIANCE (" + getName() + "): Received event: " + event.getEventType());
 
-        if (this.isInAction) {
+        if (this.isInUse()) {
             System.out.println("    APPLIANCE (" + getName() + "): Busy. Adding to to-do list.");
             this.todoList.add(event);
         } else {
             System.out.println("    APPLIANCE (" + getName() + "): Free. Processing event now.");
-            this.isInAction = true;
+            this.use();
             processEvent(event);
         }
     }
 
     public void updateSimulationTick() {
-        if (!isInAction && !todoList.isEmpty()) {
+        if (!isInUse() && !todoList.isEmpty()) {
             Event eventToProcess = todoList.poll();
             System.out.println("APPLIANCE (" + getName() + "): Processing old task from queue: " + eventToProcess.getEventType());
 
-            this.isInAction = true;
+            this.use();
             processEvent(eventToProcess);
         }
     }
 
     public void completeCurrentAction() {
         System.out.println("APPLIANCE (" + getName() + "): Completed current action.");
-        this.isInAction = false;
     }
 
     protected abstract void processEvent(Event event);
@@ -125,6 +131,22 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
 
         System.out.println("    ..." + getName() + " starting operation...");
         return true;
+    }
+
+    public boolean isInUse(){
+        if (this.getState() instanceof ApplianceInUseState) {
+            return true;
+        }
+        return false;
+    }
+
+
+    public void repair(){
+        this.state = state.repair(this);
+    }
+
+    public void decreaseUsageLifetime() {
+        this.usageLifetime--;
     }
 
     public void setState(ApplianceState state) {

@@ -22,6 +22,9 @@ public class Dad extends HouseHoldMember {
         this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
     }
 
+    /**
+     * Dad's unique "brain".
+     */
     @Override
     protected void processEvent(Event event) {
         Optional<HouseholdItem> itemOpt = event.getItemToUse();
@@ -29,7 +32,9 @@ public class Dad extends HouseHoldMember {
 
         if (itemOpt.isPresent()) {
             HouseholdItem item = itemOpt.get();
+            //if is not allowed to use, skip
             if (!isAllowedToUse(item)) {
+                System.out.println("    DAD: I'm not allowed to use" + item.getName());
                 completeCurrentAction();
                 return;
             }
@@ -72,6 +77,7 @@ public class Dad extends HouseHoldMember {
         if (actionSuccess) handledEvents.add(event);
         else todoList.add(event);
 
+        // 4. Free up Dad for the next task
         completeCurrentAction();
     }
 
@@ -82,6 +88,21 @@ public class Dad extends HouseHoldMember {
         wateringSystem.setInUse(false);
         wateringSystem.updatePowerAndLifetimeUsage();
         System.out.println("    ...Dad is closing the main water valve...");
+        return true;
+    }
+
+    private boolean startShowering(Appliance ventilator){
+//        if(ventilator.isInUse()){
+//            return false;
+//        }
+//        if(ventilator.getUsageLifetime() <=0){
+//            return false;
+//        }
+//        ventilator.setInUse(true);
+//        ventilator.updatePowerAndLifetimeUsage();
+        System.out.println("    ...Dad is showering...");
+//        ventilator.setInUse(false); // Free the shower
+        ventilator.use();
         return true;
     }
 
@@ -106,4 +127,31 @@ public class Dad extends HouseHoldMember {
         }
         return false;
     }
+    private boolean drinkCoffee(Appliance coffeeMachine) {
+//        if (coffeeMachine.isInUse()) {
+//            System.out.println("    ...Dad CAN'T drink coffee, machine is busy.");
+//            return false;
+//        }
+//        if (coffeeMachine.getUsageLifetime() <= 0) {
+//            System.out.println("    ...Dad CAN'T drink coffee, machine is broken.");
+//            return false;
+//        }
+
+
+//        coffeeMachine.setInUse(true);
+//        coffeeMachine.updatePowerAndLifetimeUsage();
+        coffeeMachine.use();
+        System.out.println("    ...Dad is drinking coffee...");
+//        coffeeMachine.setInUse(false); // Free the machine
+        return true;
+    }
+
+
+    //TODO implement this using state pattern later
+    //based on passed instance, call appropriate method on the current instance
+    private boolean startSport(Optional<HouseholdItem> itemOpt){
+        //if instance is free, use it else return false
+        return true;
+    };
+
 }
