@@ -25,6 +25,14 @@ public abstract class SportsEquipment extends HouseholdItem {
         return this.state instanceof SportsEquipmentNotInUseState;
     }
 
+    @Override
+    public boolean isInUse(){
+        if(this.state instanceof SportsEquipmentNotInUseState){
+            return true;
+        }
+        return false;
+    }
+
     public abstract void startExercise();
 
 
