@@ -10,7 +10,7 @@ public class Dumbbells extends SportsEquipment {
 
     @Override
     public void startExercise() {
-
+        this.performExercise();
     }
 
 }

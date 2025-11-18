@@ -1,10 +1,13 @@
 package cz.cvut.fel.omo.smarthome.model;
 
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
+@Setter
 public abstract class HouseholdItem {
     private String name;
     private String manufacturer;
@@ -23,21 +26,6 @@ public abstract class HouseholdItem {
         this.inUse = false;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public Room getRoom() {
-        return room;
-    }
-
-    public boolean isInUse() {
-        return inUse;
-    }
-
-    public void setInUse(boolean inUse) {
-        this.inUse = inUse;
-    }
 
 
     public void repair() {

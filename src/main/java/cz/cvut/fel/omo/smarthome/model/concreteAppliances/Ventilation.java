@@ -3,7 +3,6 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
 import cz.cvut.fel.omo.smarthome.model.Event;
 import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.EventType;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 public class Ventilation extends Appliance {
@@ -14,17 +13,18 @@ public class Ventilation extends Appliance {
 
     @Override
     protected void processEvent(Event event) {
+        boolean actionSuccess = false;
         switch (event.getEventType()) {
             case FIRE_ALARM:
-                this.turnOn();
+                actionSuccess = this.turnOnState();
                 break;
             default:
-                //no action needed for other events
+                actionSuccess = true;
                 break;
         }
 
-        //assuming the action is always succeeds in starting, and the state handles whether it can actually be performed.
-        handledEvents.add(event);
+        if (actionSuccess) handledEvents.add(event);
+        else this.todoList.add(event);
 
         completeCurrentAction();
     }
@@ -33,21 +33,4 @@ public class Ventilation extends Appliance {
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
     }
-
-//    private boolean turnOn() {
-//        if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
-//        this.setInUse(true);
-//        this.useAppliance();
-//        this.decreaseUsageLifetime();
-//        System.out.println("    ...Ventilation is turning ON...");
-//        return true;
-//    }
-//
-//    @Override
-//    public boolean turnOff() {
-//        if (!this.isInUse()) return true;
-//        this.setInUse(false);
-//        System.out.println("    ...Ventilation is turning OFF...");
-//        return true;
-//    }
 }

@@ -17,37 +17,21 @@ public class CoffeeMachine extends Appliance {
 
         switch (event.getEventType()) {
             case TIME_TO_WAKE_UP:
-                actionSuccess = this.makeCoffee();
+                actionSuccess = this.performInstantAction();
                 break;
             default:
                 actionSuccess = true;
                 break;
         }
 
-        if (actionSuccess) {
-            handledEvents.add(event);
-        } else {
-            this.todoList.add(event);
-        }
+        if (actionSuccess) handledEvents.add(event);
+        else this.todoList.add(event);
 
-
+        completeCurrentAction();
     }
 
     @Override
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
     }
-
-    private boolean makeCoffee() {
-        if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
-        this.setInUse(true);
-        this.updatePowerAndLifetimeUsage();
-        System.out.println("    ...Coffee machine is brewing coffee...");
-        System.out.println("    ...Coffee is ready...");
-        this.setInUse(false);
-        this.completeCurrentAction();
-        return true;
-    }
-
-
 }

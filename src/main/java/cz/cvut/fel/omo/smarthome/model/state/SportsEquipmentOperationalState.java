@@ -7,10 +7,10 @@ public class SportsEquipmentOperationalState implements SportsEquipmentState {
     public SportsEquipmentState use(SportsEquipment equipment) {
         if (!equipment.isInUse()) {
             System.out.println("Using " + equipment.getName());
-            return this;
+            return new SportsEquipmentOperationalState();
         }
         System.out.println(equipment.getName() + " is already being used.");
-        return this;
+        return new SportsEquipmentOperationalState();
     }
 
 }

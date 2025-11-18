@@ -11,7 +11,7 @@ public class Treadmill extends SportsEquipment {
 
     @Override
     public void startExercise() {
-
+        this.performExercise();
     }
 
 }

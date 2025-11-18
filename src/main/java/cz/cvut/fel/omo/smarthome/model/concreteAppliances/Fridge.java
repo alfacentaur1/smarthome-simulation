@@ -12,13 +12,16 @@ public class Fridge extends Appliance {
     }
 
     /**
-     * The Fridge is a "dumb" appliance.
-     * It doesn't react to events, it only gets used.
-     * The FridgeItemsSensor is the smart part.
+     * the Fridge is a "dumb" appliance.
+     * it doesn't react to events actively (like alarms).
+     * it is mostly used by humans handling HUNGER events or TIME_TO_COOK.
      */
     @Override
     protected void processEvent(Event event) {
 
+
+        handledEvents.add(event);
+        completeCurrentAction();
     }
 
     @Override
