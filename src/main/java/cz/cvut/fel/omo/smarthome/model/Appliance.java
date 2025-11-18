@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
+import cz.cvut.fel.omo.smarthome.model.state.ApplianceBrokenState;
 import cz.cvut.fel.omo.smarthome.model.state.ApplianceInUseState;
 import cz.cvut.fel.omo.smarthome.model.state.ApplianceOffState;
 import cz.cvut.fel.omo.smarthome.model.state.ApplianceState;
@@ -13,8 +14,8 @@ import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.PriorityQueue;
 import java.util.Queue;
+import java.util.PriorityQueue;
 
 /**
  * The base abstract class for all appliances.
@@ -59,7 +60,9 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
             processEvent(event);
         }
     }
-
+    /**
+     * Called by the main Simulation (House) in each tick.
+     */
     public void updateSimulationTick() {
         if (!isInUse() && !todoList.isEmpty()) {
             Event eventToProcess = todoList.poll();
@@ -70,10 +73,16 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         }
     }
 
+    /**
+     * Called by this appliance when an action is finished.
+     */
     public void completeCurrentAction() {
         System.out.println("APPLIANCE (" + getName() + "): Completed current action.");
     }
 
+    /**
+     * The unique "brain" for each appliance.
+     */
     protected abstract void processEvent(Event event);
 
     @Override
@@ -161,4 +170,19 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         return true;
     }
 
+
+    @Override
+    public void setBroken() {
+        this.state = new ApplianceBrokenState();
+    }
+
+    @Override
+    public void addObserver(HouseHoldMember person) {
+        //not implemented
+    }
+
+    @Override
+    public void notifyObservers() {
+        //not implemented
+    }
 }
