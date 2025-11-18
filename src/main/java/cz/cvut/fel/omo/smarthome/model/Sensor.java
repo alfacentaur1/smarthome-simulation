@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 import cz.cvut.fel.omo.smarthome.model.observer.Subject;
+import cz.cvut.fel.omo.smarthome.model.proxy.SensorInterface;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,7 +13,7 @@ import java.util.Optional;
 
 @Setter
 @Getter
-public abstract class Sensor implements Subject {
+public abstract class Sensor implements SensorInterface {
     protected List<Observer> observers;
 
     private String name;
@@ -24,6 +25,13 @@ public abstract class Sensor implements Subject {
         this.model = model;
         observers = new ArrayList<>();
         this.room = room;
+    }
+
+    public Sensor(String name, String model){
+        this.name = name;
+        this.model = model;
+        observers = new ArrayList<>();
+        this.room = null;
     }
 
     @Override
@@ -58,5 +66,8 @@ public abstract class Sensor implements Subject {
         return Optional.empty();
     }
 
-
+    @Override
+    public double readValue() {
+        return 0;
+    }
 }
