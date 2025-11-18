@@ -17,41 +17,24 @@ public class HeatingSystem extends Appliance {
 
         switch (event.getEventType()) {
             case TEMPERATURE_LOW:
-                actionSuccess = this.startHeating();
+                actionSuccess = this.turnOnState();
                 break;
             case TEMPERATURE_HIGH:
-                actionSuccess = this.stopHeating();
+                actionSuccess = this.turnOffState();
                 break;
             default:
                 actionSuccess = true;
                 break;
         }
 
-        if (actionSuccess) {
-            handledEvents.add(event);
-        } else {
-            this.todoList.add(event);
-        }
+        if (actionSuccess) handledEvents.add(event);
+        else this.todoList.add(event);
+
         completeCurrentAction();
     }
 
     @Override
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
-    }
-
-    private boolean startHeating() {
-        if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
-        this.setInUse(true);
-        this.updatePowerAndLifetimeUsage();
-        System.out.println("    ...HeatingSystem is starting to heat...");
-        return true;
-    }
-
-    private boolean stopHeating() {
-        if (!this.isInUse()) return true; // Already off
-        this.setInUse(false);
-        System.out.println("    ...HeatingSystem is stopping...");
-        return true;
     }
 }

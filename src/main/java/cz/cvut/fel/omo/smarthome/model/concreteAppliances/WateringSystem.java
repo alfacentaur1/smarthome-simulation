@@ -17,18 +17,15 @@ public class WateringSystem extends Appliance {
 
         switch (event.getEventType()) {
             case LOW_HUMIDITY_DETECTED:
-                actionSuccess = this.startWatering();
+                actionSuccess = this.turnOnState();
                 break;
             default:
                 actionSuccess = true;
                 break;
         }
 
-        if (actionSuccess) {
-            handledEvents.add(event);
-        } else {
-            this.todoList.add(event);
-        }
+        if (actionSuccess) handledEvents.add(event);
+        else this.todoList.add(event);
 
         completeCurrentAction();
     }
@@ -36,20 +33,5 @@ public class WateringSystem extends Appliance {
     @Override
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
-    }
-
-    private boolean startWatering() {
-        if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
-        this.setInUse(true);
-        this.updatePowerAndLifetimeUsage();
-        System.out.println("    ...Watering system is starting to water plants...");
-        return true;
-    }
-
-    private boolean stopWatering() {
-        if (!this.isInUse()) return true;
-        this.setInUse(false);
-        System.out.println("    ...Watering system is stopping...");
-        return true;
     }
 }

@@ -17,32 +17,21 @@ public class PetFeeder extends Appliance {
 
         switch (event.getEventType()) {
             case PET_NEEDS_FOOD:
-                actionSuccess = this.dispenseFood();
+                actionSuccess = this.performInstantAction();
                 break;
             default:
                 actionSuccess = true;
                 break;
         }
 
-        if (actionSuccess) {
-            handledEvents.add(event);
-        } else {
-            this.todoList.add(event);
-        }
+        if (actionSuccess) handledEvents.add(event);
+        else this.todoList.add(event);
+
         completeCurrentAction();
     }
 
     @Override
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
-    }
-
-    private boolean dispenseFood() {
-        if (this.isInUse() || this.getUsageLifetime() <= 0) return false;
-        this.setInUse(true);
-        this.updatePowerAndLifetimeUsage();
-        System.out.println("    ...Pet Feeder is dispensing food...");
-        this.setInUse(false);
-        return true;
     }
 }

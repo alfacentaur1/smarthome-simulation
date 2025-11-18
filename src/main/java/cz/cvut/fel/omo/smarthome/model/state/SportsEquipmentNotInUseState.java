@@ -6,7 +6,7 @@ public class SportsEquipmentNotInUseState implements SportsEquipmentState {
     @Override
     public SportsEquipmentState use(SportsEquipment equipment) {
         System.out.println(equipment.getName() + "sports equipment is not in use.");
-        return this;
+        return new SportsEquipmentOperationalState();
     }
 
 

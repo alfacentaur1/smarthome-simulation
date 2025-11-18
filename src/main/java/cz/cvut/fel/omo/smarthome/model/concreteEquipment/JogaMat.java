@@ -10,7 +10,7 @@ public class JogaMat extends SportsEquipment {
 
     @Override
     public void startExercise() {
-
+        this.performExercise();
     }
 
 }
