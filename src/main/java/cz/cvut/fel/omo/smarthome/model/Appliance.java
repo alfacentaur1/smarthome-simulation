@@ -2,15 +2,13 @@ package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
-import cz.cvut.fel.omo.smarthome.model.state.ApplianceBrokenState;
-import cz.cvut.fel.omo.smarthome.model.state.ApplianceInUseState;
-import cz.cvut.fel.omo.smarthome.model.state.ApplianceOffState;
-import cz.cvut.fel.omo.smarthome.model.state.ApplianceState;
+import cz.cvut.fel.omo.smarthome.model.state.*;
 import cz.cvut.fel.omo.smarthome.model.strategy.ElectricityPricingStrategy;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,10 +37,6 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         super(name, manufacturer, model, room);
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();
-    }
-
-    public boolean isAvailable(){
-        return this.state instanceof ApplianceOffState;
     }
 
     /**
@@ -119,71 +113,31 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     }
 
 
-    protected boolean performInstantAction() {
-        if (this.isInUse()) return false;
-        if (this.getUsageLifetime() <= 0) return false;
-
-        this.setInUse(true);
-        this.updatePowerAndLifetimeUsage();
-
-        System.out.println("    ..." + getName() + " is working...");
-
-        this.setInUse(false);
-        return true;
-    }
-
-    protected boolean turnOnState() {
-        if (this.isInUse()) return false;
-        if (this.getUsageLifetime() <= 0) return false;
-
-        this.setInUse(true);
-        this.updatePowerAndLifetimeUsage();
-
-        System.out.println("    ..." + getName() + " starting operation...");
-        return true;
+    public boolean isAvailable(){
+        return this.state.isAvailable();
     }
 
     public boolean isInUse(){
-        if (this.getState() instanceof ApplianceInUseState) {
-            return true;
-        }
-        return false;
+        return this.state.isInUse();
     }
 
-
-    public void repair(){
-        this.state = state.repair(this);
+    protected boolean performInstantAction() {
+        this.use();
+        return !this.isInUse();
     }
 
-    public void decreaseUsageLifetime() {
-        this.usageLifetime--;
-    }
-
-    public void setState(ApplianceState state) {
-        this.state = state;
+    protected boolean turnOnState() {
+        this.turnOn();
+        return this.state instanceof ApplianceOnState; // This check is acceptable after a state transition
     }
 
     protected boolean turnOffState() {
-        if (!this.isInUse()) return true;
-
-        this.setInUse(false);
-        System.out.println("    ..." + getName() + " stopping operation...");
-        return true;
+        this.turnOff();
+        return this.state instanceof ApplianceOffState; // This check is acceptable after a state transition
     }
 
-
-    @Override
     public void setBroken() {
         this.state = new ApplianceBrokenState();
     }
 
-    @Override
-    public void addObserver(HouseHoldMember person) {
-        //not implemented
-    }
-
-    @Override
-    public void notifyObservers() {
-        //not implemented
-    }
 }

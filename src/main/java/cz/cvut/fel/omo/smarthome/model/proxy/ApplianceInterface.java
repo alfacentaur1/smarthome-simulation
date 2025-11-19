@@ -1,14 +1,20 @@
 package cz.cvut.fel.omo.smarthome.model.proxy;
 
-import cz.cvut.fel.omo.smarthome.model.HouseHoldMember;
+import cz.cvut.fel.omo.smarthome.model.Room;
 
 public interface ApplianceInterface {
     void turnOn();
+
     void turnOff();
+
     void use();
-    void repair();
-    String getName();
+    boolean isAvailable();
+    boolean isInUse();
     int getUsageLifetime();
-    void addObserver(HouseHoldMember person);
-    void notifyObservers();
+    void updatePowerAndLifetimeUsage();
+
+    void repair();
+
+    String getName();
+    Room getRoom();
 }

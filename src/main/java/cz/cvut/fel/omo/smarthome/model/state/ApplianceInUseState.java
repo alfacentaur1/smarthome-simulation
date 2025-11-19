@@ -26,4 +26,11 @@ package cz.cvut.fel.omo.smarthome.model.state;
             System.out.println(appliance.getName() + " cannot be repaired while it is in use.");
             return this;
         }
+
+
+        @Override
+        public boolean isInUse() {
+            return true;
+        }
+
     }
