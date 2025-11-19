@@ -25,7 +25,6 @@ public abstract class HouseholdItem {
         this.manufacturer = manufacturer;
         this.model = model;
         this.room = room;
-        this.inUse = false;
     }
 
     public String getName() {
@@ -35,15 +34,6 @@ public abstract class HouseholdItem {
     public Room getRoom() {
         return room;
     }
-
-    public boolean isInUse() {
-        return inUse;
-    }
-
-    public void setInUse(boolean inUse) {
-        this.inUse = inUse;
-    }
-
 
     public void repair() {
         this.usageLifetime = 10;

@@ -4,7 +4,13 @@ package cz.cvut.fel.omo.smarthome.model.state;
 import cz.cvut.fel.omo.smarthome.model.SportsEquipment;
 
 public interface SportsEquipmentState {
+    SportsEquipmentState use(SportsEquipment sportsEquipment);
 
-    SportsEquipmentState use(SportsEquipment equipment);
-    
+    default boolean isAvailable() {
+        return false;
+    }
+
+    default boolean isInUse() {
+        return false;
+    }
 }

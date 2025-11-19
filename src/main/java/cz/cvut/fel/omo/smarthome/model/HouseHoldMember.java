@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import lombok.Getter;
@@ -83,8 +84,6 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         }
     }
 
-
-
     //check if member is allowed to use the item (mainly used for sports equipment)
     protected boolean isAllowedToUse(HouseholdItem item) {
         return this.allowedItems.contains(item.getClass());
@@ -95,27 +94,43 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     @Override
     public abstract void accept(ReportVisitor visitor);
 
-    protected Optional<SportsEquipment> getFreeSportsEquipment(List<HouseholdItem> sportsEquipments) {
-        for (HouseholdItem item : sportsEquipments) {
-            if (item instanceof SportsEquipment equipment) {
-                if (!equipment.isInUse() && isAllowedToUse(equipment) && equipment.isAvailable()) {
-                    return Optional.of(equipment);
+        protected Optional<SportsEquipment> getFreeSportsEquipment(List<HouseholdItem> sportsEquipments) {
+            for (HouseholdItem item : sportsEquipments) {
+                if (item instanceof SportsEquipment equipment) {
+                    if (equipment.isAvailable() && isAllowedToUse(equipment)) {
+                        return Optional.of(equipment);
+                    }
                 }
             }
+            return empty(); //no free equipment found
         }
-        return empty(); // no free equipment found
-    }
 
-    protected Optional<Appliance> getFreeAppliance(List<HouseholdItem> appliances) {
-        for (HouseholdItem item : appliances) {
-            if (item instanceof Appliance appliance) {
-                if (!appliance.isInUse() && isAllowedToUse(appliance) && appliance.isAvailable()) {
-                    return Optional.of(appliance);
+            protected Optional<ApplianceInterface> getFreeAppliance(List<HouseholdItem> appliances) {
+                for (HouseholdItem item : appliances) {
+                    if (item instanceof Appliance appliance) {
+                        if (appliance.isAvailable() && isAllowedToUse(appliance)) {
+                            //wrap the real appliance in a proxy
+                            return Optional.of(new cz.cvut.fel.omo.smarthome.model.proxy.ApplianceProxy(appliance));
+                        }
+                    }
                 }
+                return empty(); //no free appliance found
             }
-        }
-        return empty(); // no free appliance found
-    }
+
+            protected boolean useAppliance(ApplianceInterface appliance) {
+                if (!appliance.isAvailable()) {
+                    return false;
+                }
+                if (appliance.getUsageLifetime() <= 0) {
+                    return false;
+                }
+
+                System.out.println("    ..." + this.name + " is using " + appliance.getName() + "...");
+                appliance.use(); //using (calls proxy)
+                appliance.updatePowerAndLifetimeUsage(); // (calls proxy)
+
+                return true;
+            }
 
     public void generateEvent() {
         Random rand = new Random();
@@ -163,21 +178,4 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     }
 
     protected abstract boolean tryAppliance();
-
-    protected boolean useAppliance(Appliance appliance) {
-        if (appliance.isInUse()) {
-            return false;
-        }
-        if (appliance.getUsageLifetime() <= 0) {
-            return false;
-        }
-
-        appliance.setInUse(true);
-        appliance.updatePowerAndLifetimeUsage();
-
-        System.out.println("    ..." + this.name + " is using " + appliance.getName() + "...");
-
-        appliance.setInUse(false);
-        return true;
-    }
 }

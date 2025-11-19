@@ -4,6 +4,7 @@ import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
 import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
+import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
@@ -114,9 +115,9 @@ public class Dad extends HouseHoldMember {
 
     @Override
     protected boolean tryAppliance() {
-        Optional<Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
+        Optional<ApplianceInterface> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
         if (applianceOpt.isPresent()) {
-            Appliance app = applianceOpt.get();
+            Appliance app = (Appliance) applianceOpt.get(); //changes to incorporate proxy, need review
             if (app instanceof Ventilation) {
                 this.update(new Event("SHOWER_TIME", app.getRoom(), 10, EventType.SHOWERING, Optional.of(app)));
                 return true;

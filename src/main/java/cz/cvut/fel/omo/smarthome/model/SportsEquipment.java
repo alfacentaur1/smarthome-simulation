@@ -1,10 +1,8 @@
 package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentNotInUseState;
-import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentOperationalState;
 import cz.cvut.fel.omo.smarthome.model.state.SportsEquipmentState;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
@@ -21,26 +19,21 @@ public abstract class SportsEquipment extends HouseholdItem {
         this.state = this.state.use(this);
     }
 
-    public boolean isAvailable(){
-        return this.state instanceof SportsEquipmentNotInUseState;
-    }
-
-    public boolean isInUse(){
-        if(this.state instanceof SportsEquipmentNotInUseState){
-            return true;
-        }
-        return false;
-    }
-
     public abstract void startExercise();
 
-
     protected void performExercise() {
-        if (!isAvailable()) {
+        if (!this.state.isAvailable()) {
             System.out.println("    ...Someone tried to use " + getName() + " but it's busy (State: Operational).");
             return;
         }
         this.use();
-        this.use();
+    }
+
+    public boolean isAvailable(){
+        return this.state.isAvailable();
+    }
+
+    public boolean isInUse(){
+        return this.state.isInUse();
     }
 }

@@ -1,13 +1,14 @@
 package cz.cvut.fel.omo.smarthome.model.proxy;
 
     import cz.cvut.fel.omo.smarthome.model.Appliance;
-    import cz.cvut.fel.omo.smarthome.model.HouseHoldMember;
+    import cz.cvut.fel.omo.smarthome.model.Room;
     import cz.cvut.fel.omo.smarthome.model.state.ApplianceBrokenState;
     import cz.cvut.fel.omo.smarthome.model.strategy.ElectricityPricingStrategy;
     import lombok.Getter;
 
     @Getter
     public class ApplianceProxy implements ApplianceInterface {
+        @Getter
         private final Appliance appliance;
         private int totalEnergyConsumed = 0;
 
@@ -38,6 +39,16 @@ package cz.cvut.fel.omo.smarthome.model.proxy;
         }
 
         @Override
+        public boolean isAvailable() {
+            return false;
+        }
+
+        @Override
+        public boolean isInUse() {
+            return false;
+        }
+
+        @Override
         public void repair() {
             appliance.repair();
         }
@@ -48,18 +59,18 @@ package cz.cvut.fel.omo.smarthome.model.proxy;
         }
 
         @Override
+        public Room getRoom() {
+            return null;
+        }
+
+        @Override
         public int getUsageLifetime() {
             return appliance.getUsageLifetime();
         }
 
         @Override
-        public void addObserver(HouseHoldMember person) {
-            //not implemented in Appliance
-        }
+        public void updatePowerAndLifetimeUsage() {
 
-        @Override
-        public void notifyObservers() {
-            //not implemented in Appliance
         }
 
         public double getConsumptionCost(ElectricityPricingStrategy strategy) {

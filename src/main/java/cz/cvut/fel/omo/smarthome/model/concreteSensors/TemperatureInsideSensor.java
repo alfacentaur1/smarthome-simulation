@@ -13,6 +13,11 @@ public class TemperatureInsideSensor extends Sensor {
     }
 
     @Override
+    public void notifyObservers(Event event) {
+
+    }
+
+    @Override
     public void generateEvent() {
         Random rand = new Random();
         double random = rand.nextDouble();

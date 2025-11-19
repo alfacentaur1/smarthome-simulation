@@ -29,4 +29,10 @@ public class ApplianceOffState implements ApplianceState {
         System.out.println(appliance.getName() + " has been repaired.");
         return this; //remains off after repair
     }
+
+    @Override
+    public boolean isAvailable() {
+        return true;
+    }
+
 }
