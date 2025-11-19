@@ -4,14 +4,23 @@ import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Fridge;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
+import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
+import java.util.Set;
 
 public class Son extends HouseHoldMember {
+    private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
+            PullUpBar.class,
+            Dumbbells.class,
+            HangBoard.class
+    );
 
     protected Son(String name, int age, Room startRoom) {
         super(name, age, startRoom);
+        this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
+
     }
 
     @Override

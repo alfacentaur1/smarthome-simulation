@@ -3,14 +3,20 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.HeatingSystem; // Uprav dle potřeby
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.LightningSystem; // Uprav dle potřeby
+import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
+import java.util.Set;
 
 public class Granny extends HouseHoldMember {
+    private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
+            Treadmill.class
+    );
 
     protected Granny(String name, int age, Room startRoom) {
         super(name, age, startRoom);
+        this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
     }
 
     @Override
