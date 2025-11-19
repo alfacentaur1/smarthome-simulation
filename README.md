@@ -42,11 +42,12 @@ Architektura systému je založena na **objektově orientovaném návrhu (OOP)**
 ### NF1: Použité návrhové vzory
 1.  **Priority Queue:** Klíčový mechanismus pro řazení úkolů v `todoList` obyvatel. Zajišťuje, že urgentní eventy (rozbití, alarmy) jsou vyřešeny jako první.
 2.  **Builder:** Třída `HouseBuilder` s fluent interface pro přehlednou a postupnou inicializaci domu a jeho místností.
-3.  **State:** Pro řízení stavů spotřebičů (On/Off/Broken) a sportovního vybavení. Odděluje logiku chování v různých stavech a zabraňuje nevalidním operacím.
+3.  **State**: Řídí životní cyklus spotřebičů (`Appliance`) a sportovního vybavení. Každý objekt má vnitřní stav (např. `ApplianceOffState`, `ApplianceOnState`), který definuje jeho chování a dostupné přechody. Vzor odděluje logiku jednotlivých stavů do samostatných tříd, což zjednodušuje kód a zabraňuje např. použití již rozbitého spotřebiče.
 4.  **Observer:** Zajišťuje reaktivitu systému. Senzory (`Subject`) automaticky notifikují přihlášené odběratele (`Observer`) o změnách prostředí.
 5.  **Visitor:** Odděluje logiku reportování od datových struktur. Umožňuje přidávat nové typy reportů bez zásahu do tříd spotřebičů či obyvatel.
 6.  **Strategy:** Pro výpočet ceny energií (`ElectricityPricingStrategy`), umožňující snadnou výměnu algoritmů (např. levný vs. drahý tarif).
 7.  **Factory Method:** Zapouzdřuje logiku vytváření instancí spotřebičů a vybavení, což usnadňuje rozšiřování o nové typy.
 8.  **Facade (Fasáda):** Poskytuje jednotné a zjednodušené rozhraní pro spouštění komplexních systémových událostí (`BURGLAR_ALARM`, `FIRE_ALARM`), čímž skrývá složitost interakce mezi podsystémy.
-9.  **Proxy (Zástupce):** Řídí přístup k senzorům. Implementuje **Caching** (ukládání hodnot) a **Logging** (záznam přístupů) transparentně pro klienta.
+9.  **Proxy** (Zástupce): Řídí přístup ke spotřebičům (`Appliance`). `ApplianceProxy` obaluje reálný spotřebič a přidává dodatečnou logiku. Po každém použití kontroluje, zda nedošlo k opotřebení a následné poruše spotřebiče (`ApplianceBrokenState`), a zároveň logguje spotřebu energie.
+
 
