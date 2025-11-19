@@ -9,7 +9,6 @@ public interface ApplianceInterface {
     void repair();
     String getName();
     int getUsageLifetime();
-    void setBroken();
     void addObserver(HouseHoldMember person);
     void notifyObservers();
 }

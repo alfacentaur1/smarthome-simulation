@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.smarthome.model;
 
+
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 import cz.cvut.fel.omo.smarthome.model.observer.Subject;
 import lombok.Getter;
@@ -43,15 +44,13 @@ public abstract class Sensor implements Subject {
     public void detach(Observer observer) {
         observers.remove(observer);
     }
+
     @Override
-    public void notifyObservers(Event event) {
-        for (Observer observer : observers) {
-            observer.update(event);
-        }
-    }
+    public abstract void notifyObservers(Event event);
 
     public abstract void generateEvent();
 
+    //method to find an appliance of a specific type in the current room
     protected Optional<HouseholdItem> findApplianceInCurrentRoom(Class<? extends HouseholdItem> applianceType) {
         if (this.room == null) {
             return Optional.empty();
@@ -62,6 +61,8 @@ public abstract class Sensor implements Subject {
                 return Optional.of(app);
             }
         }
+
         return Optional.empty();
     }
+
 }
