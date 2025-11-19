@@ -26,6 +26,32 @@ public class House {
         this.location = location;
     }
 
+    public List<Sensor> getAllSensors() {
+        List<Sensor> sensors = new ArrayList<>();
+        for (Room room : rooms) {
+            sensors.addAll(room.getSensors());
+        }
+        return sensors;
+    }
+
+    public List<HouseHoldMember> getAllMembers() {
+        List<HouseHoldMember> members = new ArrayList<>();
+        for (Room room : rooms) {
+            members.addAll(room.getMembers());
+        }
+        return members;
+    }
+
+    public List<Appliance> getAllAppliances() {
+        List<Appliance> appliances = new ArrayList<>();
+        for (Room room : rooms) {
+            appliances.addAll(room.getAppliances());
+        }
+        return appliances;
+    }
+
+
+
     /**
      * Collect data for report using Visitor pattern
      **/

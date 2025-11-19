@@ -8,12 +8,14 @@ import cz.cvut.fel.omo.smarthome.model.state.ApplianceState;
 import cz.cvut.fel.omo.smarthome.model.strategy.ElectricityPricingStrategy;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Queue;
 
+@Getter
 public abstract class Appliance extends HouseholdItem implements PowerConsumption, Observer, Element {
 
     protected int powerConsumption;
