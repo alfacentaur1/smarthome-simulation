@@ -1,4 +1,3 @@
-// src/main/java/cz/cvut/fel/omo/smarthome/model/state/SportsEquipmentNotInUseState.java
 package cz.cvut.fel.omo.smarthome.model.state;
 
 import cz.cvut.fel.omo.smarthome.model.SportsEquipment;
