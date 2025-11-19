@@ -94,57 +94,62 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     @Override
     public abstract void accept(ReportVisitor visitor);
 
-        protected Optional<SportsEquipment> getFreeSportsEquipment(List<HouseholdItem> sportsEquipments) {
-            for (HouseholdItem item : sportsEquipments) {
-                if (item instanceof SportsEquipment equipment) {
-                    if (equipment.isAvailable() && isAllowedToUse(equipment)) {
-                        return Optional.of(equipment);
-                    }
+    protected Optional<SportsEquipment> getFreeSportsEquipment(List<HouseholdItem> sportsEquipments) {
+        for (HouseholdItem item : sportsEquipments) {
+            if (item instanceof SportsEquipment equipment) {
+                if (equipment.isAvailable() && isAllowedToUse(equipment)) {
+                    return Optional.of(equipment);
                 }
             }
-            return empty(); //no free equipment found
+        }
+        return empty(); //no free equipment found
+    }
+
+    protected Optional<ApplianceInterface> getFreeAppliance(List<HouseholdItem> appliances) {
+        for (HouseholdItem item : appliances) {
+            if (item instanceof Appliance appliance) {
+                if (appliance.isAvailable() && isAllowedToUse(appliance)) {
+                    //wrap the real appliance in a proxy
+                    return Optional.of(new cz.cvut.fel.omo.smarthome.model.proxy.ApplianceProxy(appliance));
+                }
+            }
+        }
+        return empty(); //no free appliance found
+    }
+
+    protected boolean useAppliance(ApplianceInterface appliance) {
+        if (!appliance.isAvailable()) {
+            return false;
+        }
+        if (appliance.getUsageLifetime() <= 0) {
+            return false;
         }
 
-            protected Optional<ApplianceInterface> getFreeAppliance(List<HouseholdItem> appliances) {
-                for (HouseholdItem item : appliances) {
-                    if (item instanceof Appliance appliance) {
-                        if (appliance.isAvailable() && isAllowedToUse(appliance)) {
-                            //wrap the real appliance in a proxy
-                            return Optional.of(new cz.cvut.fel.omo.smarthome.model.proxy.ApplianceProxy(appliance));
-                        }
-                    }
-                }
-                return empty(); //no free appliance found
-            }
+        System.out.println("    ..." + this.name + " is using " + appliance.getName() + "...");
+        appliance.use(); //using (calls proxy)
+        appliance.updatePowerAndLifetimeUsage(); // (calls proxy)
 
-            protected boolean useAppliance(ApplianceInterface appliance) {
-                if (!appliance.isAvailable()) {
-                    return false;
-                }
-                if (appliance.getUsageLifetime() <= 0) {
-                    return false;
-                }
+        return true;
+    }
 
-                System.out.println("    ..." + this.name + " is using " + appliance.getName() + "...");
-                appliance.use(); //using (calls proxy)
-                appliance.updatePowerAndLifetimeUsage(); // (calls proxy)
-
-                return true;
-            }
-
-    public void generateEvent() {
+    public Optional<Event> generateEvent() {
         Random rand = new Random();
         if (this.isInAction) {
-            return;
+            return Optional.empty();
         }
 
         double dice = rand.nextDouble();
         if (dice > 0.4) {
-            return;
+            return Optional.empty();
         }
 
         if (this.house == null) {
-            return;
+            return Optional.empty();
+        }
+
+        // Add a small chance to press the panic button
+        if (rand.nextDouble() < 0.01) { // 1% chance
+            return Optional.of(pressPanicButton());
         }
 
         boolean actionStarted = false;
@@ -159,7 +164,9 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
                 actionStarted = trySport();
             }
         }
+        return Optional.empty();
     }
+
     protected boolean trySport() {
         Optional<SportsEquipment> equipmentOpt = getFreeSportsEquipment(this.house.getAllHouseholdItems());
 
@@ -176,6 +183,22 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         }
         return false;
     }
+
+    public Event pressPanicButton() {
+        System.out.println(this.name + " pressed the panic button!");
+        return new Event("BURGLAR_ALARM", this.currentRoom, 1, EventType.BURGLAR_ALARM, Optional.empty());
+    }
+
+    public void evacuate() {
+        System.out.println(name + " is evacuating the house!");
+        //logic for evacuation
+    }
+
+    public void hide() {
+        System.out.println(name + " is hiding!");
+        //logic for hiding
+    }
+
 
     protected abstract boolean tryAppliance();
 }
