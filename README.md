@@ -45,9 +45,9 @@ Architektura systému je založena na **objektově orientovaném návrhu (OOP)**
 3.  **State**: Řídí životní cyklus spotřebičů (`Appliance`) a sportovního vybavení. Každý objekt má vnitřní stav (např. `ApplianceOffState`, `ApplianceOnState`), který definuje jeho chování a dostupné přechody. Vzor odděluje logiku jednotlivých stavů do samostatných tříd, což zabraňuje např. použití již rozbitého spotřebiče.
 4.  **Observer:** Zajišťuje reaktivitu systému. Senzory (`Subject`) automaticky notifikují přihlášené odběratele (`Observer`) o změnách prostředí.
 5.  **Visitor:** Odděluje logiku reportování od datových struktur. Umožňuje přidávat nové typy reportů bez zásahu do tříd spotřebičů či obyvatel.
-6.  **Strategy:** Pro výpočet ceny energií (`ElectricityPricingStrategy`), umožňující snadnou výměnu algoritmů (např. levný vs. drahý tarif).
+6.  **Strategy:** Řídí logiku spotřeby energie (`PowerConsumptionStrategy`) a umožňuje automatické přepnutí do úsporného režimu při vysokém odběru.
 7.  **Factory Method:** Zapouzdřuje logiku vytváření instancí spotřebičů a vybavení, což usnadňuje rozšiřování o nové typy.
 8.  **Facade (Fasáda):** Poskytuje jednotné a zjednodušené rozhraní pro spouštění komplexních systémových událostí (`BURGLAR_ALARM`, `FIRE_ALARM`), čímž skrývá složitost interakce mezi podsystémy.
-9.  **Proxy** (Zástupce): Řídí přístup ke spotřebičům (`Appliance`). `ApplianceProxy` obaluje reálný spotřebič a přidává dodatečnou logiku. Po každém použití kontroluje, zda nedošlo k opotřebení a následné poruše spotřebiče (`ApplianceBrokenState`), a zároveň logguje spotřebu energie.
+9.  **Proxy** (Zástupce): Dočasný zástupce vznikající pouze při použití `Appliance`. Detekuje poruchy a automaticky vytváří prioritní požadavek na opravu.
 
 
