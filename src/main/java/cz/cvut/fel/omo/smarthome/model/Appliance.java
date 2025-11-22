@@ -72,9 +72,6 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     protected abstract void processEvent(Event event);
 
     @Override
-    public abstract void accept(ReportVisitor visitor);
-
-    @Override
     public int getPowerConsumption() {
         return powerStrategy.calculateConsumption(this.powerConsumption);
     }

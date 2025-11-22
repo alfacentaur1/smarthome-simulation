@@ -6,6 +6,7 @@ import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class House {
     private String name;
@@ -42,14 +43,18 @@ public class House {
     }
 
     public void collectData(ReportVisitor visitor) {
-        for(Room room : rooms){
-            for(HouseHoldMember member : room.getMembers()){
-                member.accept(visitor);
-            }
-            for(Appliance appliance : room.getAppliances()){
-                appliance.accept(visitor);
+        for(Room room : rooms) {
+            room.accept(visitor);
+        }
+    }
+
+    public Optional<Room> getRoom(String name) {
+        for (Room room : rooms) {
+            if (room.getName().equalsIgnoreCase(name)) {
+                return Optional.of(room);
             }
         }
+        return Optional.empty();
     }
 
     /**

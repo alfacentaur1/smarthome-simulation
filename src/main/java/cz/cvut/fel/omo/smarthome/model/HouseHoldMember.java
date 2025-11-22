@@ -186,16 +186,8 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     }
 
     public Event pressPanicButton() {
-        System.out.println(this.name + " pressed the panic button!");
-        return new Event("BURGLAR_ALARM", this.currentRoom, 1, EventType.BURGLAR_ALARM, Optional.empty());
-    }
-
-    public void evacuate() {
-        System.out.println(name + " is evacuating the house!");
-    }
-
-    public void hide() {
-        System.out.println(name + " is hiding!");
+        System.out.println(this.name + " mačká PANIC BUTTON!");
+        return new Event("BURGLAR_ALARM", this.currentRoom, 100, EventType.BURGLAR_ALARM, Optional.empty());
     }
 
     protected abstract boolean tryAppliance();
