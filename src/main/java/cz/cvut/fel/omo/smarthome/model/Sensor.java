@@ -48,7 +48,7 @@ public abstract class Sensor implements Subject {
     @Override
     public abstract void notifyObservers(Event event);
 
-    public abstract Optional<Event> generateEvent();
+    public abstract void generateEvent();
 
     //method to find an appliance of a specific type in the current room
     protected Optional<HouseholdItem> findApplianceInCurrentRoom(Class<? extends HouseholdItem> applianceType) {

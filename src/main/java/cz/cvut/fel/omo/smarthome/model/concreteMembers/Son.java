@@ -5,7 +5,6 @@ import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Fridge;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
 import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
-import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
@@ -63,9 +62,9 @@ public class Son extends HouseHoldMember {
 
     @Override
     protected boolean tryAppliance() {
-        Optional<ApplianceInterface> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
+        Optional<Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
         if (applianceOpt.isPresent()) {
-            Appliance app = (Appliance) applianceOpt.get();
+            Appliance app = applianceOpt.get();
             if (app instanceof CoffeeMachine) {
                 this.update(new Event("EXAM_PREP", app.getRoom(), 10, EventType.STUDY, Optional.of(app)));
                 return true;

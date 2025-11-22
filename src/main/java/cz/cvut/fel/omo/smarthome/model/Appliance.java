@@ -3,7 +3,9 @@ package cz.cvut.fel.omo.smarthome.model;
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
 import cz.cvut.fel.omo.smarthome.model.state.*;
-import cz.cvut.fel.omo.smarthome.model.strategy.ElectricityPricingStrategy;
+import cz.cvut.fel.omo.smarthome.model.strategy.NormalPowerStrategy;
+import cz.cvut.fel.omo.smarthome.model.strategy.PowerConsumptionStrategy;
+import cz.cvut.fel.omo.smarthome.model.strategy.PowerSavingStrategy;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
@@ -15,19 +17,18 @@ import java.util.List;
 import java.util.Queue;
 import java.util.PriorityQueue;
 
-/**
- * The base abstract class for all appliances.
- * It is also an Observer and can process events from a queue.
- */
 @Getter
 @Setter
 public abstract class Appliance extends HouseholdItem implements ApplianceInterface, PowerConsumption, Observer, Element {
 
     protected int powerConsumption;
-    protected int totalEnergyConsumed = 0;
     private int usageLifetime;
 
-    //protected boolean isInAction = false;
+    //fields for Strategy
+    private int totalEnergyConsumed = 0;
+    private PowerConsumptionStrategy powerStrategy;
+    private static final int POWER_SAVING_THRESHOLD = 500; //threshold to switch modes
+
     protected Queue<Event> todoList;
     protected final List<Event> handledEvents;
 
@@ -37,14 +38,9 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         super(name, manufacturer, model, room);
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();
+        //default strategy
+        this.powerStrategy = new NormalPowerStrategy();
     }
-
-    /**
-     * Called directly by a Sensor (Subject).
-     */
-    // totalEnergyConsumed field removed
-
-    // ...
 
     @Override
     public void update(Event event) {
@@ -59,9 +55,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
             processEvent(event);
         }
     }
-    /**
-     * Called by the main Simulation (House) in each tick.
-     */
+
     public void updateSimulationTick() {
         if (!isInUse() && !todoList.isEmpty()) {
             Event eventToProcess = todoList.poll();
@@ -72,32 +66,30 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         }
     }
 
-    /**
-     * Called by this appliance when an action is finished.
-     */
     public void completeCurrentAction() {
         System.out.println("APPLIANCE (" + getName() + "): Completed current action.");
     }
 
-
-    /**
-     * The unique "brain" for each appliance.
-     */
     protected abstract void processEvent(Event event);
 
     @Override
     public abstract void accept(ReportVisitor visitor);
 
-
-
     @Override
     public int getPowerConsumption() {
-        return powerConsumption;
+        return powerStrategy.calculateConsumption(this.powerConsumption);
     }
 
-    public void updatePowerAndLifetimeUsage() {
-        this.totalEnergyConsumed += powerConsumption;
-        this.decreaseUsageLifetime();
+    @Override
+    public void updatePowerUsageAndLifetime() {
+        int currentConsumption = getPowerConsumption();
+        this.totalEnergyConsumed += currentConsumption;
+        decreaseUsageLifetime();
+
+        if (this.totalEnergyConsumed > POWER_SAVING_THRESHOLD && !(powerStrategy instanceof PowerSavingStrategy)) {
+            System.out.println("!!! " + getName() + " exceeded consumption threshold. Switching to POWER SAVING MODE !!!");
+            this.setPowerStrategy(new PowerSavingStrategy());
+        }
     }
 
     // state pattern methods
@@ -106,12 +98,10 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     public void use(){ this.state = state.use(this); }
     public void repair(){ this.state = state.repair(this); }
 
-
     public void decreaseUsageLifetime() {
         int current = getUsageLifetime();
         setUsageLifetime(current - 1);
     }
-
 
     public boolean isAvailable(){
         return this.state.isAvailable();
@@ -121,6 +111,10 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         return this.state.isInUse();
     }
 
+    public boolean isBroken(){
+        return this.state.isBroken();
+    }
+
     protected boolean performInstantAction() {
         this.use();
         return !this.isInUse();
@@ -128,16 +122,11 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
 
     protected boolean turnOnState() {
         this.turnOn();
-        return this.state instanceof ApplianceOnState; // This check is acceptable after a state transition
+        return this.state instanceof ApplianceOnState;
     }
 
     protected boolean turnOffState() {
         this.turnOff();
-        return this.state instanceof ApplianceOffState; // This check is acceptable after a state transition
+        return this.state instanceof ApplianceOffState;
     }
-
-    public void setBroken() {
-        this.state = new ApplianceBrokenState();
-    }
-
 }

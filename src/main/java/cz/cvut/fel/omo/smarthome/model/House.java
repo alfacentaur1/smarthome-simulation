@@ -1,25 +1,16 @@
 package cz.cvut.fel.omo.smarthome.model;
 
-import cz.cvut.fel.omo.smarthome.model.strategy.ElectricityPricingStrategy;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-
-import static java.util.Optional.empty;
 
 public class House {
     private String name;
     private String location;
     private List<Room> rooms = new ArrayList<>();
-
-    //strategy
-    @Setter
-    @Getter
-    private ElectricityPricingStrategy pricingStrategy;
 
     public House(String name, String location) {
         this.name = name;
@@ -50,11 +41,6 @@ public class House {
         return appliances;
     }
 
-
-
-    /**
-     * Collect data for report using Visitor pattern
-     **/
     public void collectData(ReportVisitor visitor) {
         for(Room room : rooms){
             for(HouseHoldMember member : room.getMembers()){
@@ -66,20 +52,18 @@ public class House {
         }
     }
 
-public double calculateTotalConsumptionCost() {
-    double totalConsumption = 0;
-    for(Room room : rooms){
-        for(Appliance appliance : room.getAppliances()){
-            totalConsumption = appliance.getTotalEnergyConsumed();
-        }}
-
-    if (pricingStrategy != null) {
-        return totalConsumption * pricingStrategy.calculateElectricityPrice();
+    /**
+     * Calculates total consumption from all appliances in the house.
+     * This aggregates the totalEnergyConsumed tracked by individual appliances.
+     */
+    public int calculateTotalConsumption() {
+        int total = 0;
+        for(Appliance appliance : getAllAppliances()){
+            total += appliance.getTotalEnergyConsumed();
+        }
+        return total;
     }
 
-    //default is 0 if no pricing strategy
-    return 0;
-}
     public List<HouseholdItem> getAllHouseholdItems() {
         List<HouseholdItem> items = new ArrayList<>();
         for (Room room : rooms) {
@@ -93,5 +77,3 @@ public double calculateTotalConsumptionCost() {
         this.rooms.add(room);
     }
 }
-
-

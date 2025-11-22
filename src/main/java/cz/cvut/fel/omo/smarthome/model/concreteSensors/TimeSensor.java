@@ -12,6 +12,7 @@ public class TimeSensor extends Sensor {
         super(name, model);
     }
 
+
     @Override
     public void generateEvent() {
         Random rand = new Random();

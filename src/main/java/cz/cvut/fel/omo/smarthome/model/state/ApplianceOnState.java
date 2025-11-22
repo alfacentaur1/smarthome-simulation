@@ -20,10 +20,6 @@ public class ApplianceOnState implements ApplianceState {
     public ApplianceState use(Appliance appliance) {
         System.out.println("Using " + appliance.getName());
         appliance.setState(new ApplianceInUseState()); //temporarily set to InUse
-        if (appliance.getUsageLifetime() <= 0) {
-            System.out.println(appliance.getName() + " broke!");
-            return new ApplianceBrokenState();
-        }
         System.out.println(appliance.getName() + " finished using.");
         appliance.completeCurrentAction();
         return new ApplianceOffState(); //return to Off state

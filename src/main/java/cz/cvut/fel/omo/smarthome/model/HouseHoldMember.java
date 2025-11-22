@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.smarthome.model;
 
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
+import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceProxy;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import lombok.Getter;
@@ -23,7 +24,6 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     protected Set<Class<? extends HouseholdItem>> allowedItems = new HashSet<>();
 
     protected Room currentRoom;
-    //we need to manually call this reference when creating members AFTER creating the house :)
     protected House house;
 
     protected HouseHoldMember(String name, int age, Room startRoom) {
@@ -66,8 +66,6 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
 
     protected abstract void processEvent(Event event);
 
-
-
     public void moveToRoom(Room toRoom) {
         if (this.currentRoom != null) {
             System.out.println(this.name + " is moving from " + this.currentRoom.getName() + " to " + toRoom.getName());
@@ -77,19 +75,15 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         this.currentRoom = toRoom;
     };
 
-    //method called by builder
     public void addPermission(Collection<Class<? extends HouseholdItem>> types) {
         if (types != null) {
             this.allowedItems.addAll(types);
         }
     }
 
-    //check if member is allowed to use the item (mainly used for sports equipment)
     protected boolean isAllowedToUse(HouseholdItem item) {
         return this.allowedItems.contains(item.getClass());
     }
-
-
 
     @Override
     public abstract void accept(ReportVisitor visitor);
@@ -105,29 +99,37 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         return empty(); //no free equipment found
     }
 
-    protected Optional<ApplianceInterface> getFreeAppliance(List<HouseholdItem> appliances) {
+    /**
+     * Retrieves a concrete Appliance. No Proxy wrapping here.
+     */
+    protected Optional<Appliance> getFreeAppliance(List<HouseholdItem> appliances) {
         for (HouseholdItem item : appliances) {
             if (item instanceof Appliance appliance) {
                 if (appliance.isAvailable() && isAllowedToUse(appliance)) {
-                    //wrap the real appliance in a proxy
-                    return Optional.of(new cz.cvut.fel.omo.smarthome.model.proxy.ApplianceProxy(appliance));
+                    return Optional.of(appliance);
                 }
             }
         }
         return empty(); //no free appliance found
     }
 
-    protected boolean useAppliance(ApplianceInterface appliance) {
+    /**
+     * Uses the appliance via a one use Proxy.
+     */
+    protected boolean useAppliance(Appliance appliance) {
         if (!appliance.isAvailable()) {
-            return false;
-        }
-        if (appliance.getUsageLifetime() <= 0) {
             return false;
         }
 
         System.out.println("    ..." + this.name + " is using " + appliance.getName() + "...");
-        appliance.use(); //using (calls proxy)
-        appliance.updatePowerAndLifetimeUsage(); // (calls proxy)
+
+        //create Proxy just for this usage
+        ApplianceInterface proxy = new ApplianceProxy(appliance);
+
+        proxy.use();
+
+        //power/lifetime logic updated via proxy/strategy
+        proxy.updatePowerUsageAndLifetime();
 
         return true;
     }
@@ -147,8 +149,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
             return Optional.empty();
         }
 
-        // Add a small chance to press the panic button
-        if (rand.nextDouble() < 0.01) { // 1% chance
+        if (rand.nextDouble() < 0.01) {
             return Optional.of(pressPanicButton());
         }
 
@@ -191,14 +192,11 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
 
     public void evacuate() {
         System.out.println(name + " is evacuating the house!");
-        //logic for evacuation
     }
 
     public void hide() {
         System.out.println(name + " is hiding!");
-        //logic for hiding
     }
-
 
     protected abstract boolean tryAppliance();
 }

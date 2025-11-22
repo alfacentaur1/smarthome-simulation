@@ -1,82 +1,103 @@
 package cz.cvut.fel.omo.smarthome.model.proxy;
 
-    import cz.cvut.fel.omo.smarthome.model.Appliance;
-    import cz.cvut.fel.omo.smarthome.model.Room;
-    import cz.cvut.fel.omo.smarthome.model.state.ApplianceBrokenState;
-    import cz.cvut.fel.omo.smarthome.model.strategy.ElectricityPricingStrategy;
-    import lombok.Getter;
+import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.concreteMembers.Dad;
+import lombok.Getter;
 
-    @Getter
-    public class ApplianceProxy implements ApplianceInterface {
-        @Getter
-        private final Appliance appliance;
-        private int totalEnergyConsumed = 0;
+import java.util.Optional;
 
-        public ApplianceProxy(Appliance appliance) {
-            this.appliance = appliance;
-        }
+/**
+ * Proxy for Appliance.
+ * Intercepts the use() method to check for breakage and triggers urgent repairs.
+ * All other methods are delegated directly to the underlying Appliance.
+ */
+@Getter
+public class ApplianceProxy implements ApplianceInterface {
+    private final Appliance appliance;
 
-        @Override
-        public void turnOn() {
-            appliance.turnOn();
-        }
+    public ApplianceProxy(Appliance appliance) {
+        this.appliance = appliance;
+    }
 
-        @Override
-        public void turnOff() {
-            appliance.turnOff();
-        }
+    @Override
+    public void use() {
+        //delegate the actual action to the real appliance
+        appliance.use();
 
-        @Override
-        public void use() {
-            appliance.use();
-            if (!(appliance.getState() instanceof ApplianceBrokenState)) {
-                this.totalEnergyConsumed += appliance.getPowerConsumption();
-            }
-            if (appliance.getUsageLifetime() <= 0) {
-                System.out.println("PROXY: " + appliance.getName() + " has exceeded its lifetime and broke.");
-                appliance.setState(new ApplianceBrokenState());
-            }
-        }
-
-        @Override
-        public boolean isAvailable() {
-            return false;
-        }
-
-        @Override
-        public boolean isInUse() {
-            return false;
-        }
-
-        @Override
-        public void repair() {
-            appliance.repair();
-        }
-
-        @Override
-        public String getName() {
-            return appliance.getName();
-        }
-
-        @Override
-        public Room getRoom() {
-            return null;
-        }
-
-        @Override
-        public int getUsageLifetime() {
-            return appliance.getUsageLifetime();
-        }
-
-        @Override
-        public void updatePowerAndLifetimeUsage() {
-
-        }
-
-        public double getConsumptionCost(ElectricityPricingStrategy strategy) {
-            if (strategy != null) {
-                return totalEnergyConsumed * strategy.calculateElectricityPrice();
-            }
-            return 0;
+        //check if it broke during use
+        if (appliance.isBroken()) {
+            System.out.println("PROXY: " + appliance.getName() + " broke! Notifying Dad immediately.");
+            notifyDadForRepair();
         }
     }
+
+    private void notifyDadForRepair() {
+        Room room = appliance.getRoom();
+        if (room != null && room.getHouse() != null) {
+            //find Dad in the house
+            Optional<HouseHoldMember> dadOpt = room.getHouse().getAllMembers().stream()
+                    .filter(m -> m instanceof Dad)
+                    .findFirst();
+
+            if (dadOpt.isPresent()) {
+                Dad dad = (Dad) dadOpt.get();
+                //create high priority event with the REAL appliance
+                Event repairEvent = new Event(
+                        "URGENT_REPAIR",
+                        room,
+                        1,
+                        EventType.REPAIR_NEEDED,
+                        Optional.of(appliance)
+                );
+                dad.update(repairEvent);
+            } else {
+                System.out.println("PROXY: Could not find Dad to repair " + appliance.getName());
+            }
+        }
+    }
+
+    @Override
+    public void turnOn() {
+        appliance.turnOn();
+    }
+
+    @Override
+    public void turnOff() {
+        appliance.turnOff();
+    }
+
+    @Override
+    public boolean isAvailable() {
+        return appliance.isAvailable();
+    }
+
+    @Override
+    public boolean isInUse() {
+        return appliance.isInUse();
+    }
+
+    @Override
+    public int getUsageLifetime() {
+        return appliance.getUsageLifetime();
+    }
+
+    @Override
+    public void updatePowerUsageAndLifetime() {
+        appliance.updatePowerUsageAndLifetime();
+    }
+
+    @Override
+    public void repair() {
+        appliance.repair();
+    }
+
+    @Override
+    public String getName() {
+        return appliance.getName();
+    }
+
+    @Override
+    public Room getRoom() {
+        return appliance.getRoom();
+    }
+}

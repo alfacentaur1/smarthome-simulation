@@ -4,7 +4,6 @@ import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
 import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
-import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
@@ -86,24 +85,9 @@ public class Dad extends HouseHoldMember {
     public void accept(ReportVisitor visitor) { visitor.visit(this); }
 
     private boolean closeMainWaterValve(Appliance wateringSystem) {
-        wateringSystem.setInUse(false);
-        wateringSystem.updatePowerAndLifetimeUsage();
+        wateringSystem.turnOff();
+        wateringSystem.updatePowerUsageAndLifetime();
         System.out.println("    ...Dad is closing the main water valve...");
-        return true;
-    }
-
-    private boolean startShowering(Appliance ventilator){
-//        if(ventilator.isInUse()){
-//            return false;
-//        }
-//        if(ventilator.getUsageLifetime() <=0){
-//            return false;
-//        }
-//        ventilator.setInUse(true);
-//        ventilator.updatePowerAndLifetimeUsage();
-        System.out.println("    ...Dad is showering...");
-//        ventilator.setInUse(false); // Free the shower
-        ventilator.use();
         return true;
     }
 
@@ -115,9 +99,9 @@ public class Dad extends HouseHoldMember {
 
     @Override
     protected boolean tryAppliance() {
-        Optional<ApplianceInterface> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
+        Optional<Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
         if (applianceOpt.isPresent()) {
-            Appliance app = (Appliance) applianceOpt.get(); //changes to incorporate proxy, need review
+            Appliance app = applianceOpt.get();
             if (app instanceof Ventilation) {
                 this.update(new Event("SHOWER_TIME", app.getRoom(), 10, EventType.SHOWERING, Optional.of(app)));
                 return true;
@@ -128,31 +112,4 @@ public class Dad extends HouseHoldMember {
         }
         return false;
     }
-    private boolean drinkCoffee(Appliance coffeeMachine) {
-//        if (coffeeMachine.isInUse()) {
-//            System.out.println("    ...Dad CAN'T drink coffee, machine is busy.");
-//            return false;
-//        }
-//        if (coffeeMachine.getUsageLifetime() <= 0) {
-//            System.out.println("    ...Dad CAN'T drink coffee, machine is broken.");
-//            return false;
-//        }
-
-
-//        coffeeMachine.setInUse(true);
-//        coffeeMachine.updatePowerAndLifetimeUsage();
-        coffeeMachine.use();
-        System.out.println("    ...Dad is drinking coffee...");
-//        coffeeMachine.setInUse(false); // Free the machine
-        return true;
-    }
-
-
-    //TODO implement this using state pattern later
-    //based on passed instance, call appropriate method on the current instance
-    private boolean startSport(Optional<HouseholdItem> itemOpt){
-        //if instance is free, use it else return false
-        return true;
-    };
-
 }

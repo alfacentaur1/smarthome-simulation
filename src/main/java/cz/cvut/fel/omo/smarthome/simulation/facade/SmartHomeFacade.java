@@ -36,6 +36,7 @@ public class SmartHomeFacade {
         }
     }
 
+    //TODO find a way to get events from sensors
     private void handleGlobalEvent(Event event) {
         switch (event.getEventType()) {
             case FIRE_ALARM:

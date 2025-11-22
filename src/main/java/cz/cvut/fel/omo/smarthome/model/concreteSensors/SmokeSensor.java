@@ -16,16 +16,14 @@ public class SmokeSensor extends Sensor {
     }
 
     @Override
-    public Optional<Event> generateEvent() {
+    public void generateEvent() {
         //logic to detect smoke
         boolean smokeDetected = new Random().nextDouble() < 0.01; // 1% chance per tick
         if (smokeDetected) {
             System.out.println("SENSOR: Smoke detected by " + getName());
             Event fireEvent = new Event("FIRE_ALARM", getRoom(), 1, EventType.FIRE_ALARM, Optional.empty());
-            notifyObservers(fireEvent); //notify observer if needed
-            return Optional.of(fireEvent); //return event to the Facade
+            notifyObservers(fireEvent);
         }
-        return Optional.empty();
     }
 
     @Override

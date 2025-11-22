@@ -1,10 +1,9 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
-import cz.cvut.fel.omo.smarthome.model.concreteAppliances.HeatingSystem; // Uprav dle potřeby
-import cz.cvut.fel.omo.smarthome.model.concreteAppliances.LightningSystem; // Uprav dle potřeby
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.HeatingSystem;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.LightningSystem;
 import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
-import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
@@ -59,9 +58,9 @@ public class Granny extends HouseHoldMember {
 
     @Override
     protected boolean tryAppliance() {
-        Optional<ApplianceInterface> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
+        Optional<Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
         if (applianceOpt.isPresent()) {
-            Appliance app = (Appliance) applianceOpt.get();
+            Appliance app = applianceOpt.get();
             if (app instanceof HeatingSystem) {
                 this.update(new Event("COLD_FEET", app.getRoom(), 10, EventType.TEMPERATURE_LOW, Optional.of(app)));
                 return true;
