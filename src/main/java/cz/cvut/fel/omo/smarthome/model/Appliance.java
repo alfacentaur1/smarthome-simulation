@@ -22,7 +22,6 @@ import java.util.PriorityQueue;
 public abstract class Appliance extends HouseholdItem implements ApplianceInterface, PowerConsumption, Observer, Element {
 
     protected int powerConsumption;
-    private int usageLifetime;
 
     //fields for Strategy
     private int totalEnergyConsumed = 0;
