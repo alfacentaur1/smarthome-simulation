@@ -15,4 +15,8 @@ public interface ApplianceState {
     default boolean isInUse() {
         return false;
     }
+
+    default boolean isBroken() {
+        return false;
+    }
 }

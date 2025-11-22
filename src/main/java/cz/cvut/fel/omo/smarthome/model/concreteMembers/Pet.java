@@ -2,7 +2,6 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.PetFeeder;
-import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.Optional;
@@ -51,7 +50,7 @@ public class Pet extends HouseHoldMember {
 
     @Override
     protected boolean tryAppliance() {
-        Optional<ApplianceInterface> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
+        Optional<Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
         if (applianceOpt.isPresent() && applianceOpt.get() instanceof PetFeeder) {
             this.update(new Event("YUMMY", applianceOpt.get().getRoom(), 10, EventType.PET_NEEDS_FOOD, Optional.of((HouseholdItem) applianceOpt.get())));
             return true;

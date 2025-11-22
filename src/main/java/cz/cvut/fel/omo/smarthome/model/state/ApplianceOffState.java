@@ -23,11 +23,8 @@ public class ApplianceOffState implements ApplianceState {
 
     @Override
     public ApplianceState repair(Appliance appliance) {
-        //can be repaired even if not broken, because Dad like to fiddle with electronics
-        System.out.println("Repairing " + appliance.getName());
-        appliance.resetUsageLifetime();
-        System.out.println(appliance.getName() + " has been repaired.");
-        return this; //remains off after repair
+        System.out.println(appliance.getName() + " cannot be repaired while it is off and not broken.");
+        return this;
     }
 
     @Override
