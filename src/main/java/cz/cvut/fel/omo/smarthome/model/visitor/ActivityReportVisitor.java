@@ -1,9 +1,6 @@
 package cz.cvut.fel.omo.smarthome.model.visitor;
 
-import cz.cvut.fel.omo.smarthome.model.Event;
-import cz.cvut.fel.omo.smarthome.model.HouseHoldMember;
-import cz.cvut.fel.omo.smarthome.model.Appliance;
-import cz.cvut.fel.omo.smarthome.model.EventType;
+import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.concreteMembers.*;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.*;
 
@@ -30,6 +27,10 @@ public class ActivityReportVisitor implements ReportVisitor {
     }
 
 
+    @Override
+    public void visit(Room room) {
+
+    }
 
     @Override public void visit(Mom mom) { collectEvents(mom); }
     @Override public void visit(Dad dad) { collectEvents(dad); }

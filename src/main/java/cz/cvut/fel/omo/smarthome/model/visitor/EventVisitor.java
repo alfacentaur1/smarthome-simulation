@@ -1,9 +1,6 @@
 package cz.cvut.fel.omo.smarthome.model.visitor;
 
-import cz.cvut.fel.omo.smarthome.model.Appliance;
-import cz.cvut.fel.omo.smarthome.model.Event;
-import cz.cvut.fel.omo.smarthome.model.EventType;
-import cz.cvut.fel.omo.smarthome.model.HouseHoldMember;
+import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.*;
 import cz.cvut.fel.omo.smarthome.model.concreteMembers.*;
 
@@ -52,6 +49,10 @@ public class EventVisitor implements ReportVisitor{
     @Override public void visit(PetFeeder feeder) { collectEvents(feeder); }
     @Override public void visit(Ventilation ventilation) { collectEvents(ventilation); }
     @Override public void visit(WateringSystem watering) { collectEvents(watering); }
+
+    @Override
+    public void visit(Room room) {
+    }
 
     @Override
     public void getReport() {

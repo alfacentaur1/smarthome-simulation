@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.smarthome.model.visitor;
 import cz.cvut.fel.omo.smarthome.model.Appliance;
+import cz.cvut.fel.omo.smarthome.model.Room;
 import cz.cvut.fel.omo.smarthome.model.concreteMembers.*;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.*;
 import java.util.HashMap;
@@ -25,6 +26,9 @@ public class ConsumptionVisitor implements ReportVisitor{
         int consumption = appliance.getTotalEnergyConsumed();
         consumptionByAppliance.put(appliance.getName(), consumption);
         this.totalElectricity += consumption;
+    }
+    @Override
+    public void visit(Room room) {
     }
 
     @Override public void visit(HeatingSystem heater) { collectConsumption(heater); }

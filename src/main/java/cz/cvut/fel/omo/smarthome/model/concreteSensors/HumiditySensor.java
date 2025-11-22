@@ -4,6 +4,7 @@ import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.WateringSystem;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.HeatingSystem;
+import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 
 import java.util.Optional;
 import java.util.Random;
@@ -42,4 +43,5 @@ public class HumiditySensor extends Sensor {
             notifyObservers(event);
         }
     }
+
 }

@@ -1,5 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model;
 
+import cz.cvut.fel.omo.smarthome.model.visitor.Element;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -7,7 +9,7 @@ import java.util.List;
 
 @Getter
 @Setter
-public class Room implements InfoAboutRoom {
+public class Room implements InfoAboutRoom, Element {
     private int areaSquareMeters;
     private String name;
     private List<Sensor> sensors;
@@ -59,5 +61,14 @@ public class Room implements InfoAboutRoom {
     }
 
 
-
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
+        if (householdMembers != null) {
+            for (HouseHoldMember m : householdMembers) m.accept(visitor);
+        }
+        if (appliances != null) {
+            for (Appliance a : appliances) a.accept(visitor);
+        }
+    }
 }

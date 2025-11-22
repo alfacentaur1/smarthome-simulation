@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.smarthome.simulation.facade;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.AlarmSystem;
 
 import java.util.Optional;
 import java.util.Random;
@@ -21,14 +22,21 @@ public class SmartHomeFacade {
             double random = rand.nextDouble();
             if (random < 0.3) {
                 for (Sensor sensor : house.getAllSensors()) {
-                    Optional<Event> eventOpt = sensor.generateEvent();
-                    eventOpt.ifPresent(this::handleGlobalEvent);
+                    sensor.generateEvent();
                 }
-            } else {
+            } else if(random <0.9) {
                 for (HouseHoldMember member : house.getAllMembers()) {
-                    Optional<Event> eventOpt = member.generateEvent();
-                    eventOpt.ifPresent(this::handleGlobalEvent);
+                    member.generateEvent();
                 }
+            }
+            else{
+                if(random <0.95){
+                    generateGlobalEvent(0);
+                }
+                else{
+                    generateGlobalEvent(1);
+                }
+
             }
             this.handleEventAppliances();
             this.handleEventMembers();
@@ -36,31 +44,6 @@ public class SmartHomeFacade {
         }
     }
 
-    //TODO find a way to get events from sensors
-    private void handleGlobalEvent(Event event) {
-        switch (event.getEventType()) {
-            case FIRE_ALARM:
-                System.out.println("FACADE: Handling FIRE ALARM!");
-                //chceme delat neco ve stylu:
-                //house.getAlarmSystem().playSound("FIRE! EVACUATE!");
-                //house.getAlarmSystem().callFirefighters();
-                //house.getDoors().forEach(Door::unlock);
-                //house.getLightingSystem().turnOn(100);
-                //?
-                house.getAllMembers().forEach(HouseHoldMember::evacuate);
-                break;
-            case BURGLAR_ALARM:
-                System.out.println("FACADE: Handling BURGLAR ALARM!");
-                //house.getAlarmSystem().callPolice();
-                //house.getAlarmSystem().playSound("LoudSiren");
-                house.getAllAppliances().forEach(Appliance::turnOff);
-                house.getAllMembers().forEach(HouseHoldMember::hide);
-                break;
-            default:
-                //not global event, do nothing.
-                break;
-        }
-    }
 
     private void handleEventAppliances() {
         for (Appliance appliance : house.getAllAppliances()) {
@@ -71,6 +54,62 @@ public class SmartHomeFacade {
     private void handleEventMembers() {
         for (HouseHoldMember member : house.getAllMembers()) {
             member.updateSimulationTick();
+        }
+    }
+
+    private Room findGardenRoom() {
+        return house.getRoom("Garden")
+                .orElseGet(() -> house.getRoom("Living Room")
+                        .orElse(null));
+    }
+
+    private void generateGlobalEvent(int id) {
+        Room targetRoom = findGardenRoom();
+        if (targetRoom == null && !house.getAllSensors().isEmpty()) {
+            targetRoom = house.getAllSensors().get(0).getRoom();
+        }
+
+        switch (id) {
+            case 0 -> {
+                System.out.println("!!! GLOBAL EVENT: BURGLAR DETECTED !!!");
+                Event event = new Event(
+                        "BURGLAR_ENTRY",
+                        targetRoom,
+                        100,
+                        EventType.BURGLAR_ALARM,
+                        Optional.empty()
+                );
+                broadcastEvent(event);
+            }
+            case 1 -> {
+                System.out.println("!!! GLOBAL EVENT: FIRE DETECTED !!!");
+                Event event = new Event(
+                        "HOUSE_FIRE",
+                        targetRoom,
+                        100,
+                        EventType.FIRE_ALARM,
+                        Optional.empty()
+                );
+                broadcastEvent(event);
+            }
+            default -> {
+                System.out.println("Bad global event id");
+            }
+
+        }
+    }
+
+    private void broadcastEvent(Event event) {
+        house.getAllAppliances().stream()
+                .filter(a -> a instanceof AlarmSystem)
+                .forEach(alarm -> ((AlarmSystem) alarm).update(event));
+
+        for (HouseHoldMember member : house.getAllMembers()) {
+            member.update(event);
+        }
+
+        for (Sensor sensor : house.getAllSensors()) {
+            sensor.notifyObservers(event);
         }
     }
 }
