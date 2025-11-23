@@ -70,5 +70,11 @@ public class Room implements InfoAboutRoom, Element {
         if (appliances != null) {
             for (Appliance a : appliances) a.accept(visitor);
         }
+        if (sportsEquipment != null) {
+            for (SportsEquipment s : sportsEquipment) s.accept(visitor);
+        }
+        if (sensors != null) {
+            for (Sensor s : sensors) s.accept(visitor);
+        }
     }
 }

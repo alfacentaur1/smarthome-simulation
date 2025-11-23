@@ -40,6 +40,10 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         //default strategy
         this.powerStrategy = new NormalPowerStrategy();
     }
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
+    }
 
     @Override
     public void update(Event event) {

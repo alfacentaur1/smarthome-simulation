@@ -54,9 +54,6 @@ public class Daughter extends HouseHoldMember {
     }
 
     @Override
-    public void accept(ReportVisitor visitor) { visitor.visit(this); }
-
-    @Override
     protected boolean tryAppliance() {
         Optional<Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
         if (applianceOpt.isPresent()) {

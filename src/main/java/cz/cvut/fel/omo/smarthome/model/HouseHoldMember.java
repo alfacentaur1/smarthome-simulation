@@ -35,6 +35,11 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         startRoom.addMember(this);
     }
 
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
+    }
+
 
     @Override
     public void update(Event event) {
@@ -85,8 +90,6 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         return this.allowedItems.contains(item.getClass());
     }
 
-    @Override
-    public abstract void accept(ReportVisitor visitor);
 
     protected Optional<SportsEquipment> getFreeSportsEquipment(List<HouseholdItem> sportsEquipments) {
         for (HouseholdItem item : sportsEquipments) {

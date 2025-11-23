@@ -81,8 +81,6 @@ public class Dad extends HouseHoldMember {
         completeCurrentAction();
     }
 
-    @Override
-    public void accept(ReportVisitor visitor) { visitor.visit(this); }
 
     private boolean closeMainWaterValve(Appliance wateringSystem) {
         wateringSystem.turnOff();
