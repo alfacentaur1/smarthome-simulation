@@ -20,8 +20,12 @@
  19.11.
  -- simulation skeleton
  
-  22.11.
+ 22.11.
  -- proxy pattern now automatically handles appliance breaking and repairs
  -- strategy pattern now handles appliance power consumption
  -- started implementing facade
  -- state pattern integrated into the rest of the code
+ -- facade pattern fix
+ 
+ 23.11.
+ -- add diagrams to readme   
