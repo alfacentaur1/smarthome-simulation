@@ -1,5 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model;
 
+import cz.cvut.fel.omo.smarthome.model.visitor.Element;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -10,7 +12,7 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-public abstract class HouseholdItem {
+public abstract class HouseholdItem implements Element {
     private String name;
     private String manufacturer;
     private List<Event> handledEvents = new ArrayList<>();
@@ -24,6 +26,10 @@ public abstract class HouseholdItem {
         this.manufacturer = manufacturer;
         this.model = model;
         this.room = room;
+    }
+
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
     }
 
     public String getName() {

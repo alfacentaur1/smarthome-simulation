@@ -11,6 +11,7 @@ import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.extern.java.Log;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,6 +20,7 @@ import java.util.PriorityQueue;
 
 @Getter
 @Setter
+@Log
 public abstract class Appliance extends HouseholdItem implements ApplianceInterface, PowerConsumption, Observer, Element {
 
     protected int powerConsumption;
@@ -40,16 +42,20 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         //default strategy
         this.powerStrategy = new NormalPowerStrategy();
     }
+    @Override
+    public void accept(ReportVisitor visitor) {
+        visitor.visit(this);
+    }
 
     @Override
     public void update(Event event) {
-        System.out.println("APPLIANCE (" + getName() + "): Received event: " + event.getEventType());
+        log.info("APPLIANCE (" + getName() + "): Received event: " + event.getEventType());
 
         if (this.isInUse()) {
-            System.out.println("    APPLIANCE (" + getName() + "): Busy. Adding to to-do list.");
+            log.info("    APPLIANCE (" + getName() + "): Busy. Adding to to-do list.");
             this.todoList.add(event);
         } else {
-            System.out.println("    APPLIANCE (" + getName() + "): Free. Processing event now.");
+            log.info("    APPLIANCE (" + getName() + "): Free. Processing event now.");
             this.use();
             processEvent(event);
         }
@@ -58,7 +64,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     public void updateSimulationTick() {
         if (!isInUse() && !todoList.isEmpty()) {
             Event eventToProcess = todoList.poll();
-            System.out.println("APPLIANCE (" + getName() + "): Processing old task from queue: " + eventToProcess.getEventType());
+            log.info("APPLIANCE (" + getName() + "): Processing old task from queue: " + eventToProcess.getEventType());
 
             this.use();
             processEvent(eventToProcess);
@@ -66,7 +72,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     }
 
     public void completeCurrentAction() {
-        System.out.println("APPLIANCE (" + getName() + "): Completed current action.");
+        log.info("APPLIANCE (" + getName() + "): Completed current action.");
     }
 
     protected abstract void processEvent(Event event);
@@ -83,7 +89,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         decreaseUsageLifetime();
 
         if (this.totalEnergyConsumed > POWER_SAVING_THRESHOLD && !(powerStrategy instanceof PowerSavingStrategy)) {
-            System.out.println("!!! " + getName() + " exceeded consumption threshold. Switching to POWER SAVING MODE !!!");
+            log.info("!!! " + getName() + " exceeded consumption threshold. Switching to POWER SAVING MODE !!!");
             this.setPowerStrategy(new PowerSavingStrategy());
         }
     }

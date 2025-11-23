@@ -5,10 +5,11 @@ import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
 import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+import lombok.extern.java.Log;
 
 import java.util.Optional;
 import java.util.Set;
-
+@Log
 public class Dad extends HouseHoldMember {
     private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
             PullUpBar.class,
@@ -34,7 +35,7 @@ public class Dad extends HouseHoldMember {
             HouseholdItem item = itemOpt.get();
             //if is not allowed to use, skip
             if (!isAllowedToUse(item)) {
-                System.out.println("    DAD: I'm not allowed to use" + item.getName());
+                log.info("    DAD: I'm not allowed to use" + item.getName());
                 completeCurrentAction();
                 return;
             }
@@ -81,18 +82,16 @@ public class Dad extends HouseHoldMember {
         completeCurrentAction();
     }
 
-    @Override
-    public void accept(ReportVisitor visitor) { visitor.visit(this); }
 
     private boolean closeMainWaterValve(Appliance wateringSystem) {
         wateringSystem.turnOff();
         wateringSystem.updatePowerUsageAndLifetime();
-        System.out.println("    ...Dad is closing the main water valve...");
+        log.info("    ...Dad is closing the main water valve...");
         return true;
     }
 
     private boolean repairAppliance(Appliance item) {
-        System.out.println("    ...Dad is repairing " + item.getName() + "...");
+        log.info("    ...Dad is repairing " + item.getName() + "...");
         item.repair();
         return true;
     }

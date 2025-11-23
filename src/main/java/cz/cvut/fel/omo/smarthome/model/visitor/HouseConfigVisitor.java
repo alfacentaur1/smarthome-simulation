@@ -1,67 +1,48 @@
 package cz.cvut.fel.omo.smarthome.model.visitor;
 
 import cz.cvut.fel.omo.smarthome.model.*;
-import cz.cvut.fel.omo.smarthome.model.concreteAppliances.*;
-import cz.cvut.fel.omo.smarthome.model.concreteMembers.*;
-import cz.cvut.fel.omo.smarthome.model.concreteSensors.*;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
 
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
+public class HouseConfigVisitor implements ReportVisitor {
 
-public class HouseConfigVisitor implements ReportVisitor{
+    private StringBuilder output = new StringBuilder();
+
     public HouseConfigVisitor() {
-        System.out.println("========== HOUSE CONFIGURATION REPORT ==========");
+        output.append("=== HOUSE REPORT ===\n");
     }
-
 
     @Override
     public void visit(Room room) {
-        System.out.println("------------------------------------------------");
-        System.out.println("ROOM: " + room.getName());
-        printList("Members", room.getMembers());
-        printList("Appliances", room.getAppliances());
-        printList("Sensors", room.getSensors());
-        printList("Sports Equipment", room.getEquipments());
+        output.append("\nRoom: ").append(room.getName()).append("\n");
     }
 
-    private void printList(String title, List<?> items) {
-        if (items != null && !items.isEmpty()) {
-            System.out.println("  [" + title + "]:");
-            for (Object item : items) {
-                String name = "";
-                if (item instanceof HouseholdItem) name = ((HouseholdItem) item).getName();
-                else if (item instanceof HouseHoldMember) name = ((HouseHoldMember) item).getName();
-                else if (item instanceof Sensor) name = ((Sensor) item).getName();
+    @Override
+    public void visit(HouseHoldMember member) {
+        output.append("  Member: ").append(member.getName()).append("\n");
+    }
 
-                System.out.println("    - " + name + " (" + item.getClass().getSimpleName() + ")");
-            }
+    @Override
+    public void visit(HouseholdItem item) {
+        if (item instanceof Appliance) {
+            output.append("  Appliance: ").append(item.getName()).append("\n");
+        } else {
+            output.append("  Equipment: ").append(item.getName()).append("\n");
         }
     }
 
-
-    @Override public void visit(Mom mom) {}
-    @Override public void visit(Dad dad) {}
-    @Override public void visit(Son son) {}
-    @Override public void visit(Daughter daughter) {}
-    @Override public void visit(Granny granny) {}
-    @Override public void visit(Pet pet) {}
-
-    @Override public void visit(AlarmSystem alarm) {}
-    @Override public void visit(Blinds blinds) {}
-    @Override public void visit(CoffeeMachine coffee) {}
-    @Override public void visit(Door door) {}
-    @Override public void visit(Fridge fridge) {}
-    @Override public void visit(HeatingSystem heater) {}
-    @Override public void visit(LightningSystem lights) {}
-    @Override public void visit(PetFeeder feeder) {}
-    @Override public void visit(Ventilation ventilation) {}
-    @Override public void visit(WateringSystem watering) {}
+    @Override
+    public void visit(Sensor sensor) {
+        output.append("  Sensor: ").append(sensor.getName()).append("\n");
+    }
 
     @Override
     public void getReport() {
-        System.out.println("================================================");
+        try (PrintWriter writer = new PrintWriter(new FileWriter("house_config.txt"))) {
+            writer.print(output.toString());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
-
-

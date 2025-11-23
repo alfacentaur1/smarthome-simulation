@@ -32,8 +32,4 @@ public class LightningSystem extends Appliance {
         completeCurrentAction();
     }
 
-    @Override
-    public void accept(ReportVisitor visitor) {
-        visitor.visit(this);
-    }
 }
