@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.smarthome.simulation.facade;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.AlarmSystem;
@@ -9,14 +10,16 @@ import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
 import cz.cvut.fel.omo.smarthome.simulation.House;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.extern.java.Log;
 
 import java.util.Optional;
 import java.util.Random;
 @NoArgsConstructor
 @Log
+@Setter
 public class SmartHomeFacade {
-    private final House house;
+    private House house;
     private int ticks;
 
     public SmartHomeFacade(House house, int ticks) {
@@ -121,5 +124,10 @@ public class SmartHomeFacade {
         for (Sensor sensor : house.getAllSensors()) {
             sensor.notifyObservers(event);
         }
+    }
+
+    public void generateReport() {
+        ReportVisitor reportVisitor = new ReportVisitor();
+        house.generateReport();
     }
 }

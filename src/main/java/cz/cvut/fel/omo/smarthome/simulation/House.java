@@ -80,4 +80,9 @@ public class House {
     public void addRoom(Room room) {
         this.rooms.add(room);
     }
+
+    public void generateReport(ReportVisitor visitor) {
+        collectData(visitor);
+        visitor.getReport();
+    }
 }

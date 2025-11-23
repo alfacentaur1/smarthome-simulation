@@ -12,7 +12,7 @@ import java.util.Optional;
 
 public class Pet extends HouseHoldMember {
 
-    protected Pet(String name, int age, Room startRoom) {
+    public Pet(String name, int age, Room startRoom) {
         super(name, age, startRoom);
     }
 

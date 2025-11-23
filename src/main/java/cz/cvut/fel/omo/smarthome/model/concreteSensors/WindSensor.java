@@ -5,13 +5,14 @@ import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Blinds;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
+import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 import java.util.Optional;
 import java.util.Random;
 
 public class WindSensor extends Sensor {
-    public WindSensor(String name, String model) {
-        super(name, model);
+    public WindSensor(String name, String model, Room room) {
+        super(name, model, room);
     }
 
     @Override

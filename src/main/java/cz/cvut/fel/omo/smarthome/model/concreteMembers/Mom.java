@@ -19,7 +19,7 @@ public class Mom extends HouseHoldMember {
             Treadmill.class
     );
 
-    protected Mom(String name, int age, Room startRoom) {
+    public Mom(String name, int age, Room startRoom) {
         super(name, age, startRoom);
         this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
     }

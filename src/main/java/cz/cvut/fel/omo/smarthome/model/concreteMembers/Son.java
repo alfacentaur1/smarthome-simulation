@@ -21,7 +21,7 @@ public class Son extends HouseHoldMember {
             HangBoard.class
     );
 
-    protected Son(String name, int age, Room startRoom) {
+    public Son(String name, int age, Room startRoom) {
         super(name, age, startRoom);
         this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
 

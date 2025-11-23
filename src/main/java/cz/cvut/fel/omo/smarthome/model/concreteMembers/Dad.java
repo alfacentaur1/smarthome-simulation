@@ -22,7 +22,7 @@ public class Dad extends HouseHoldMember {
             JogaMat.class,
             Treadmill.class
     );
-    protected Dad(String name, int age, Room room) {
+    public Dad(String name, int age, Room room) {
         super(name, age, room);
         this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
     }

@@ -20,7 +20,7 @@ public class Daughter extends HouseHoldMember {
             Dumbbells.class,
             JogaMat.class
     );
-    protected Daughter(String name, int age, Room startRoom) {
+    public Daughter(String name, int age, Room startRoom) {
         super(name, age, startRoom);
         this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
     }

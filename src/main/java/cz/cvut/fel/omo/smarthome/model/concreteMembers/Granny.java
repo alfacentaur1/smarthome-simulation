@@ -18,7 +18,7 @@ public class Granny extends HouseHoldMember {
             Treadmill.class
     );
 
-    protected Granny(String name, int age, Room startRoom) {
+    public Granny(String name, int age, Room startRoom) {
         super(name, age, startRoom);
         this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
     }
