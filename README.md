@@ -51,3 +51,9 @@ Architektura systému je založena na **objektově orientovaném návrhu (OOP)**
 9.  **Proxy** (Zástupce): Dočasný zástupce vznikající pouze při použití `Appliance`. Detekuje poruchy a automaticky vytváří prioritní požadavek na opravu.
 
 
+## Objektový model
+![img.png](img.png)
+
+## Use Case Diagram
+![img_1.png](img_1.png)
+
