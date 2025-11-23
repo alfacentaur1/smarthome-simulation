@@ -6,7 +6,14 @@ public class Simulation {
 
     private SmartHomeFacade facade;
 
-    public void run(int maxTicks) {
+
+    public void run(int maxTicks, String path) {
+        this.facade = new SmartHomeFacade();
+        loadDataFromFile(path);
         facade.run(maxTicks);
+    }
+
+    private void loadDataFromFile(String path) {
+
     }
 }

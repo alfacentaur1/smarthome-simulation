@@ -2,10 +2,12 @@ package cz.cvut.fel.omo.smarthome.simulation.facade;
 
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.AlarmSystem;
+import lombok.NoArgsConstructor;
 import lombok.extern.java.Log;
 
 import java.util.Optional;
 import java.util.Random;
+@NoArgsConstructor
 @Log
 public class SmartHomeFacade {
     private final House house;
@@ -15,6 +17,7 @@ public class SmartHomeFacade {
         this.house = house;
         this.ticks = 0;
     }
+
 
     public void run(int maxTicks) {
         Random rand = new Random();
