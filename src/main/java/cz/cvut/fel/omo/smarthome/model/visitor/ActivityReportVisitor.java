@@ -1,28 +1,34 @@
 package cz.cvut.fel.omo.smarthome.model.visitor;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+
+import java.io.FileWriter;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class ActivityReportVisitor implements ReportVisitor {
-    private Map<String, List<Event>> eventsByHandler = new HashMap<>();
 
-    private void collectEvents(String name, List<Event> handledEvents) {
-        if (!handledEvents.isEmpty()) {
-            eventsByHandler.put(name, new ArrayList<>(handledEvents));
+    private Map<String, Map<String, Integer>> usageByPerson = new HashMap<>();
+
+    @Override
+    public void visit(HouseHoldMember member) {
+        for (Event event : member.getHandledEvents()) {
+            event.getItemToUse().ifPresent(item -> {
+                usageByPerson.putIfAbsent(member.getName(), new HashMap<>());
+
+                Map<String, Integer> devices = usageByPerson.get(member.getName());
+                String itemName = item.getName();
+
+                devices.put(itemName, devices.getOrDefault(itemName, 0) + 1);
+            });
         }
     }
 
     @Override
-    public void visit(HouseHoldMember member) {
-        collectEvents(member.getName(), member.getHandledEvents());
-    }
-
-    @Override
     public void visit(HouseholdItem item) {
-        collectEvents(item.getName(), item.getHandledEvents());
     }
 
     @Override public void visit(Room room) {}
@@ -30,18 +36,18 @@ public class ActivityReportVisitor implements ReportVisitor {
 
     @Override
     public void getReport() {
-        System.out.println("=== Activity Report ===");
-        for (String handlerName : eventsByHandler.keySet()) {
-            System.out.println("Handler: " + handlerName);
-            List<Event> events = eventsByHandler.get(handlerName);
-            Map<EventType, Integer> counts = new HashMap<>();
-
-            for (Event e : events) {
-                counts.put(e.getEventType(), counts.getOrDefault(e.getEventType(), 0) + 1);
+        try(PrintWriter writer = new PrintWriter(new FileWriter("activity.txt")) ) {
+            writer.println("=== Activity Report ===");
+            for (String personName : usageByPerson.keySet()) {
+                writer.println("Person: " + personName);
+                Map<String, Integer> devices = usageByPerson.get(personName);
+                for (String deviceName : devices.keySet()) {
+                    int count = devices.get(deviceName);
+                    writer.println("    Device: " + deviceName + " - Used: " + count + " times");
+                }
             }
-            counts.forEach((type, count) ->
-                    System.out.println("  Event: " + type + " - Count: " + count)
-            );
+        }catch(Exception e){
+            e.printStackTrace();
         }
     }
 }

@@ -1,29 +1,31 @@
 package cz.cvut.fel.omo.smarthome.model.state;
 
 import cz.cvut.fel.omo.smarthome.model.Appliance;
+import lombok.extern.java.Log;
 
+@Log
 public class ApplianceOffState implements ApplianceState {
     @Override
     public ApplianceState turnOn(Appliance appliance) {
-        System.out.println(appliance.getName() + " is turning on.");
+        log.info(appliance.getName() + " is turning on.");
         return new ApplianceInUseState();
     }
 
     @Override
     public ApplianceState turnOff(Appliance appliance) {
-        System.out.println(appliance.getName() + " is already off.");
+        log.info(appliance.getName() + " is already off.");
         return this;
     }
 
     @Override
     public ApplianceState use(Appliance appliance) {
-        System.out.println(appliance.getName() + " cannot be used, it is off.");
+        log.info(appliance.getName() + " cannot be used, it is off.");
         return this;
     }
 
     @Override
     public ApplianceState repair(Appliance appliance) {
-        System.out.println(appliance.getName() + " cannot be repaired while it is off and not broken.");
+        log.info(appliance.getName() + " cannot be repaired while it is off and not broken.");
         return this;
     }
 

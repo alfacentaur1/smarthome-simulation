@@ -2,10 +2,11 @@ package cz.cvut.fel.omo.smarthome.simulation.facade;
 
 import cz.cvut.fel.omo.smarthome.model.*;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.AlarmSystem;
+import lombok.extern.java.Log;
 
 import java.util.Optional;
 import java.util.Random;
-
+@Log
 public class SmartHomeFacade {
     private final House house;
     private int ticks;
@@ -71,7 +72,7 @@ public class SmartHomeFacade {
 
         switch (id) {
             case 0 -> {
-                System.out.println("!!! GLOBAL EVENT: BURGLAR DETECTED !!!");
+                log.info("!!! GLOBAL EVENT: BURGLAR DETECTED !!!");
                 Event event = new Event(
                         "BURGLAR_ENTRY",
                         targetRoom,
@@ -82,7 +83,7 @@ public class SmartHomeFacade {
                 broadcastEvent(event);
             }
             case 1 -> {
-                System.out.println("!!! GLOBAL EVENT: FIRE DETECTED !!!");
+                log.info("!!! GLOBAL EVENT: FIRE DETECTED !!!");
                 Event event = new Event(
                         "HOUSE_FIRE",
                         targetRoom,
@@ -93,7 +94,7 @@ public class SmartHomeFacade {
                 broadcastEvent(event);
             }
             default -> {
-                System.out.println("Bad global event id");
+                log.info("Bad global event id");
             }
 
         }

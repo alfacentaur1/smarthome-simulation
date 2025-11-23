@@ -1,6 +1,9 @@
 package cz.cvut.fel.omo.smarthome.model.visitor;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+
+import java.io.FileWriter;
+import java.io.PrintWriter;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -23,12 +26,15 @@ public class ConsumptionVisitor implements ReportVisitor {
 
     @Override
     public void getReport() {
-        System.out.println("--- Consumption Report (Electricity) ---");
-        consumptionByAppliance.forEach((name, data) ->
-                System.out.println("Appliance: " + name + " -> " + data + " Wh")
-        );
-        System.out.println("-------------------------------------------");
-        System.out.println("TOTAL ELECTRICITY: " + totalElectricity + " Wh");
-        System.out.println("-------------------------------------------");
+        try(PrintWriter writer = new PrintWriter(new FileWriter("consumption.txt")) ) {
+            writer.println("=== Consumption Report ===");
+            for (String applianceName : consumptionByAppliance.keySet()) {
+                int consumption = consumptionByAppliance.get(applianceName);
+                writer.println("Appliance: " + applianceName + " - Consumption: " + consumption + " kWh");
+            }
+            writer.println("Total Electricity Consumption: " + totalElectricity + " kWh");
+        }catch(Exception e){
+            e.printStackTrace();
+        }
     }
 }

@@ -7,6 +7,7 @@ import cz.cvut.fel.omo.smarthome.model.visitor.Element;
 import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.extern.java.Log;
 
 import java.util.*;
 
@@ -14,6 +15,7 @@ import static java.util.Optional.empty;
 
 @Getter
 @Setter
+@Log
 public abstract class HouseHoldMember implements MemberActions, Observer, Element {
 
     private String name;
@@ -43,12 +45,12 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
 
     @Override
     public void update(Event event) {
-        System.out.println(this.name + ": Received event: " + event.getEventType());
+       log.info(this.name + ": Received event: " + event.getEventType());
         if (this.isInAction) {
-            System.out.println("    " + this.name + ": Busy. Adding to to-do list.");
+           log.info("    " + this.name + ": Busy. Adding to to-do list.");
             this.todoList.add(event);
         } else {
-            System.out.println("    " + this.name + ": Free. Processing event now.");
+           log.info("    " + this.name + ": Free. Processing event now.");
             this.isInAction = true;
             processEvent(event);
         }
@@ -58,14 +60,14 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     public void updateSimulationTick() {
         if (!isInAction && !todoList.isEmpty()) {
             Event eventToProcess = todoList.poll();
-            System.out.println(this.name + ": Processing old task from queue: " + eventToProcess.getEventType());
+           log.info(this.name + ": Processing old task from queue: " + eventToProcess.getEventType());
             this.isInAction = true;
             processEvent(eventToProcess);
         }
     }
 
     public void completeCurrentAction() {
-        System.out.println(this.name + ": Completed current action.");
+       log.info(this.name + ": Completed current action.");
         this.isInAction = false;
     }
 
@@ -73,7 +75,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
 
     public void moveToRoom(Room toRoom) {
         if (this.currentRoom != null) {
-            System.out.println(this.name + " is moving from " + this.currentRoom.getName() + " to " + toRoom.getName());
+           log.info(this.name + " is moving from " + this.currentRoom.getName() + " to " + toRoom.getName());
             this.currentRoom.removeMember(this);
         }
         toRoom.addMember(this);
@@ -124,7 +126,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
             return false;
         }
 
-        System.out.println("    ..." + this.name + " is using " + appliance.getName() + "...");
+       log.info("    ..." + this.name + " is using " + appliance.getName() + "...");
 
         //create Proxy just for this usage
         ApplianceInterface proxy = new ApplianceProxy(appliance);
@@ -189,7 +191,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     }
 
     public Event pressPanicButton() {
-        System.out.println(this.name + " mačká PANIC BUTTON!");
+       log.info(this.name + " presses PANIC BUTTON!");
         return new Event("BURGLAR_ALARM", this.currentRoom, 100, EventType.BURGLAR_ALARM, Optional.empty());
     }
 

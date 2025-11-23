@@ -1,11 +1,13 @@
 package cz.cvut.fel.omo.smarthome.model.state;
 
 import cz.cvut.fel.omo.smarthome.model.SportsEquipment;
+import lombok.extern.java.Log;
 
+@Log
 public class SportsEquipmentNotInUseState implements SportsEquipmentState {
     @Override
     public SportsEquipmentState use(SportsEquipment sportsEquipment) {
-        System.out.println(sportsEquipment.getName() + " is now in use.");
+        log.info(sportsEquipment.getName() + " is now in use.");
         return new SportsEquipmentInUseState();
     }
 

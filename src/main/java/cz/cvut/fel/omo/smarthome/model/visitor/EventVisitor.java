@@ -1,28 +1,40 @@
 package cz.cvut.fel.omo.smarthome.model.visitor;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+
+import java.io.FileWriter;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class EventVisitor implements ReportVisitor {
-    private Map<String, List<Event>> eventsByHandler = new HashMap<>();
+    private Map<EventType, Map<String, Map<String, Integer>>> buffer = new HashMap<>();
 
-    private void collect(String name, List<Event> events) {
-        if (!events.isEmpty()) {
-            eventsByHandler.put(name, new ArrayList<>(events));
+
+    private void processEvents(String handlerName, List<Event> events) {
+        for (Event event : events) {
+            EventType type = event.getEventType();
+            String source = (event.getRoom() != null) ? event.getRoom().getName() : "Unknown Source";
+            buffer.putIfAbsent(type, new HashMap<>());
+            Map<String, Map<String, Integer>> sourceMap = buffer.get(type);
+
+            sourceMap.putIfAbsent(source, new HashMap<>());
+            Map<String, Integer> targetMap = sourceMap.get(source);
+
+            targetMap.put(handlerName, targetMap.getOrDefault(handlerName, 0) + 1);
         }
     }
 
     @Override
     public void visit(HouseHoldMember member) {
-        collect(member.getName(), member.getHandledEvents());
+        processEvents(member.getName(), member.getHandledEvents());
     }
 
     @Override
     public void visit(HouseholdItem item) {
-        collect(item.getName(), item.getHandledEvents());
+        processEvents(item.getName(), item.getHandledEvents());
     }
 
     @Override public void visit(Room room) {}
@@ -30,6 +42,24 @@ public class EventVisitor implements ReportVisitor {
 
     @Override
     public void getReport() {
-        System.out.println("\n--- Event Report (Grouped by Handler) ---");
+        try(PrintWriter writer = new PrintWriter(new FileWriter("events.txt")) ) {
+            writer.println("=== Event Report ===");
+            for (EventType type : buffer.keySet()) {
+                writer.println("Event Type: " + type);
+                Map<String, Map<String, Integer>> sourceMap = buffer.get(type);
+                for (String source : sourceMap.keySet()) {
+                    writer.println("  Source: " + source);
+                    Map<String, Integer> targetMap = sourceMap.get(source);
+                    for (String handler : targetMap.keySet()) {
+                        int count = targetMap.get(handler);
+                        writer.println("    Handler: " + handler + " - Handled: " + count + " times");
+                    }
+                }
+            }
+
+
+        }catch(Exception e){
+            e.printStackTrace();
+        }
     }
 }

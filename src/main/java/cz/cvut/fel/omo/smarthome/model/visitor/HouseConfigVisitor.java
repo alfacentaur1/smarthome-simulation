@@ -1,37 +1,48 @@
 package cz.cvut.fel.omo.smarthome.model.visitor;
 
 import cz.cvut.fel.omo.smarthome.model.*;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
 
 public class HouseConfigVisitor implements ReportVisitor {
 
+    private StringBuilder output = new StringBuilder();
+
     public HouseConfigVisitor() {
-        System.out.println("========== HOUSE CONFIGURATION REPORT ==========");
+        output.append("=== HOUSE REPORT ===\n");
     }
 
     @Override
     public void visit(Room room) {
-        System.out.println("------------------------------------------------");
-        System.out.println("ROOM: " + room.getName());
+        output.append("\nRoom: ").append(room.getName()).append("\n");
     }
 
     @Override
     public void visit(HouseHoldMember member) {
-        System.out.println("    [Member] - " + member.getName() + " (Age: " + member.getAge() + ")");
+        output.append("  Member: ").append(member.getName()).append("\n");
     }
 
     @Override
     public void visit(HouseholdItem item) {
-        String type = (item instanceof Appliance) ? "Appliance" : "Equipment";
-        System.out.println("    [" + type + "] - " + item.getName() + " (" + item.getClass().getSimpleName() + ")");
+        if (item instanceof Appliance) {
+            output.append("  Appliance: ").append(item.getName()).append("\n");
+        } else {
+            output.append("  Equipment: ").append(item.getName()).append("\n");
+        }
     }
 
     @Override
     public void visit(Sensor sensor) {
-        System.out.println("    [Sensor] - " + sensor.getName());
+        output.append("  Sensor: ").append(sensor.getName()).append("\n");
     }
 
     @Override
     public void getReport() {
-        System.out.println("================================================");
+        try (PrintWriter writer = new PrintWriter(new FileWriter("house_config.txt"))) {
+            writer.print(output.toString());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
