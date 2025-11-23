@@ -9,7 +9,6 @@ public class Simulation {
         this.facade = new SmartHomeFacade();
         loadDataFromFile(filename);
         facade.run(ticks);
-        facade.generateReport();
     }
 
     private void loadDataFromFile(String path) {

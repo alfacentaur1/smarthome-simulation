@@ -22,9 +22,11 @@ public class SmartHomeFacade {
     private House house;
     private int ticks;
 
-    public SmartHomeFacade(House house, int ticks) {
+
+    public SmartHomeFacade(House house) {
         this.house = house;
         this.ticks = 0;
+        attachObservers();
     }
 
 
@@ -125,9 +127,17 @@ public class SmartHomeFacade {
             sensor.notifyObservers(event);
         }
     }
-
-    public void generateReport() {
-        ReportVisitor reportVisitor = new ReportVisitor();
-        house.generateReport();
+    private void attachObservers() {
+        for (Sensor sensor : house.getAllSensors()) {
+            for (HouseHoldMember member : house.getAllMembers()) {
+                sensor.attach(member);
+            }
+            Room sensorRoom = sensor.getRoom();
+            if (sensorRoom != null) {
+                for (Appliance appliance : sensorRoom.getAppliances()) {
+                    sensor.attach(appliance);
+                }
+            }
+        }
     }
 }

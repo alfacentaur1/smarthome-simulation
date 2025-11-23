@@ -1,0 +1,2 @@
+=== Consumption Report ===
+Total Electricity Consumption: 0 kWh
