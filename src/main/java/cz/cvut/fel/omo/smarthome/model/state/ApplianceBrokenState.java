@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.smarthome.model.state;
 
-import cz.cvut.fel.omo.smarthome.model.Appliance;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import lombok.extern.java.Log;
 
 @Log

@@ -1,9 +1,9 @@
 package cz.cvut.fel.omo.smarthome.model.sensor;
 
-import cz.cvut.fel.omo.smarthome.model.Event;
-import cz.cvut.fel.omo.smarthome.model.EventType;
-import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.Sensor;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
+import cz.cvut.fel.omo.smarthome.simulation.Room;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 
 import java.util.Optional;

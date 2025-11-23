@@ -1,9 +1,8 @@
 package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 
-import cz.cvut.fel.omo.smarthome.model.Appliance;
-import cz.cvut.fel.omo.smarthome.model.Event;
-import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
+import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public class CoffeeMachine extends Appliance {
 

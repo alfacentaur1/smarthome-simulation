@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model.visitor;
 
-import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.*;
+import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 import java.io.FileWriter;
 import java.io.PrintWriter;

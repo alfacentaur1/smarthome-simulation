@@ -1,6 +1,10 @@
 package cz.cvut.fel.omo.smarthome.model.builder;
 
-import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
+import cz.cvut.fel.omo.smarthome.simulation.Room;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
+import cz.cvut.fel.omo.smarthome.simulation.House;
 
 /**
  * Builder class for constructing House objects with a fluent interface(method chaining) - builder with context
