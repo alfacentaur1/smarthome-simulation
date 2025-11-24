@@ -6,8 +6,10 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public class CoffeeMachine extends Appliance {
 
+    private static final double COFFEE_MACHINE_POWER_CONSUMPTION = 1;
+
     public CoffeeMachine(String name, String manufacturer, String model, Room room) {
-        super(name, manufacturer, model, room);
+        super(name, manufacturer, model, room, COFFEE_MACHINE_POWER_CONSUMPTION);
     }
 
     @Override

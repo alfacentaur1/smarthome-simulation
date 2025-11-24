@@ -34,4 +34,9 @@ public class ApplianceOffState implements ApplianceState {
         return true;
     }
 
+    @Override
+    public boolean isOff() {
+        return true;
+    }
+
 }

@@ -6,8 +6,10 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public class HeatingSystem extends Appliance {
 
+    private static final double HEATING_SYSTEM_POWER_CONSUMPTION = 1;
+
     public HeatingSystem(String name, String manufacturer, String model, Room room) {
-        super(name, manufacturer, model, room);
+        super(name, manufacturer, model, room,  HEATING_SYSTEM_POWER_CONSUMPTION);
     }
 
     @Override

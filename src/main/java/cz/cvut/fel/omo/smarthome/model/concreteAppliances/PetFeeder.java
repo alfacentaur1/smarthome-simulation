@@ -6,8 +6,10 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public class PetFeeder extends Appliance {
 
+    private static final double PET_FEEDER_POWER_CONSUMPTION = 1;
+
     public PetFeeder(String name, String manufacturer, String model, Room room) {
-        super(name, manufacturer, model, room);
+        super(name, manufacturer, model, room, PET_FEEDER_POWER_CONSUMPTION);
     }
 
     @Override

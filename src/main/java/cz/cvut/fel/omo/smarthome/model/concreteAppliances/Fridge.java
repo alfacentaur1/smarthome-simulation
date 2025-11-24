@@ -6,8 +6,10 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public class Fridge extends Appliance {
 
+    private static final double FRIDGE_POWER_CONSUMPTION = 1;
+
     public Fridge(String name, String manufacturer, String model, Room room) {
-        super(name, manufacturer, model, room);
+        super(name, manufacturer, model, room, FRIDGE_POWER_CONSUMPTION);
     }
 
     /**

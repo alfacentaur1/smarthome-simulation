@@ -60,8 +60,8 @@ public class House {
      * Calculates total consumption from all appliances in the house.
      * This aggregates the totalEnergyConsumed tracked by individual appliances.
      */
-    public int calculateTotalConsumption() {
-        int total = 0;
+    public double calculateTotalConsumption() {
+        double total = 0;
         for(Appliance appliance : getAllAppliances()){
             total += appliance.getTotalEnergyConsumed();
         }
