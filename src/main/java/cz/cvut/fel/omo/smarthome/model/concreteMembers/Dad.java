@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.WateringSystem;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
@@ -20,7 +21,10 @@ public class Dad extends HouseHoldMember {
             Dumbbells.class,
             HangBoard.class,
             JogaMat.class,
-            Treadmill.class
+            Treadmill.class,
+            CoffeeMachine.class,
+            Ventilation.class,
+            WateringSystem.class
     );
     public Dad(String name, int age, Room room) {
         super(name, age, room);
@@ -38,7 +42,8 @@ public class Dad extends HouseHoldMember {
         if (itemOpt.isPresent()) {
             HouseholdItem item = itemOpt.get();
             //if is not allowed to use, skip
-            if (!isAllowedToUse(item)) {
+            //but is allowed tu repair items that need repair
+            if (!isAllowedToUse(item) && event.getEventType() != EventType.REPAIR_NEEDED) {
                 log.info("    DAD: I'm not allowed to use" + item.getName());
                 completeCurrentAction();
                 return;

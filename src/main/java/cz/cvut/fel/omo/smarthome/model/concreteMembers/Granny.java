@@ -10,12 +10,15 @@ import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
 public class Granny extends HouseHoldMember {
     private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
-            Treadmill.class
+            Treadmill.class,
+            HeatingSystem.class,
+            LightningSystem.class
     );
 
     public Granny(String name, int age, Room startRoom) {

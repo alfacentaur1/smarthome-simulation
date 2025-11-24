@@ -18,7 +18,9 @@ import java.util.Set;
 public class Daughter extends HouseHoldMember {
     private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
             Dumbbells.class,
-            JogaMat.class
+            JogaMat.class,
+            Blinds.class,
+            Fridge.class
     );
     public Daughter(String name, int age, Room startRoom) {
         super(name, age, startRoom);

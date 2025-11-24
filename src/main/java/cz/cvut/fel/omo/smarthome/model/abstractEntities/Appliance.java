@@ -58,7 +58,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
             this.todoList.add(event);
         } else {
             log.info("    APPLIANCE (" + getName() + "): Free. Processing event now.");
-            this.use();
+            processEvent(event);
         }
     }
 
@@ -91,6 +91,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     @Override
     public void updatePowerUsageAndLifetime() {
         int currentConsumption = getPowerConsumption();
+        if (currentConsumption == 0) currentConsumption = 5;
         this.totalEnergyConsumed += currentConsumption;
         decreaseUsageLifetime();
 

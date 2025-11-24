@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.smarthome.simulation.facade;
+package cz.cvut.fel.omo.smarthome.model.facade;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
@@ -51,15 +51,15 @@ public class SmartHomeFacade {
                     member.generateEvent();
                 }
             }
-            else{
-                if(random >0.98 && random <0.99){
-                    generateGlobalEvent(0);
-                }
-                else{
-                    generateGlobalEvent(1);
-                }
-
-            }
+//            else{
+//                if(random >0.98 && random <0.99){
+//                    generateGlobalEvent(0);
+//                }
+//                else{
+//                    generateGlobalEvent(1);
+//                }
+//
+//            }
             this.handleEventAppliances();
             this.handleEventMembers();
             ticks++;

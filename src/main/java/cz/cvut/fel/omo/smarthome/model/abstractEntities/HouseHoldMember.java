@@ -156,16 +156,12 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         }
 
         double dice = rand.nextDouble();
-        if (dice > 0.4) {
+        if (dice > 0.8) {
             return Optional.empty();
         }
 
         if (this.house == null) {
             return Optional.empty();
-        }
-
-        if (rand.nextDouble() < 0.01) {
-            return Optional.of(pressPanicButton());
         }
 
         boolean actionStarted = false;
@@ -198,11 +194,6 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
             return true;
         }
         return false;
-    }
-
-    public Event pressPanicButton() {
-       log.info(this.name + " presses PANIC BUTTON!");
-        return new Event("BURGLAR_ALARM", this.currentRoom, 100, EventType.BURGLAR_ALARM, Optional.empty());
     }
 
     protected abstract boolean tryAppliance();

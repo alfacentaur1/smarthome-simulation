@@ -1,1 +1,7 @@
 === Activity Report ===
+Person: Diana
+    Device: BedroomBlinds - Used: 1 times
+Person: Bob
+    Device: Fan - Used: 2 times
+Person: Charlie
+    Device: Fan - Used: 2 times

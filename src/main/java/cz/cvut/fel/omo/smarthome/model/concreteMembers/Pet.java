@@ -3,17 +3,25 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Fridge;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.WateringSystem;
+import cz.cvut.fel.omo.smarthome.model.concreteEquipment.JogaMat;
+import cz.cvut.fel.omo.smarthome.model.concreteEquipment.Treadmill;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.PetFeeder;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
 
 import java.util.Optional;
+import java.util.Set;
 
 public class Pet extends HouseHoldMember {
-
+    private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
+            PetFeeder.class
+    );
     public Pet(String name, int age, Room startRoom) {
         super(name, age, startRoom);
+        this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
     }
 
     @Override

@@ -18,7 +18,10 @@ public class Son extends HouseHoldMember {
     private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
             PullUpBar.class,
             Dumbbells.class,
-            HangBoard.class
+            HangBoard.class,
+            CoffeeMachine.class,
+            Ventilation.class,
+            Fridge.class
     );
 
     public Son(String name, int age, Room startRoom) {

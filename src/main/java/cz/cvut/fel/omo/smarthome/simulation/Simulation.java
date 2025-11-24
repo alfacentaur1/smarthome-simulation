@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.smarthome.simulation;
 
-import cz.cvut.fel.omo.smarthome.simulation.facade.SmartHomeFacade;
+import cz.cvut.fel.omo.smarthome.model.facade.SmartHomeFacade;
 import lombok.Getter;
 
 @Getter

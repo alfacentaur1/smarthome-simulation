@@ -1,6 +1,12 @@
 === HOUSE REPORT ===
 
 Room: Kitchen
+  Member: Alice
+  Member: Bob
+  Member: Rex
+  Member: Charlie
+  Member: Diana
+  Member: Eve
   Appliance: MainFridge
   Appliance: CoffeeMaker
   Appliance: KitchenHeating
@@ -44,12 +50,6 @@ Room: Gym
   Equipment: HangBoard
 
 Room: Garden
-  Member: Alice
-  Member: Bob
-  Member: Rex
-  Member: Charlie
-  Member: Diana
-  Member: Eve
   Appliance: Sprinklers
   Appliance: GardenLight
   Sensor: WindGauge

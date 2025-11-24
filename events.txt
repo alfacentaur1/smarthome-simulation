@@ -1,9 +1,50 @@
 === Event Report ===
 Event Type: FIRE_ALARM
+  Source: Kitchen
+    Handler: Diana - Handled: 1 times
+    Handler: CoffeeMaker - Handled: 1 times
+    Handler: Bob - Handled: 1 times
+    Handler: Rex - Handled: 1 times
+    Handler: Eve - Handled: 1 times
+    Handler: Alice - Handled: 1 times
+    Handler: MainFridge - Handled: 1 times
+    Handler: Charlie - Handled: 1 times
+    Handler: KitchenHeating - Handled: 1 times
+    Handler: KitchenLight - Handled: 1 times
+    Handler: KitchenBlinds - Handled: 1 times
+Event Type: LOW_HUMIDITY_DETECTED
+  Source: Bathroom
+    Handler: Fan - Handled: 1 times
+    Handler: BathLight - Handled: 1 times
+    Handler: TowelRail - Handled: 1 times
+Event Type: SHOWERING
+  Source: Bathroom
+    Handler: Fan - Handled: 2 times
+    Handler: BathLight - Handled: 2 times
+    Handler: Bob - Handled: 2 times
+    Handler: Charlie - Handled: 2 times
+    Handler: TowelRail - Handled: 2 times
+Event Type: TIME_TO_WAKE_UP
+  Source: Bedroom
+    Handler: Diana - Handled: 1 times
+    Handler: BedroomHeating - Handled: 1 times
+  Source: Living Room
+    Handler: MainAlarm - Handled: 6 times
+    Handler: LivingHeating - Handled: 6 times
+Event Type: EVENING_MODE
+  Source: Living Room
+    Handler: MainAlarm - Handled: 2 times
+    Handler: LivingBlinds - Handled: 2 times
+    Handler: LivingHeating - Handled: 2 times
+  Source: Bedroom
+    Handler: BedroomHeating - Handled: 1 times
+    Handler: BedroomBlinds - Handled: 1 times
+Event Type: HIGH_WIND_DETECTED
   Source: Garden
-    Handler: Diana - Handled: 14 times
-    Handler: Bob - Handled: 14 times
-    Handler: Rex - Handled: 14 times
-    Handler: Eve - Handled: 14 times
-    Handler: Alice - Handled: 14 times
-    Handler: Charlie - Handled: 14 times
+    Handler: GardenLight - Handled: 4 times
+    Handler: Sprinklers - Handled: 4 times
+Event Type: PIPE_LEAK
+  Source: Bathroom
+    Handler: Fan - Handled: 1 times
+    Handler: BathLight - Handled: 1 times
+    Handler: TowelRail - Handled: 1 times
