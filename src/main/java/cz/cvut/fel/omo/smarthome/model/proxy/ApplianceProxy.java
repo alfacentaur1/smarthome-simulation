@@ -27,6 +27,7 @@ public class ApplianceProxy implements ApplianceInterface {
     public void use() {
         //delegate the actual action to the real appliance
         appliance.use();
+        appliance.updatePowerUsageAndLifetime();
 
         //check if it broke during use
         if (appliance.isBroken()) {

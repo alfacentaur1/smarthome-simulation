@@ -6,8 +6,10 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public class WateringSystem extends Appliance {
 
+    private static final double WATERING_SYSTEM_POWER_CONSUMPTION = 1;
+
     public WateringSystem(String name, String manufacturer, String model, Room room) {
-        super(name, manufacturer, model, room);
+        super(name, manufacturer, model, room, WATERING_SYSTEM_POWER_CONSUMPTION);
     }
 
     @Override

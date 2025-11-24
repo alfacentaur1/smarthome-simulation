@@ -6,8 +6,10 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public class AlarmSystem extends Appliance {
 
+    private static final double ALARM_POWER_CONSUMPTION = 1;
+
     public AlarmSystem(String name, String manufacturer, String model, Room room) {
-        super(name, manufacturer, model, room);
+        super(name, manufacturer, model, room, ALARM_POWER_CONSUMPTION);
     }
 
     @Override

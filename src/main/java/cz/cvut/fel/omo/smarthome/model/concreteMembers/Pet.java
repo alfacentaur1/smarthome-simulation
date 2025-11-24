@@ -66,6 +66,9 @@ public class Pet extends HouseHoldMember {
         for (HouseholdItem item : this.house.getAllHouseholdItems()) {
             if (item instanceof PetFeeder && item instanceof Appliance appliance) {
                 if (appliance.isAvailable()) {
+                    if (appliance.isOff()) {
+                        appliance.turnOn();
+                    }
                     this.update(new Event("YUMMY", appliance.getRoom(), 10, EventType.PET_NEEDS_FOOD, Optional.of(item)));
                     return true;
                 }

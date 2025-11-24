@@ -6,8 +6,10 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public class LightningSystem extends Appliance {
 
+    private static final double LIGHTING_SYSTEM_POWER_CONSUMPTION = 1;
+
     public LightningSystem(String name, String manufacturer, String model, Room room) {
-        super(name, manufacturer, model, room);
+        super(name, manufacturer, model, room,  LIGHTING_SYSTEM_POWER_CONSUMPTION);
     }
 
     @Override

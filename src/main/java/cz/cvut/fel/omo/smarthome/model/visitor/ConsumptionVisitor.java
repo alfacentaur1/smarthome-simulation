@@ -9,13 +9,13 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ConsumptionVisitor implements ReportVisitor {
-    private Map<String, Integer> consumptionByAppliance = new HashMap<>();
-    private int totalElectricity = 0;
+    private Map<String, Double> consumptionByAppliance = new HashMap<>();
+    private double totalElectricity = 0;
 
     @Override
     public void visit(HouseholdItem item) {
         if (item instanceof Appliance appliance) {
-            int consumption = appliance.getTotalEnergyConsumed();
+            double consumption = appliance.getTotalEnergyConsumed();
             consumptionByAppliance.put(appliance.getName(), consumption);
             this.totalElectricity += consumption;
         }
@@ -30,7 +30,7 @@ public class ConsumptionVisitor implements ReportVisitor {
         try(PrintWriter writer = new PrintWriter(new FileWriter("consumption.txt")) ) {
             writer.println("=== Consumption Report ===");
             for (String applianceName : consumptionByAppliance.keySet()) {
-                int consumption = consumptionByAppliance.get(applianceName);
+                double consumption = consumptionByAppliance.get(applianceName);
                 writer.println("Appliance: " + applianceName + " - Consumption: " + consumption + " kWh");
             }
             writer.println("Total Electricity Consumption: " + totalElectricity + " kWh");

@@ -36,3 +36,4 @@
  -- refactored event handling logic
  -- refactored appliance logic
  -- refactored state, visitor, proxy and strategy patterns
+ --

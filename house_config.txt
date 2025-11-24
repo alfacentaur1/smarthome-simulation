@@ -42,6 +42,7 @@ Room: Bathroom
   Sensor: Humidifier
 
 Room: Gym
+  Member: Bob
   Appliance: AC
   Appliance: GymLight
   Equipment: Treadmill
@@ -50,7 +51,6 @@ Room: Gym
   Equipment: HangBoard
 
 Room: Garden
-  Member: Bob
   Appliance: Sprinklers
   Appliance: GardenLight
   Appliance: Bowl
