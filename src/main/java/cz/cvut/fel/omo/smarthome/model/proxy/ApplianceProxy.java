@@ -49,7 +49,7 @@ public class ApplianceProxy implements ApplianceInterface {
                 Event repairEvent = new Event(
                         "URGENT_REPAIR",
                         room,
-                        1,
+                        1000, //very high priority
                         EventType.REPAIR_NEEDED,
                         Optional.of(appliance)
                 );

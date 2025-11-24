@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model.abstractEntities;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
+import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceProxy;
 import cz.cvut.fel.omo.smarthome.model.state.*;
 import cz.cvut.fel.omo.smarthome.model.strategy.NormalPowerStrategy;
 import cz.cvut.fel.omo.smarthome.model.strategy.PowerConsumptionStrategy;
@@ -127,11 +128,12 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     }
 
     protected boolean performInstantAction() {
+        ApplianceInterface proxy = new ApplianceProxy(this);
         if (this.state instanceof ApplianceOffState) {
             log.info("Auto-turning on " + getName() + " to perform action.");
-            this.turnOn();
+            proxy.turnOn();
         }
-        this.use();
+        proxy.use();
         return !this.isInUse();
     }
 

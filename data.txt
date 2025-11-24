@@ -22,6 +22,7 @@ ROOM, Bedroom, 20
 APPLIANCE, lightningsystem, BedroomLight, Ikea, Tradfri
 APPLIANCE, blinds, BedroomBlinds, Velux, Solar
 APPLIANCE, heating, BedroomHeating, Korado, Radik
+APPLIANCE, PetFeeder, Bowl, PetSafe, SmartFeed
 SENSOR, LightSensor, LightSensor, Xiaomi
 
 ROOM, Kids Room, 25
@@ -34,7 +35,6 @@ EQUIPMENT, dumbbells, Dumbbells, Decathlon, 5kg
 
 ROOM, Bathroom, 15
 APPLIANCE, ventilation, Fan, Cata, E100
-APPLIANCE, PetFeeder, Bowl, PetSafe, SmartFeed
 APPLIANCE, heating, TowelRail, Koralux, Linear
 APPLIANCE, lightningsystem, BathLight, Philips, Aqua
 SENSOR, HumiditySensor, Humidifier, Sonoff

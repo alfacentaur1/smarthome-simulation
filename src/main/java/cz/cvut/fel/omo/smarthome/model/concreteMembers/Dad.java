@@ -3,8 +3,6 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
-import cz.cvut.fel.omo.smarthome.model.abstractEntities.SportsEquipment;
-import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Door;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.WateringSystem;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
@@ -26,9 +24,7 @@ public class Dad extends HouseHoldMember {
             Treadmill.class,
             CoffeeMachine.class,
             Ventilation.class,
-            WateringSystem.class,
-            Door.class
-
+            WateringSystem.class
     );
     public Dad(String name, int age, Room room) {
         super(name, age, room);
@@ -43,15 +39,17 @@ public class Dad extends HouseHoldMember {
         Optional<HouseholdItem> itemOpt = event.getItemToUse();
         boolean actionSuccess = false;
 
+        // 1. check if Dad is allowed to use the item or item is not broken
         if (itemOpt.isPresent()) {
             HouseholdItem item = itemOpt.get();
-            //if is not allowed to use, skip
-            //but is allowed tu repair items that need repair
+
+
             if (!isAllowedToUse(item) && event.getEventType() != EventType.REPAIR_NEEDED) {
-                log.info("    DAD: I'm not allowed to use" + item.getName());
+                log.info("    DAD: Can't use this item " + item.getName());
                 completeCurrentAction();
                 return;
             }
+            // if the item is broken and the event is not about repairing, skip it
             if (item.getRoom() != this.currentRoom) {
                 moveToRoom(item.getRoom());
             }
@@ -81,9 +79,7 @@ public class Dad extends HouseHoldMember {
                 break;
 
             case SPORTS_TIME:
-                if (itemOpt.isPresent() && itemOpt.get() instanceof SportsEquipment) {
-                    actionSuccess = this.useSportsEquipment((SportsEquipment) itemOpt.get());
-                }
+                actionSuccess = true; // Sport logic here
                 break;
 
             default:
@@ -91,12 +87,8 @@ public class Dad extends HouseHoldMember {
                 return;
         }
 
-        //if action failed, do not mark event as handled and throw it out - not to todo list
-        if (actionSuccess) {
-            handledEvents.add(event);
-        } else {
-            log.info("    " + this.getName() + ": Action failed (device busy?), skipping event " + event.getEventType());
-        }
+        if (actionSuccess) handledEvents.add(event);
+        else todoList.add(event);
 
         // 4. Free up Dad for the next task
         completeCurrentAction();
@@ -105,6 +97,7 @@ public class Dad extends HouseHoldMember {
 
     private boolean closeMainWaterValve(Appliance wateringSystem) {
         wateringSystem.turnOff();
+        wateringSystem.updatePowerUsageAndLifetime();
         log.info("    ...Dad is closing the main water valve...");
         return true;
     }
@@ -124,7 +117,7 @@ public class Dad extends HouseHoldMember {
                 this.update(new Event("SHOWER_TIME", app.getRoom(), 10, EventType.SHOWERING, Optional.of(app)));
                 return true;
             } else if (app instanceof CoffeeMachine) {
-                this.update(new Event("COFFEE_TIME", app.getRoom(), 10, EventType.COFFEE_READY, Optional.of(app)));
+                this.update(new Event("COFFEE_TIME", app.getRoom(), 5, EventType.COFFEE_READY, Optional.of(app)));
                 return true;
             }
         }

@@ -15,7 +15,6 @@ public class LightningSystem extends Appliance {
         boolean actionSuccess = false;
 
         switch (event.getEventType()) {
-            case BURGLAR_ALARM:
             case TIME_TO_WAKE_UP:
             case EVENING_MODE:
                 actionSuccess = this.performInstantAction();
