@@ -3,7 +3,10 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.SportsEquipment;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.WateringSystem;
+import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
+import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceProxy;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
@@ -79,7 +82,9 @@ public class Dad extends HouseHoldMember {
                 break;
 
             case SPORTS_TIME:
-                actionSuccess = true; // Sport logic here
+                if (itemOpt.isPresent() && itemOpt.get() instanceof SportsEquipment) {
+                    actionSuccess = this.useSportsEquipment((SportsEquipment) itemOpt.get());
+                }
                 break;
 
             default:
@@ -94,10 +99,10 @@ public class Dad extends HouseHoldMember {
         completeCurrentAction();
     }
 
-
+    // we are not decreasing durability when closing the main water valve
     private boolean closeMainWaterValve(Appliance wateringSystem) {
-        wateringSystem.turnOff();
-        wateringSystem.updatePowerUsageAndLifetime();
+        ApplianceInterface proxy = new ApplianceProxy(wateringSystem);
+        proxy.turnOff();
         log.info("    ...Dad is closing the main water valve...");
         return true;
     }
