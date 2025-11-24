@@ -28,4 +28,11 @@
  -- facade pattern fix
  
  23.11.
- -- add diagrams to readme   
+ -- add diagrams to readme
+
+ 24.11.
+ -- implemented visitor pattern for generating reports
+ -- implemented majority of simulation logic
+ -- refactored event handling logic
+ -- refactored appliance logic
+ -- refactored state, visitor, proxy and strategy patterns

@@ -1,10 +1,12 @@
 package cz.cvut.fel.omo.smarthome.model.concreteSensors;
 
-import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
+import cz.cvut.fel.omo.smarthome.simulation.Room;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.WateringSystem;
-import cz.cvut.fel.omo.smarthome.model.concreteAppliances.HeatingSystem;
-import cz.cvut.fel.omo.smarthome.model.observer.Observer;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
 
 import java.util.Optional;
 import java.util.Random;

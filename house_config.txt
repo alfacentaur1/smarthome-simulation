@@ -1,0 +1,58 @@
+=== HOUSE REPORT ===
+
+Room: Kitchen
+  Member: Diana
+  Member: Eve
+  Appliance: MainFridge
+  Appliance: CoffeeMaker
+  Appliance: KitchenHeating
+  Appliance: KitchenLight
+  Appliance: KitchenBlinds
+  Sensor: SmokeDetector
+
+Room: Living Room
+  Appliance: MainAlarm
+  Appliance: LivingBlinds
+  Appliance: LivingLight
+  Appliance: LivingHeating
+  Appliance: GardenDoor
+  Sensor: Thermostat
+  Sensor: Clock
+
+Room: Bedroom
+  Member: Rex
+  Member: Alice
+  Member: Charlie
+  Appliance: BedroomLight
+  Appliance: BedroomBlinds
+  Appliance: BedroomHeating
+  Appliance: Bowl
+  Sensor: LightSensor
+
+Room: Kids Room
+  Appliance: KidsLight
+  Appliance: KidsBlinds
+  Appliance: KidsHeating
+  Equipment: Dumbbells
+
+Room: Bathroom
+  Appliance: Fan
+  Appliance: TowelRail
+  Appliance: BathLight
+  Sensor: Humidifier
+
+Room: Gym
+  Member: Bob
+  Appliance: AC
+  Appliance: GymLight
+  Equipment: Treadmill
+  Equipment: PullUpBar
+  Equipment: YogaMat
+  Equipment: HangBoard
+
+Room: Garden
+  Appliance: Sprinklers
+  Appliance: GardenLight
+  Appliance: Bowl
+  Sensor: WindGauge
+  Sensor: MotionSensor

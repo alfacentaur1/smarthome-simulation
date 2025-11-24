@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.smarthome.model.proxy;
 
-import cz.cvut.fel.omo.smarthome.model.Room;
+import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public interface ApplianceInterface {
 

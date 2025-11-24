@@ -1,9 +1,8 @@
 package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 
-import cz.cvut.fel.omo.smarthome.model.Appliance;
-import cz.cvut.fel.omo.smarthome.model.Event;
-import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
+import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public class LightningSystem extends Appliance {
 
@@ -16,13 +15,11 @@ public class LightningSystem extends Appliance {
         boolean actionSuccess = false;
 
         switch (event.getEventType()) {
-            case BURGLAR_ALARM:
             case TIME_TO_WAKE_UP:
             case EVENING_MODE:
                 actionSuccess = this.performInstantAction();
                 break;
             default:
-                actionSuccess = true;
                 break;
         }
 

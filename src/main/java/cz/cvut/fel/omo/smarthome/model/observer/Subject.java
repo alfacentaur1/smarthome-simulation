@@ -1,9 +1,6 @@
 package cz.cvut.fel.omo.smarthome.model.observer;
 
-import cz.cvut.fel.omo.smarthome.model.Event;
-
-import java.util.ArrayList;
-import java.util.List;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 
 public interface Subject {
     void attach(Observer o);

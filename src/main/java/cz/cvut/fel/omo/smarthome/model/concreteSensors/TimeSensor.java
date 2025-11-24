@@ -1,15 +1,19 @@
 package cz.cvut.fel.omo.smarthome.model.concreteSensors;
 
-import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Door;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
+import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 import java.util.Optional;
 import java.util.Random;
 
 public class TimeSensor extends Sensor {
-    public TimeSensor(String name, String model) {
-        super(name, model);
+    public TimeSensor(String name, String model, Room room) {
+        super(name, model, room);
     }
 
 

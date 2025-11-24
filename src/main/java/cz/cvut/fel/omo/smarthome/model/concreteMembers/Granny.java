@@ -1,20 +1,31 @@
 package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 
-import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.SportsEquipment;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Door;
+import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.HeatingSystem;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.LightningSystem;
 import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
-import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
+import lombok.extern.java.Log;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-
+@Log
 public class Granny extends HouseHoldMember {
     private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
-            Treadmill.class
+            Treadmill.class,
+            HeatingSystem.class,
+            LightningSystem.class,
+            Door.class
     );
 
-    protected Granny(String name, int age, Room startRoom) {
+    public Granny(String name, int age, Room startRoom) {
         super(name, age, startRoom);
         this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
     }
@@ -36,20 +47,26 @@ public class Granny extends HouseHoldMember {
                 break;
 
             case SPORTS_TIME:
-                actionSuccess = true;
+                if (itemOpt.isPresent() && itemOpt.get() instanceof SportsEquipment) {
+                    actionSuccess = this.useSportsEquipment((SportsEquipment) itemOpt.get());
+                }
                 break;
 
             case FIRE_ALARM:
             case BURGLAR_ALARM:
-                this.moveToRoom(event.getItemToUse().get().getRoom());
+                this.moveToRoom(event.getRoom());
                 actionSuccess = true;
                 break;
 
-            default: return;
+            default:
+                completeCurrentAction();
+                return;
         }
-
-        if (actionSuccess) handledEvents.add(event);
-        else todoList.add(event);
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            log.info("    " + this.getName() + ": Action failed (device busy?), skipping event " + event.getEventType());
+        }
         completeCurrentAction();
     }
 

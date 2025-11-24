@@ -1,7 +1,9 @@
 package cz.cvut.fel.omo.smarthome.model.strategy;
 
-import java.util.Random;
+import lombok.extern.java.Log;
 
+import java.util.Random;
+@Log
 public class NormalPowerStrategy implements PowerConsumptionStrategy {
     private final Random random = new Random();
 
@@ -9,7 +11,7 @@ public class NormalPowerStrategy implements PowerConsumptionStrategy {
     public int calculateConsumption(int baseConsumption) {
         //1% chance of power surge doubling consumption
         if (random.nextDouble() < 0.01) {
-            System.out.println("    ...POWER SURGE! Double power consumption detected.");
+            log.info("    ...POWER SURGE! Double power consumption detected.");
             return baseConsumption * 2;
         }
         return baseConsumption;

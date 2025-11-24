@@ -1,44 +1,66 @@
-package cz.cvut.fel.omo.smarthome.simulation.facade;
+package cz.cvut.fel.omo.smarthome.model.facade;
 
-import cz.cvut.fel.omo.smarthome.model.*;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
+import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
+import cz.cvut.fel.omo.smarthome.simulation.Room;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.AlarmSystem;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
+import cz.cvut.fel.omo.smarthome.simulation.House;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.extern.java.Log;
 
 import java.util.Optional;
 import java.util.Random;
+@NoArgsConstructor
 @Log
+@Setter
+@Getter
 public class SmartHomeFacade {
-    private final House house;
+    private House house;
     private int ticks;
 
-    public SmartHomeFacade(House house, int ticks) {
+
+    public SmartHomeFacade(House house) {
         this.house = house;
         this.ticks = 0;
+        attachObservers();
     }
+
 
     public void run(int maxTicks) {
         Random rand = new Random();
+        log.info("House appliances:" + house.getAllAppliances().size());
+        log.info ("House sensors:" + house.getAllSensors().size());
+        log.info("House members:" + house.getAllMembers().size());
         while (ticks < maxTicks) {
             System.out.println("--- Tick " + ticks + " ---");
             double random = rand.nextDouble();
-            if (random < 0.3) {
+            if (random < 0.2) {
                 for (Sensor sensor : house.getAllSensors()) {
+                    log.info("Sensor " + sensor.getName() + " generating event.");
                     sensor.generateEvent();
                 }
-            } else if(random <0.9) {
+            } else if(random <0.5) {
                 for (HouseHoldMember member : house.getAllMembers()) {
+                    log.info("Member " + member.getName() + " generating event.");
                     member.generateEvent();
                 }
             }
-            else{
-                if(random <0.95){
-                    generateGlobalEvent(0);
-                }
-                else{
-                    generateGlobalEvent(1);
-                }
-
-            }
+            //TODO global events appear very rarely - play with the probabilities
+//            else{
+//                if(random >0.988 && random <0.999){
+//                    generateGlobalEvent(0);
+//                }
+//                else{
+//                    generateGlobalEvent(1);
+//                }
+//
+//            }
             this.handleEventAppliances();
             this.handleEventMembers();
             ticks++;
@@ -111,6 +133,19 @@ public class SmartHomeFacade {
 
         for (Sensor sensor : house.getAllSensors()) {
             sensor.notifyObservers(event);
+        }
+    }
+    private void attachObservers() {
+        for (Sensor sensor : house.getAllSensors()) {
+            for (HouseHoldMember member : house.getAllMembers()) {
+                sensor.attach(member);
+            }
+            Room sensorRoom = sensor.getRoom();
+            if (sensorRoom != null) {
+                for (Appliance appliance : sensorRoom.getAppliances()) {
+                    sensor.attach(appliance);
+                }
+            }
         }
     }
 }

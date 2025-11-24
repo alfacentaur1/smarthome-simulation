@@ -1,9 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model.factory;
 
-import cz.cvut.fel.omo.smarthome.model.HouseholdItem;
-import cz.cvut.fel.omo.smarthome.model.Room;
-import cz.cvut.fel.omo.smarthome.model.SportsEquipment;
-import cz.cvut.fel.omo.smarthome.model.concreteAppliances.*;
+import cz.cvut.fel.omo.smarthome.simulation.Room;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.SportsEquipment;
 import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
 
 public class SportsEquipmentFactory extends HouseholdItemsFactory{
