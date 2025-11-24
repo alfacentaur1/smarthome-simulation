@@ -22,6 +22,7 @@ public class Pet extends HouseHoldMember {
             PetFeeder.class,
             Door.class
     );
+
     public Pet(String name, int age, Room startRoom) {
         super(name, age, startRoom);
         this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
@@ -62,10 +63,13 @@ public class Pet extends HouseHoldMember {
 
     @Override
     protected boolean tryAppliance() {
-        Optional<Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());
-        if (applianceOpt.isPresent() && applianceOpt.get() instanceof PetFeeder) {
-            this.update(new Event("YUMMY", applianceOpt.get().getRoom(), 10, EventType.PET_NEEDS_FOOD, Optional.of((HouseholdItem) applianceOpt.get())));
-            return true;
+        for (HouseholdItem item : this.house.getAllHouseholdItems()) {
+            if (item instanceof PetFeeder && item instanceof Appliance appliance) {
+                if (appliance.isAvailable()) {
+                    this.update(new Event("YUMMY", appliance.getRoom(), 10, EventType.PET_NEEDS_FOOD, Optional.of(item)));
+                    return true;
+                }
+            }
         }
         return false;
     }

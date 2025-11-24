@@ -21,6 +21,7 @@ public class HouseBuilder {
 
     public HouseBuilder addRoom(Room room) {
         this.house.addRoom(room);
+        room.setHouse(this.house);
         this.currentRoom = room;
         return this;
     }

@@ -8,7 +8,7 @@ public class ApplianceOffState implements ApplianceState {
     @Override
     public ApplianceState turnOn(Appliance appliance) {
         log.info(appliance.getName() + " is turning on.");
-        return new ApplianceInUseState();
+        return new ApplianceOnState();
     }
 
     @Override

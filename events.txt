@@ -1,53 +1,58 @@
 === Event Report ===
-Event Type: TIME_TO_WAKE_UP
-  Source: Kids Room
-    Handler: Diana - Handled: 1 times
-  Source: Kitchen
-    Handler: Diana - Handled: 1 times
-  Source: Living Room
-    Handler: Diana - Handled: 1 times
-  Source: Bedroom
-    Handler: Diana - Handled: 1 times
-Event Type: SHOWERING
-  Source: Bathroom
-    Handler: Bob - Handled: 1 times
-  Source: Gym
-    Handler: Charlie - Handled: 1 times
-Event Type: START_KNITTING
-  Source: Kids Room
-    Handler: Eve - Handled: 1 times
-  Source: Kitchen
-    Handler: Eve - Handled: 1 times
-  Source: Bathroom
-    Handler: Eve - Handled: 1 times
-  Source: Living Room
-    Handler: Eve - Handled: 1 times
-  Source: Bedroom
-    Handler: Eve - Handled: 1 times
-  Source: Gym
-    Handler: Eve - Handled: 1 times
-Event Type: STUDY
-  Source: Kitchen
-    Handler: Charlie - Handled: 1 times
-Event Type: TEMPERATURE_LOW
-  Source: Kids Room
-    Handler: Eve - Handled: 1 times
-  Source: Kitchen
-    Handler: Eve - Handled: 1 times
-  Source: Bathroom
-    Handler: Eve - Handled: 1 times
-  Source: Living Room
-    Handler: Eve - Handled: 1 times
-  Source: Bedroom
-    Handler: Eve - Handled: 1 times
 Event Type: SPORTS_TIME
   Source: Kids Room
     Handler: Bob - Handled: 1 times
   Source: Gym
     Handler: Diana - Handled: 1 times
-    Handler: Bob - Handled: 1 times
-    Handler: Alice - Handled: 1 times
+    Handler: Bob - Handled: 2 times
     Handler: Charlie - Handled: 1 times
+Event Type: COFFEE_READY
+  Source: Kitchen
+    Handler: Bob - Handled: 129 times
+Event Type: EVENING_MODE
+  Source: Living Room
+    Handler: LivingLight - Handled: 3 times
+    Handler: GardenDoor - Handled: 3 times
+  Source: Bedroom
+    Handler: BedroomLight - Handled: 5 times
+Event Type: SHOWERING
+  Source: Bathroom
+    Handler: Bob - Handled: 4 times
+    Handler: Charlie - Handled: 4 times
+Event Type: STUDY
+  Source: Kitchen
+    Handler: Charlie - Handled: 16 times
 Event Type: TIME_TO_COOK
   Source: Kitchen
-    Handler: Alice - Handled: 1 times
+    Handler: Alice - Handled: 111 times
+Event Type: HUNGER
+  Source: Kitchen
+    Handler: Diana - Handled: 115 times
+    Handler: Charlie - Handled: 105 times
+Event Type: TIME_TO_WAKE_UP
+  Source: Kitchen
+    Handler: Diana - Handled: 18 times
+  Source: Bedroom
+    Handler: Diana - Handled: 5 times
+    Handler: BedroomBlinds - Handled: 5 times
+    Handler: BedroomLight - Handled: 5 times
+  Source: Living Room
+    Handler: LivingLight - Handled: 12 times
+    Handler: GardenDoor - Handled: 12 times
+    Handler: LivingBlinds - Handled: 12 times
+Event Type: PET_NEEDS_FOOD
+  Source: Garden
+    Handler: Rex - Handled: 10 times
+  Source: Bathroom
+    Handler: Rex - Handled: 20 times
+Event Type: TEMPERATURE_LOW
+  Source: Kitchen
+    Handler: Eve - Handled: 81 times
+Event Type: START_KNITTING
+  Source: Kitchen
+    Handler: Eve - Handled: 44 times
+Event Type: REPAIR_NEEDED
+  Source: Kitchen
+    Handler: Bob - Handled: 57 times
+  Source: Bathroom
+    Handler: Bob - Handled: 1 times

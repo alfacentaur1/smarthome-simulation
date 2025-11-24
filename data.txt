@@ -34,6 +34,7 @@ EQUIPMENT, dumbbells, Dumbbells, Decathlon, 5kg
 
 ROOM, Bathroom, 15
 APPLIANCE, ventilation, Fan, Cata, E100
+APPLIANCE, PetFeeder, Bowl, PetSafe, SmartFeed
 APPLIANCE, heating, TowelRail, Koralux, Linear
 APPLIANCE, lightningsystem, BathLight, Philips, Aqua
 SENSOR, HumiditySensor, Humidifier, Sonoff
@@ -50,5 +51,6 @@ EQUIPMENT, hangboard, HangBoard, Ocun, Finger
 ROOM, Garden, 100
 APPLIANCE, wateringsystem, Sprinklers, Gardena, SmartSys
 APPLIANCE, lightningsystem, GardenLight, Steinel, SensorLight
+APPLIANCE, PetFeeder, Bowl, PetSafe, SmartFeed
 SENSOR, WindSensor, WindGauge, Eltako
 SENSOR, MoveSensor, MotionSensor, Hue

@@ -40,17 +40,18 @@ public class SmartHomeFacade {
         while (ticks < maxTicks) {
             System.out.println("--- Tick " + ticks + " ---");
             double random = rand.nextDouble();
-            if (random < 0.05) {
+            if (random < 0.2) {
                 for (Sensor sensor : house.getAllSensors()) {
                     log.info("Sensor " + sensor.getName() + " generating event.");
                     sensor.generateEvent();
                 }
-            } else if(random <0.2) {
+            } else if(random <0.5) {
                 for (HouseHoldMember member : house.getAllMembers()) {
                     log.info("Member " + member.getName() + " generating event.");
                     member.generateEvent();
                 }
             }
+            //TODO global events appear very rarely - play with the probabilities
 //            else{
 //                if(random >0.988 && random <0.999){
 //                    generateGlobalEvent(0);
