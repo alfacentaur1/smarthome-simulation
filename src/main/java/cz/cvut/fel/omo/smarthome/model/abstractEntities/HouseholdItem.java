@@ -28,6 +28,7 @@ public abstract class HouseholdItem implements Element {
         this.manufacturer = manufacturer;
         this.model = model;
         this.room = room;
+        this.usageLifetime = 10;
     }
 
     public void accept(ReportVisitor visitor) {

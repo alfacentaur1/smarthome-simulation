@@ -21,7 +21,6 @@ public class LightningSystem extends Appliance {
                 actionSuccess = this.performInstantAction();
                 break;
             default:
-                actionSuccess = true;
                 break;
         }
 

@@ -18,7 +18,7 @@ public class MoveSensor extends Sensor {
     @Override
     public void generateEvent() {
         Random rand = new Random();
-        if (rand.nextDouble() < 0.02) {
+        if (rand.nextDouble() < 0.01) {
             Optional<HouseholdItem> alarmOpt = findApplianceInCurrentRoom(AlarmSystem.class);
             notifyObservers(new Event("MOVEMENT_BURGLAR", this.getRoom(), 10, EventType.BURGLAR_ALARM, alarmOpt));
         }

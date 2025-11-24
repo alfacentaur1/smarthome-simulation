@@ -3,6 +3,8 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.SportsEquipment;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Door;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Blinds;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Fridge;
@@ -20,7 +22,8 @@ public class Daughter extends HouseHoldMember {
             Dumbbells.class,
             JogaMat.class,
             Blinds.class,
-            Fridge.class
+            Fridge.class,
+            Door.class
     );
     public Daughter(String name, int age, Room startRoom) {
         super(name, age, startRoom);
@@ -44,7 +47,9 @@ public class Daughter extends HouseHoldMember {
                 break;
 
             case SPORTS_TIME:
-                actionSuccess = true;
+                if (itemOpt.isPresent() && itemOpt.get() instanceof SportsEquipment) {
+                    actionSuccess = this.useSportsEquipment((SportsEquipment) itemOpt.get());
+                }
                 break;
 
             case FIRE_ALARM:
@@ -57,9 +62,11 @@ public class Daughter extends HouseHoldMember {
                 completeCurrentAction();
                 return;
         }
-
-        if (actionSuccess) handledEvents.add(event);
-        else todoList.add(event);
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            log.info("    " + this.getName() + ": Action failed (device busy?), skipping event " + event.getEventType());
+        }
         completeCurrentAction();
     }
 

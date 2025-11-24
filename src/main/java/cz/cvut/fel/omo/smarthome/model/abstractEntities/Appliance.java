@@ -30,7 +30,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     //fields for Strategy
     private int totalEnergyConsumed = 0;
     private PowerConsumptionStrategy powerStrategy;
-    private static final int POWER_SAVING_THRESHOLD = 500; //threshold to switch modes
+    private static final int POWER_SAVING_THRESHOLD = 200; //threshold to switch modes
 
     protected Queue<Event> todoList;
     protected final List<Event> handledEvents;
@@ -63,11 +63,6 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     }
 
     public void updateSimulationTick() {
-        // Update power usage and lifetime only if appliance is ON or IN USE
-        if (this.state instanceof ApplianceOnState || this.state instanceof ApplianceInUseState) {
-            updatePowerUsageAndLifetime();
-        }
-
         if (!isInUse() && !todoList.isEmpty()) {
             Event eventToProcess = todoList.poll();
             log.info("APPLIANCE (" + getName() + "): Processing old task from queue: " + eventToProcess.getEventType());
@@ -104,7 +99,14 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     // state pattern methods
     public void turnOn(){ this.state = state.turnOn(this); }
     public void turnOff(){ this.state = state.turnOff(this); }
-    public void use(){ this.state = state.use(this); }
+    public void use() {
+        if (this.state instanceof ApplianceOffState) {
+            log.info("Auto-turning on " + getName() + " for usage.");
+            this.turnOn();
+        }
+
+        this.state = state.use(this);
+    }
     public void repair(){ this.state = state.repair(this); }
 
     public void decreaseUsageLifetime() {

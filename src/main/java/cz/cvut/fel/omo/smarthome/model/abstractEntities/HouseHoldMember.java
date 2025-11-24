@@ -52,9 +52,15 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         visitor.visit(this);
     }
 
-
     @Override
     public void update(Event event) {
+        //if duplicate event type is already in the queue, ignore it - prevent spamming
+        boolean alreadyInQueue = todoList.stream()
+                .anyMatch(e -> e.getEventType() == event.getEventType());
+        if (alreadyInQueue) {
+              log.info(this.name + ": Event " + event.getEventType() + " is already in the to-do list. Ignoring duplicate.");
+                return;
+        }
        log.info(this.name + ": Received event: " + event.getEventType());
         if (this.isInAction) {
            log.info("    " + this.name + ": Busy. Adding to to-do list.");
@@ -64,6 +70,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
             this.isInAction = true;
             processEvent(event);
         }
+        this.isInAction = false;
     }
 
 
@@ -126,6 +133,15 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
             }
         }
         return empty(); //no free appliance found
+    }
+
+    protected boolean useSportsEquipment(SportsEquipment equipment) {
+        if (!equipment.isAvailable()) {
+            return false;
+        }
+       log.info("    ..." + this.name + " is using " + equipment.getName() + "...");
+        equipment.use();
+        return true;
     }
 
     /**

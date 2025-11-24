@@ -40,19 +40,19 @@ public class SmartHomeFacade {
         while (ticks < maxTicks) {
             System.out.println("--- Tick " + ticks + " ---");
             double random = rand.nextDouble();
-            if (random < 0.3) {
+            if (random < 0.05) {
                 for (Sensor sensor : house.getAllSensors()) {
                     log.info("Sensor " + sensor.getName() + " generating event.");
                     sensor.generateEvent();
                 }
-            } else if(random <0.9) {
+            } else if(random <0.2) {
                 for (HouseHoldMember member : house.getAllMembers()) {
                     log.info("Member " + member.getName() + " generating event.");
                     member.generateEvent();
                 }
             }
 //            else{
-//                if(random >0.98 && random <0.99){
+//                if(random >0.988 && random <0.999){
 //                    generateGlobalEvent(0);
 //                }
 //                else{

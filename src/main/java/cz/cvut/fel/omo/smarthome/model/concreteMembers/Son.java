@@ -3,6 +3,8 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.SportsEquipment;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Door;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Fridge;
@@ -10,10 +12,11 @@ import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Ventilation;
 import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
+import lombok.extern.java.Log;
 
 import java.util.Optional;
 import java.util.Set;
-
+@Log
 public class Son extends HouseHoldMember {
     private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
             PullUpBar.class,
@@ -21,7 +24,8 @@ public class Son extends HouseHoldMember {
             HangBoard.class,
             CoffeeMachine.class,
             Ventilation.class,
-            Fridge.class
+            Fridge.class,
+            Door.class
     );
 
     public Son(String name, int age, Room startRoom) {
@@ -47,7 +51,9 @@ public class Son extends HouseHoldMember {
                 break;
 
             case SPORTS_TIME:
-                actionSuccess = true;
+                if (itemOpt.isPresent() && itemOpt.get() instanceof SportsEquipment) {
+                    actionSuccess = this.useSportsEquipment((SportsEquipment) itemOpt.get());
+                }
                 break;
 
             case FIRE_ALARM:
@@ -61,8 +67,11 @@ public class Son extends HouseHoldMember {
                 return;
         }
 
-        if (actionSuccess) handledEvents.add(event);
-        else todoList.add(event);
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            log.info("    " + this.getName() + ": Action failed (device busy?), skipping event " + event.getEventType());
+        }
         completeCurrentAction();
     }
 

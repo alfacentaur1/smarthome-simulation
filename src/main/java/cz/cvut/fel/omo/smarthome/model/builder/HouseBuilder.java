@@ -40,6 +40,7 @@ public class HouseBuilder {
         }
         member.setRoom(this.currentRoom);
         this.currentRoom.addMember(member);
+        member.setHouse(this.house);
         return this;
     }
 

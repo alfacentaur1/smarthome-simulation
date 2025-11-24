@@ -18,7 +18,6 @@ public class Ventilation extends Appliance {
                 actionSuccess = this.turnOnState();
                 break;
             default:
-                actionSuccess = true;
                 break;
         }
 

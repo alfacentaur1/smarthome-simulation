@@ -3,6 +3,7 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Door;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Fridge;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.WateringSystem;
 import cz.cvut.fel.omo.smarthome.model.concreteEquipment.JogaMat;
@@ -11,13 +12,15 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.PetFeeder;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
+import lombok.extern.java.Log;
 
 import java.util.Optional;
 import java.util.Set;
-
+@Log
 public class Pet extends HouseHoldMember {
     private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
-            PetFeeder.class
+            PetFeeder.class,
+            Door.class
     );
     public Pet(String name, int age, Room startRoom) {
         super(name, age, startRoom);
@@ -39,10 +42,6 @@ public class Pet extends HouseHoldMember {
                     actionSuccess = this.useAppliance((Appliance) itemOpt.get());
                 break;
 
-            case SPORTS_TIME:
-                actionSuccess = true;
-                break;
-
             case FIRE_ALARM:
             case BURGLAR_ALARM:
                 this.moveToRoom(event.getRoom());
@@ -53,9 +52,11 @@ public class Pet extends HouseHoldMember {
                 completeCurrentAction();
                 return;
         }
-
-        if (actionSuccess) handledEvents.add(event);
-        else todoList.add(event);
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            log.info("    " + this.getName() + ": Action failed (device busy?), skipping event " + event.getEventType());
+        }
         completeCurrentAction();
     }
 

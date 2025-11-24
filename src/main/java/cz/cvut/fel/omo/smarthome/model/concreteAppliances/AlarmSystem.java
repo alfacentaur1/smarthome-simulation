@@ -20,7 +20,6 @@ public class AlarmSystem extends Appliance {
                 actionSuccess = this.performInstantAction();
                 break;
             default:
-                actionSuccess = true;
                 break;
         }
 

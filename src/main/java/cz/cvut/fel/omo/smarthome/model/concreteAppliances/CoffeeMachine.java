@@ -19,7 +19,6 @@ public class CoffeeMachine extends Appliance {
                 actionSuccess = this.performInstantAction();
                 break;
             default:
-                actionSuccess = true;
                 break;
         }
 

@@ -3,6 +3,8 @@ package cz.cvut.fel.omo.smarthome.model.concreteMembers;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.SportsEquipment;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Door;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.WateringSystem;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.CoffeeMachine;
@@ -24,7 +26,9 @@ public class Dad extends HouseHoldMember {
             Treadmill.class,
             CoffeeMachine.class,
             Ventilation.class,
-            WateringSystem.class
+            WateringSystem.class,
+            Door.class
+
     );
     public Dad(String name, int age, Room room) {
         super(name, age, room);
@@ -77,7 +81,9 @@ public class Dad extends HouseHoldMember {
                 break;
 
             case SPORTS_TIME:
-                actionSuccess = true; // Sport logic here
+                if (itemOpt.isPresent() && itemOpt.get() instanceof SportsEquipment) {
+                    actionSuccess = this.useSportsEquipment((SportsEquipment) itemOpt.get());
+                }
                 break;
 
             default:
@@ -85,8 +91,12 @@ public class Dad extends HouseHoldMember {
                 return;
         }
 
-        if (actionSuccess) handledEvents.add(event);
-        else todoList.add(event);
+        //if action failed, do not mark event as handled and throw it out - not to todo list
+        if (actionSuccess) {
+            handledEvents.add(event);
+        } else {
+            log.info("    " + this.getName() + ": Action failed (device busy?), skipping event " + event.getEventType());
+        }
 
         // 4. Free up Dad for the next task
         completeCurrentAction();
@@ -95,7 +105,6 @@ public class Dad extends HouseHoldMember {
 
     private boolean closeMainWaterValve(Appliance wateringSystem) {
         wateringSystem.turnOff();
-        wateringSystem.updatePowerUsageAndLifetime();
         log.info("    ...Dad is closing the main water valve...");
         return true;
     }

@@ -20,7 +20,6 @@ public class Blinds extends Appliance {
                 actionSuccess = this.performInstantAction();
                 break;
             default:
-                actionSuccess = true;
                 break;
         }
 

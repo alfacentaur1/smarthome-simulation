@@ -8,9 +8,5 @@ public class Dumbbells extends SportsEquipment {
         super(name, manufacturer, model, room);
     }
 
-    @Override
-    public void startExercise() {
-        this.performExercise();
-    }
 
 }

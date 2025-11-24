@@ -22,21 +22,8 @@ public abstract class SportsEquipment extends HouseholdItem {
         this.state = this.state.use(this);
     }
 
-    public abstract void startExercise();
-
-    protected void performExercise() {
-        if (!this.state.isAvailable()) {
-            log.info("    ...Someone tried to use " + getName() + " but it's busy (State: Operational).");
-            return;
-        }
-        this.use();
-    }
-
     public boolean isAvailable(){
         return this.state.isAvailable();
     }
 
-    public boolean isInUse(){
-        return this.state.isInUse();
-    }
 }

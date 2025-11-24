@@ -22,7 +22,6 @@ public class HeatingSystem extends Appliance {
                 actionSuccess = this.turnOffState();
                 break;
             default:
-                actionSuccess = true;
                 break;
         }
 

@@ -6,7 +6,7 @@ import cz.cvut.fel.omo.smarthome.model.concreteMembers.*;
 import cz.cvut.fel.omo.smarthome.model.concreteSensors.*;
 import cz.cvut.fel.omo.smarthome.model.factory.AppliancesFactory;
 import cz.cvut.fel.omo.smarthome.model.factory.SportsEquipmentFactory;
-import cz.cvut.fel.omo.smarthome.model.sensor.SmokeSensor;
+import cz.cvut.fel.omo.smarthome.model.concreteSensors.SmokeSensor;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
