@@ -1,1 +1,9 @@
 === Event Report ===
+Event Type: FIRE_ALARM
+  Source: Garden
+    Handler: Diana - Handled: 14 times
+    Handler: Bob - Handled: 14 times
+    Handler: Rex - Handled: 14 times
+    Handler: Eve - Handled: 14 times
+    Handler: Alice - Handled: 14 times
+    Handler: Charlie - Handled: 14 times

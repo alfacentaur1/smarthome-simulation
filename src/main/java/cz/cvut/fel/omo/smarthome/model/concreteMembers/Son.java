@@ -49,11 +49,13 @@ public class Son extends HouseHoldMember {
 
             case FIRE_ALARM:
             case BURGLAR_ALARM:
-                this.moveToRoom(event.getItemToUse().get().getRoom());
+                this.moveToRoom(event.getRoom());
                 actionSuccess = true;
                 break;
 
-            default: return;
+            default:
+                completeCurrentAction();
+                return;
         }
 
         if (actionSuccess) handledEvents.add(event);

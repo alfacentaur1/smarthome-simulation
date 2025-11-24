@@ -67,7 +67,7 @@ public class Dad extends HouseHoldMember {
 
             case FIRE_ALARM:
             case BURGLAR_ALARM:
-                this.moveToRoom(event.getItemToUse().get().getRoom());
+                this.moveToRoom(event.getRoom());
                 actionSuccess = true;
                 break;
 
@@ -76,6 +76,7 @@ public class Dad extends HouseHoldMember {
                 break;
 
             default:
+                completeCurrentAction();
                 return;
         }
 

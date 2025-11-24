@@ -9,6 +9,7 @@ import cz.cvut.fel.omo.smarthome.model.concreteAppliances.AlarmSystem;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
 import cz.cvut.fel.omo.smarthome.simulation.House;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.extern.java.Log;
@@ -18,6 +19,7 @@ import java.util.Random;
 @NoArgsConstructor
 @Log
 @Setter
+@Getter
 public class SmartHomeFacade {
     private House house;
     private int ticks;
@@ -32,20 +34,25 @@ public class SmartHomeFacade {
 
     public void run(int maxTicks) {
         Random rand = new Random();
+        log.info("House appliances:" + house.getAllAppliances().size());
+        log.info ("House sensors:" + house.getAllSensors().size());
+        log.info("House members:" + house.getAllMembers().size());
         while (ticks < maxTicks) {
             System.out.println("--- Tick " + ticks + " ---");
             double random = rand.nextDouble();
             if (random < 0.3) {
                 for (Sensor sensor : house.getAllSensors()) {
+                    log.info("Sensor " + sensor.getName() + " generating event.");
                     sensor.generateEvent();
                 }
             } else if(random <0.9) {
                 for (HouseHoldMember member : house.getAllMembers()) {
+                    log.info("Member " + member.getName() + " generating event.");
                     member.generateEvent();
                 }
             }
             else{
-                if(random <0.95){
+                if(random >0.98 && random <0.99){
                     generateGlobalEvent(0);
                 }
                 else{

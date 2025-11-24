@@ -5,24 +5,20 @@ import cz.cvut.fel.omo.smarthome.model.visitor.ConsumptionVisitor;
 import cz.cvut.fel.omo.smarthome.model.visitor.EventVisitor;
 import cz.cvut.fel.omo.smarthome.model.visitor.HouseConfigVisitor;
 import cz.cvut.fel.omo.smarthome.simulation.House;
-import cz.cvut.fel.omo.smarthome.simulation.HouseConfigReader;
-import cz.cvut.fel.omo.smarthome.simulation.facade.SmartHomeFacade;
+import cz.cvut.fel.omo.smarthome.simulation.Simulation;
 import lombok.extern.java.Log;
 
 @Log
 public class Main {
+    private static int ticks = 10;
+    private static String fileName = "data.txt";
     public static void main(String[] args) {
-        HouseConfigReader loader = new HouseConfigReader();
-        log.info(">> Loading configuration...");
-        House house = loader.loadHouse("house_config.txt");
-
-        log.info(">> Initializing Observers & Facade...");
-        SmartHomeFacade facade = new SmartHomeFacade(house);
 
         // 3. Run Simulation
         log.info(">> Starting Simulation...");
-        facade.run(20);
+        Simulation simulation = new Simulation(fileName, ticks);
         log.info(">> Simulation Finished.");
+        House house = simulation.getHouse();
 
         // 4. Generate Reports using Visitors
         log.info(">> Generating Reports...");

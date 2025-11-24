@@ -40,7 +40,8 @@ public class HouseConfigReader {
                     }
                     case "MEMBER" -> {
                         if (currentRoom != null) {
-                            builder.addMember(createMember(parts[1], parts[2], Integer.parseInt(parts[3]), currentRoom));
+                            HouseHoldMember member = createMember(parts[1], parts[2], Integer.parseInt(parts[3]), currentRoom);
+                            builder.addMember(member);
                         }
                     }
                     case "APPLIANCE" -> {
@@ -57,7 +58,8 @@ public class HouseConfigReader {
                     }
                     case "SENSOR" -> {
                         if (currentRoom != null) {
-                            builder.addSensor(createSensor(parts[1], parts[2], parts[3], currentRoom));
+                            Sensor sensor = createSensor(parts[1], parts[2], parts[3], currentRoom);
+                            builder.addSensor(sensor);
                         }
                     }
                 }

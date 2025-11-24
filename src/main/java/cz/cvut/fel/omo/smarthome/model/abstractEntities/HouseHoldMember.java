@@ -38,7 +38,6 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         this.currentRoom = startRoom;
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();
-        startRoom.addMember(this);
         this.currentRoom = startRoom;
     }
 

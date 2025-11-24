@@ -59,11 +59,15 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         } else {
             log.info("    APPLIANCE (" + getName() + "): Free. Processing event now.");
             this.use();
-            processEvent(event);
         }
     }
 
     public void updateSimulationTick() {
+        // Update power usage and lifetime only if appliance is ON or IN USE
+        if (this.state instanceof ApplianceOnState || this.state instanceof ApplianceInUseState) {
+            updatePowerUsageAndLifetime();
+        }
+
         if (!isInUse() && !todoList.isEmpty()) {
             Event eventToProcess = todoList.poll();
             log.info("APPLIANCE (" + getName() + "): Processing old task from queue: " + eventToProcess.getEventType());
@@ -120,6 +124,10 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     }
 
     protected boolean performInstantAction() {
+        if (this.state instanceof ApplianceOffState) {
+            log.info("Auto-turning on " + getName() + " to perform action.");
+            this.turnOn();
+        }
         this.use();
         return !this.isInUse();
     }
