@@ -1,26 +1,26 @@
 === Consumption Report ===
 Appliance: BathLight - Consumption: 0 kWh
-Appliance: AC - Consumption: 0 kWh
-Appliance: MainFridge - Consumption: 313 kWh
-Appliance: KitchenHeating - Consumption: 213 kWh
-Appliance: KitchenLight - Consumption: 0 kWh
+Appliance: AC - Consumption: 35 kWh
+Appliance: MainFridge - Consumption: 205 kWh
+Appliance: KitchenHeating - Consumption: 155 kWh
+Appliance: KitchenLight - Consumption: 50 kWh
 Appliance: MainAlarm - Consumption: 0 kWh
 Appliance: GardenDoor - Consumption: 0 kWh
 Appliance: Sprinklers - Consumption: 0 kWh
 Appliance: KidsHeating - Consumption: 0 kWh
-Appliance: CoffeeMaker - Consumption: 207 kWh
+Appliance: CoffeeMaker - Consumption: 110 kWh
 Appliance: BedroomHeating - Consumption: 0 kWh
 Appliance: KidsBlinds - Consumption: 0 kWh
-Appliance: Fan - Consumption: 30 kWh
+Appliance: Fan - Consumption: 50 kWh
 Appliance: LivingLight - Consumption: 0 kWh
-Appliance: KitchenBlinds - Consumption: 0 kWh
+Appliance: KitchenBlinds - Consumption: 55 kWh
 Appliance: GardenLight - Consumption: 0 kWh
-Appliance: LivingBlinds - Consumption: 0 kWh
-Appliance: BedroomBlinds - Consumption: 10 kWh
+Appliance: LivingBlinds - Consumption: 45 kWh
+Appliance: BedroomBlinds - Consumption: 0 kWh
 Appliance: TowelRail - Consumption: 0 kWh
 Appliance: LivingHeating - Consumption: 0 kWh
 Appliance: BedroomLight - Consumption: 0 kWh
-Appliance: Bowl - Consumption: 190 kWh
+Appliance: Bowl - Consumption: 50 kWh
 Appliance: KidsLight - Consumption: 0 kWh
 Appliance: GymLight - Consumption: 0 kWh
-Total Electricity Consumption: 1013 kWh
+Total Electricity Consumption: 805 kWh
