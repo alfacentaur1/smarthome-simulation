@@ -37,7 +37,7 @@ public class SmartHomeFacade {
         while (ticks < maxTicks) {
             System.out.println("--- Tick " + ticks + " ---");
             double random = rand.nextDouble();
-            if (random < 0.1) {
+            if (random < 0.2) {
                 for (Sensor sensor : house.getAllSensors()) {
                     log.info("Sensor " + sensor.getName() + " generating event.");
                     sensor.generateEvent();
