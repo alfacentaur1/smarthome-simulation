@@ -1,6 +1,8 @@
 === HOUSE REPORT ===
 
 Room: Kitchen
+  Member: Alice
+  Member: Charlie
   Appliance: MainFridge
   Appliance: CoffeeMaker
   Appliance: KitchenHeating
@@ -11,7 +13,7 @@ Room: Kitchen
   Sensor: Clock2
 
 Room: Living Room
-  Member: Eve
+  Member: Diana
   Appliance: MainAlarm
   Appliance: LivingBlinds
   Appliance: LivingLight
@@ -21,6 +23,7 @@ Room: Living Room
   Sensor: Clock
 
 Room: Bedroom
+  Member: Eve
   Member: Rex
   Appliance: BedroomLight
   Appliance: BedroomBlinds
@@ -29,7 +32,6 @@ Room: Bedroom
   Sensor: LightSensor
 
 Room: Kids Room
-  Member: Diana
   Appliance: KidsLight
   Appliance: KidsBlinds
   Appliance: KidsHeating
@@ -43,7 +45,6 @@ Room: Bathroom
   Sensor: Humidifier
 
 Room: Gym
-  Member: Charlie
   Appliance: AC
   Appliance: GymLight
   Equipment: Treadmill
@@ -52,7 +53,6 @@ Room: Gym
   Equipment: HangBoard
 
 Room: Garden
-  Member: Alice
   Appliance: Sprinklers
   Appliance: GardenLight
   Appliance: Bowl2
