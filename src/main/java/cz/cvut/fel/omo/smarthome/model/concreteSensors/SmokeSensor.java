@@ -17,7 +17,7 @@ public class SmokeSensor extends Sensor {
     @Override
     public void generateEvent() {
         //logic to detect smoke
-        boolean smokeDetected = new Random().nextDouble() < 0.001; // 1% chance per tick
+        boolean smokeDetected = new Random().nextDouble() < 0.0001; // 1% chance per tick
         if (smokeDetected) {
             System.out.println("SENSOR: Smoke detected by " + getName());
             Event fireEvent = new Event("FIRE_ALARM", getRoom(), 1, EventType.FIRE_ALARM, Optional.empty());

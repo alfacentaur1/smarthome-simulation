@@ -178,7 +178,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         }
 
         double dice = rand.nextDouble();
-        if (dice > 0.8) {
+        if (dice > 0.4) {
             return Optional.empty();
         }
 
@@ -187,7 +187,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         }
 
         boolean actionStarted = false;
-        if (dice < 0.4) {
+        if (dice < 0.2) {
             actionStarted = trySport();
             if (!actionStarted) {
                 actionStarted = tryAppliance();

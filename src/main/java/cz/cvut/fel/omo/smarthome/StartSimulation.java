@@ -44,6 +44,7 @@ public class StartSimulation {
         activityVisitor.getReport();
 
         log.info(">> Reports generated in project root folder.");
+
     }
 
 }

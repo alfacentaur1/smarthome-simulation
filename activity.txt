@@ -1,50 +1,46 @@
 === Activity Report ===
 Person: Diana
-    Device: CoffeeMaker - Used: 5 times
-    Device: KidsBlinds - Used: 6 times
-    Device: MainFridge - Used: 8 times
+    Device: CoffeeMaker - Used: 4 times
+    Device: KidsBlinds - Used: 4 times
+    Device: MainFridge - Used: 7 times
     Device: KitchenBlinds - Used: 5 times
-    Device: LivingBlinds - Used: 12 times
-    Device: BedroomBlinds - Used: 8 times
-    Device: YogaMat - Used: 1 times
+    Device: LivingBlinds - Used: 8 times
+    Device: BedroomBlinds - Used: 9 times
 Person: Bob
-    Device: AC - Used: 6 times
+    Device: CoffeeMaker - Used: 5 times
+    Device: AC - Used: 10 times
+    Device: HangBoard - Used: 1 times
+    Device: BathFan - Used: 18 times
     Device: MainFridge - Used: 2 times
-    Device: Dumbbells - Used: 1 times
-    Device: PullUpBar - Used: 1 times
     Device: KitchenLight - Used: 1 times
-    Device: KitchenFan - Used: 7 times
-    Device: CoffeeMaker - Used: 10 times
-    Device: BathFan - Used: 10 times
-    Device: LivingLight - Used: 1 times
-    Device: KitchenBlinds - Used: 1 times
     Device: LivingBlinds - Used: 1 times
-    Device: BedroomBlinds - Used: 1 times
-    Device: BedroomLight - Used: 1 times
+    Device: KitchenFan - Used: 5 times
 Person: Rex
     Device: Bowl2 - Used: 10 times
     Device: Bowl1 - Used: 10 times
 Person: Eve
     Device: BedroomHeating - Used: 3 times
-    Device: BathLight - Used: 1 times
-    Device: LivingLight - Used: 5 times
-    Device: KitchenHeating - Used: 6 times
-    Device: KitchenLight - Used: 2 times
-    Device: GardenLight - Used: 7 times
-    Device: TowelRail - Used: 1 times
-    Device: KidsHeating - Used: 4 times
-    Device: BedroomLight - Used: 3 times
+    Device: BathLight - Used: 2 times
+    Device: LivingLight - Used: 3 times
+    Device: KitchenHeating - Used: 1 times
+    Device: KitchenLight - Used: 5 times
+    Device: GardenLight - Used: 5 times
+    Device: TowelRail - Used: 2 times
+    Device: KidsHeating - Used: 2 times
     Device: KidsLight - Used: 5 times
     Device: LivingHeating - Used: 3 times
-    Device: GymLight - Used: 2 times
+    Device: BedroomLight - Used: 2 times
+    Device: GymLight - Used: 4 times
 Person: Alice
     Device: MainFridge - Used: 15 times
     Device: Sprinklers - Used: 10 times
     Device: Treadmill - Used: 1 times
+    Device: YogaMat - Used: 1 times
 Person: Charlie
     Device: CoffeeMaker - Used: 5 times
-    Device: AC - Used: 12 times
-    Device: HangBoard - Used: 1 times
-    Device: BathFan - Used: 12 times
-    Device: MainFridge - Used: 6 times
-    Device: KitchenFan - Used: 3 times
+    Device: AC - Used: 6 times
+    Device: BathFan - Used: 15 times
+    Device: MainFridge - Used: 9 times
+    Device: Dumbbells - Used: 1 times
+    Device: PullUpBar - Used: 1 times
+    Device: KitchenFan - Used: 5 times
