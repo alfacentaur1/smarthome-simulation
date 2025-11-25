@@ -35,14 +35,6 @@ public abstract class HouseholdItem implements Element {
         visitor.visit(this);
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public Room getRoom() {
-        return room;
-    }
-
     public void repair() {
         this.usageLifetime = 10;
     }

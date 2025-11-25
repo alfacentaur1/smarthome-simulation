@@ -10,7 +10,7 @@ import lombok.extern.java.Log;
 
 @Log
 public class StartSimulation {
-    private static int ticks = 200;
+    private static int ticks = 50;
     private static String fileName = "data.txt";
     public static void main(String[] args) {
 
