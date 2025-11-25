@@ -17,8 +17,6 @@ public class Door extends Appliance {
         boolean actionSuccess = false;
 
         switch (event.getEventType()) {
-            case FIRE_ALARM:
-            case BURGLAR_ALARM:
             case TIME_TO_WAKE_UP:
             case EVENING_MODE:
                 actionSuccess = this.performInstantAction();

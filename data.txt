@@ -5,6 +5,7 @@ APPLIANCE, coffeemachine, CoffeeMaker, DeLonghi, Magnifica
 APPLIANCE, heating, KitchenHeating, Siemens, HeatPro
 APPLIANCE, lightningsystem, KitchenLight, Philips, Hue
 APPLIANCE, blinds, KitchenBlinds, Somfy, V1
+APPLIANCE, ventilation, KitchenFan, Sencor, SFN
 SENSOR, SmokeSensor, SmokeDetector, Basic
 
 ROOM, Living Room, 35
@@ -22,7 +23,7 @@ ROOM, Bedroom, 20
 APPLIANCE, lightningsystem, BedroomLight, Ikea, Tradfri
 APPLIANCE, blinds, BedroomBlinds, Velux, Solar
 APPLIANCE, heating, BedroomHeating, Korado, Radik
-APPLIANCE, PetFeeder, Bowl, PetSafe, SmartFeed
+APPLIANCE, PetFeeder, Bowl1, PetSafe, SmartFeed
 SENSOR, LightSensor, LightSensor, Xiaomi
 
 ROOM, Kids Room, 25
@@ -34,7 +35,7 @@ APPLIANCE, heating, KidsHeating, Korado, Radik
 EQUIPMENT, dumbbells, Dumbbells, Decathlon, 5kg
 
 ROOM, Bathroom, 15
-APPLIANCE, ventilation, Fan, Cata, E100
+APPLIANCE, ventilation, BathFan, Cata, E100
 APPLIANCE, heating, TowelRail, Koralux, Linear
 APPLIANCE, lightningsystem, BathLight, Philips, Aqua
 SENSOR, HumiditySensor, Humidifier, Sonoff
@@ -51,6 +52,6 @@ EQUIPMENT, hangboard, HangBoard, Ocun, Finger
 ROOM, Garden, 100
 APPLIANCE, wateringsystem, Sprinklers, Gardena, SmartSys
 APPLIANCE, lightningsystem, GardenLight, Steinel, SensorLight
-APPLIANCE, PetFeeder, Bowl, PetSafe, SmartFeed
+APPLIANCE, PetFeeder, Bowl2, PetSafe, SmartFeed
 SENSOR, WindSensor, WindGauge, Eltako
 SENSOR, MoveSensor, MotionSensor, Hue

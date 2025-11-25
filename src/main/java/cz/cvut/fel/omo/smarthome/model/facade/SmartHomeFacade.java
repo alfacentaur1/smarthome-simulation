@@ -51,7 +51,7 @@ public class SmartHomeFacade {
                     member.generateEvent();
                 }
             }
-            else if(random<0.99) {
+            else if(random>0.99 ) {
                 int eventId = rand.nextInt(2);
                 generateGlobalEvent(eventId);
             }
