@@ -6,8 +6,10 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public class Blinds extends Appliance {
 
+    private static final double BLINDS_POWER_CONSUMPTION = 1;
+
     public Blinds(String name, String manufacturer, String model, Room room) {
-        super(name, manufacturer, model, room);
+        super(name, manufacturer, model, room, BLINDS_POWER_CONSUMPTION);
     }
 
     @Override

@@ -6,8 +6,10 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public class Ventilation extends Appliance {
 
+    private static final double VENTILATION_POWER_CONSUMPTION = 1;
+
     public Ventilation(String name, String manufacturer, String model, Room room) {
-        super(name, manufacturer, model, room);
+        super(name, manufacturer, model, room, VENTILATION_POWER_CONSUMPTION);
     }
 
     @Override

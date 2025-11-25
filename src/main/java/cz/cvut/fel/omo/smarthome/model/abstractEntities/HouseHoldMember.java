@@ -152,15 +152,15 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
             return false;
         }
 
+        if (appliance.isOff()) {
+            appliance.turnOn();
+        }
+
        log.info("    ..." + this.name + " is using " + appliance.getName() + "...");
 
         //create Proxy just for this usage
         ApplianceInterface proxy = new ApplianceProxy(appliance);
-
-        proxy.use();
-
-        //power/lifetime logic updated via proxy/strategy
-        proxy.updatePowerUsageAndLifetime();
+        proxy.use(); //updates power and usage auto
 
         return true;
     }

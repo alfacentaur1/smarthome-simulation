@@ -26,25 +26,26 @@ import java.util.PriorityQueue;
 @Log
 public abstract class Appliance extends HouseholdItem implements ApplianceInterface, PowerConsumption, Observer, Element {
 
-    protected int powerConsumption;
-
     //fields for Strategy
-    private int totalEnergyConsumed = 0;
+    private double totalEnergyConsumed = 0;
     private PowerConsumptionStrategy powerStrategy;
     private static final int POWER_SAVING_THRESHOLD = 200; //threshold to switch modes
+    protected double powerConsumption;
 
     protected Queue<Event> todoList;
     protected final List<Event> handledEvents;
 
     private ApplianceState state = new ApplianceOffState();
 
-    public Appliance(String name, String manufacturer, String model, Room room) {
+    public Appliance(String name, String manufacturer, String model, Room room, double powerConsumption) {
         super(name, manufacturer, model, room);
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();
         //default strategy
         this.powerStrategy = new NormalPowerStrategy();
+        this.powerConsumption = powerConsumption;
     }
+
     @Override
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
@@ -80,14 +81,13 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     protected abstract void processEvent(Event event);
 
     @Override
-    public int getPowerConsumption() {
+    public double getPowerConsumption() {
         return powerStrategy.calculateConsumption(this.powerConsumption);
     }
 
     @Override
     public void updatePowerUsageAndLifetime() {
-        int currentConsumption = getPowerConsumption();
-        if (currentConsumption == 0) currentConsumption = 5;
+        double currentConsumption = getPowerConsumption();
         this.totalEnergyConsumed += currentConsumption;
         decreaseUsageLifetime();
 
@@ -125,6 +125,10 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
 
     public boolean isBroken(){
         return this.state.isBroken();
+    }
+
+    public boolean isOff(){
+        return this.state.isOff();
     }
 
     protected boolean performInstantAction() {

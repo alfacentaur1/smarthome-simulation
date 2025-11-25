@@ -19,4 +19,8 @@ public interface ApplianceState {
     default boolean isBroken() {
         return false;
     }
+
+    default boolean isOff() {
+        return false;
+    }
 }

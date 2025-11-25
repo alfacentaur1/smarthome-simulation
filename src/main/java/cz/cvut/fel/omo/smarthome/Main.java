@@ -45,4 +45,5 @@ public class Main {
 
         log.info(">> Reports generated in project root folder.");
     }
+
 }
