@@ -16,7 +16,6 @@ import java.util.Map;
 public class EventVisitor implements ReportVisitor {
     private Map<EventType, Map<String, Map<String, Integer>>> buffer = new HashMap<>();
 
-
     private void processEvents(String handlerName, List<Event> events) {
         for (Event event : events) {
             EventType type = event.getEventType();
@@ -40,10 +39,6 @@ public class EventVisitor implements ReportVisitor {
     public void visit(HouseholdItem item) {
         processEvents(item.getName(), item.getHandledEvents());
     }
-
-    @Override public void visit(Room room) {}
-    @Override public void visit(Sensor sensor) {}
-
     @Override
     public void getReport() {
         try(PrintWriter writer = new PrintWriter(new FileWriter("events.txt")) ) {

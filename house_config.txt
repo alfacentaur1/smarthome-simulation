@@ -3,7 +3,6 @@
 Room: Kitchen
   Member: Alice
   Member: Charlie
-  Member: Eve
   Appliance: MainFridge
   Appliance: CoffeeMaker
   Appliance: KitchenHeating
@@ -37,13 +36,13 @@ Room: Kids Room
   Equipment: Dumbbells
 
 Room: Bathroom
+  Member: Eve
   Appliance: BathFan
   Appliance: TowelRail
   Appliance: BathLight
   Sensor: Humidifier
 
 Room: Gym
-  Member: Bob
   Appliance: AC
   Appliance: GymLight
   Equipment: Treadmill
@@ -52,6 +51,7 @@ Room: Gym
   Equipment: HangBoard
 
 Room: Garden
+  Member: Bob
   Member: Rex
   Appliance: Sprinklers
   Appliance: GardenLight

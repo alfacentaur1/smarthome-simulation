@@ -13,26 +13,26 @@ public class ApplianceBrokenState implements ApplianceState {
 
     @Override
     public ApplianceState turnOff(Appliance appliance) {
-       log.info(appliance.getName() + " is broken. It is effectively off.");
+        log.info(appliance.getName() + " is broken. It is effectively off.");
         return this;
     }
 
     @Override
     public ApplianceState use(Appliance appliance) {
-       log.info(appliance.getName() + " is broken and cannot be used.");
+        log.info(appliance.getName() + " is broken and cannot be used.");
         return this;
     }
 
     @Override
     public ApplianceState repair(Appliance appliance) {
-       log.info("Repairing " + appliance.getName());
+        log.info("Repairing " + appliance.getName());
         appliance.resetUsageLifetime();
-       log.info(appliance.getName() + " has been repaired.");
+        log.info(appliance.getName() + " has been repaired.");
         return new ApplianceOffState();
     }
 
     @Override
-    public boolean isBroken(){
+    public boolean isBroken() {
         return true;
     }
 }

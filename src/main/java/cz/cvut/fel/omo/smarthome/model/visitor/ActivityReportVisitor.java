@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ActivityReportVisitor implements ReportVisitor {
-
+    //TODO make as class
     private Map<String, Map<String, Integer>> usageByPerson = new HashMap<>();
 
     @Override
@@ -29,12 +29,6 @@ public class ActivityReportVisitor implements ReportVisitor {
         }
     }
 
-    @Override
-    public void visit(HouseholdItem item) {
-    }
-
-    @Override public void visit(Room room) {}
-    @Override public void visit(Sensor sensor) {}
 
     @Override
     public void getReport() {

@@ -21,7 +21,6 @@ public class ApplianceOnState implements ApplianceState {
     @Override
     public ApplianceState use(Appliance appliance) {
         log.info("Using " + appliance.getName());
-        appliance.setState(new ApplianceInUseState()); //temporarily set to InUse
         if (appliance.getUsageLifetime() <= 0) {
             log.info(appliance.getName() + " broke!");
             return new ApplianceBrokenState();

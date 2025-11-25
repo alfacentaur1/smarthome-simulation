@@ -36,30 +36,30 @@ public class HouseConfigReader {
                     case "ROOM" -> {
                         currentRoom = new Room(parts[1], Integer.parseInt(parts[2]),
                                 new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), null);
-                        builder.addRoom(currentRoom);
+                        builder = builder.addRoom(currentRoom);
                     }
                     case "MEMBER" -> {
                         if (currentRoom != null) {
                             HouseHoldMember member = createMember(parts[1], parts[2], Integer.parseInt(parts[3]), currentRoom);
-                            builder.addMember(member);
+                            builder = builder.addMember(member);
                         }
                     }
                     case "APPLIANCE" -> {
                         if (currentRoom != null) {
                             Appliance app = (Appliance) appFactory.createItem(parts[1], parts[2], parts[3], parts[4], currentRoom);
-                            builder.addAppliance(app);
+                            builder = builder.addAppliance(app);
                         }
                     }
                     case "EQUIPMENT" -> {
                         if (currentRoom != null) {
                             SportsEquipment equip = sportFactory.createItem(parts[1], parts[2], parts[3], parts[4], currentRoom);
-                            builder.addSportsEquipment(equip);
+                            builder = builder.addSportsEquipment(equip);
                         }
                     }
                     case "SENSOR" -> {
                         if (currentRoom != null) {
                             Sensor sensor = createSensor(parts[1], parts[2], parts[3], currentRoom);
-                            builder.addSensor(sensor);
+                            builder = builder.addSensor(sensor);
                         }
                     }
                 }
