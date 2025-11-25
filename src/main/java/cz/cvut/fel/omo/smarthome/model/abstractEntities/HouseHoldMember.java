@@ -181,7 +181,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         }
 
         boolean actionStarted = false;
-        if (dice < 0.2) {
+        if (dice < 0.4) {
             actionStarted = trySport();
             if (!actionStarted) {
                 actionStarted = tryAppliance();
