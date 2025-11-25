@@ -28,7 +28,6 @@ public class ActivityReportVisitor implements ReportVisitor {
     public void visit(HouseHoldMember member) {
         for (Event event : member.getHandledEvents()) {
             event.getItemToUse().ifPresent(item -> {
-                // Tady je to teď krásně čisté:
                 stats.computeIfAbsent(member.getName(), k -> new PersonStats())
                         .recordDeviceUsage(item.getName());
             });
