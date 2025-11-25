@@ -6,7 +6,7 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 public class Door extends Appliance {
 
-    private static final double DOOR_POWER_CONSUMPTION = 0.5;
+    private static final double DOOR_POWER_CONSUMPTION = 1;
 
     public Door(String name, String manufacturer, String model, Room room) {
         super(name, manufacturer, model, room, DOOR_POWER_CONSUMPTION);

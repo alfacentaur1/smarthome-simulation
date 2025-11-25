@@ -41,7 +41,7 @@ public class HumiditySensor extends Sensor {
         }
 
         if (type != EventType.EMPTY) {
-            Event event = new Event(description, this.getRoom(), 10, type, itemOpt);
+            Event event = new Event(description, this.getRoom(), 20, type, itemOpt);
             notifyObservers(event);
         }
     }
