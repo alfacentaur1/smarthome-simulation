@@ -9,7 +9,7 @@ import cz.cvut.fel.omo.smarthome.simulation.Simulation;
 import lombok.extern.java.Log;
 
 @Log
-public class Main {
+public class StartSimulation {
     private static int ticks = 200;
     private static String fileName = "data.txt";
     public static void main(String[] args) {
