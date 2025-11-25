@@ -12,11 +12,6 @@ public class Fridge extends Appliance {
         super(name, manufacturer, model, room, FRIDGE_POWER_CONSUMPTION);
     }
 
-    /**
-     * the Fridge is a "dumb" appliance.
-     * it doesn't react to events actively (like alarms).
-     * it is mostly used by humans handling HUNGER events or TIME_TO_COOK.
-     */
     @Override
     protected void processEvent(Event event) {
         boolean actionSuccess = false;
