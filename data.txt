@@ -7,6 +7,7 @@ APPLIANCE, lightningsystem, KitchenLight, Philips, Hue
 APPLIANCE, blinds, KitchenBlinds, Somfy, V1
 APPLIANCE, ventilation, KitchenFan, Sencor, SFN
 SENSOR, SmokeSensor, SmokeDetector, Basic
+SENSOR, TimeSensor, Clock2, Casio
 
 ROOM, Living Room, 35
 MEMBER, Dad, Bob, 42
@@ -55,3 +56,4 @@ APPLIANCE, lightningsystem, GardenLight, Steinel, SensorLight
 APPLIANCE, PetFeeder, Bowl2, PetSafe, SmartFeed
 SENSOR, WindSensor, WindGauge, Eltako
 SENSOR, MoveSensor, MotionSensor, Hue
+SENSOR, HumiditySensor, Humidifier2, Sonoff

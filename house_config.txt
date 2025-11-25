@@ -1,12 +1,15 @@
 === HOUSE REPORT ===
 
 Room: Kitchen
+  Member: Bob
   Appliance: MainFridge
   Appliance: CoffeeMaker
   Appliance: KitchenHeating
   Appliance: KitchenLight
   Appliance: KitchenBlinds
+  Appliance: KitchenFan
   Sensor: SmokeDetector
+  Sensor: Clock2
 
 Room: Living Room
   Appliance: MainAlarm
@@ -31,7 +34,12 @@ Room: Kids Room
   Equipment: Dumbbells
 
 Room: Bathroom
-  Appliance: Fan
+  Member: Alice
+  Member: Rex
+  Member: Charlie
+  Member: Diana
+  Member: Eve
+  Appliance: BathFan
   Appliance: TowelRail
   Appliance: BathLight
   Sensor: Humidifier
@@ -45,14 +53,9 @@ Room: Gym
   Equipment: HangBoard
 
 Room: Garden
-  Member: Alice
-  Member: Bob
-  Member: Rex
-  Member: Charlie
-  Member: Diana
-  Member: Eve
   Appliance: Sprinklers
   Appliance: GardenLight
   Appliance: Bowl2
   Sensor: WindGauge
   Sensor: MotionSensor
+  Sensor: Humidifier2

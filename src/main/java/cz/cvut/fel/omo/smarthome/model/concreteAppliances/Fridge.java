@@ -14,22 +14,6 @@ public class Fridge extends Appliance {
 
     @Override
     protected void processEvent(Event event) {
-        boolean actionSuccess = false;
-
-        switch (event.getEventType()){
-            case HUNGER:
-            case TIME_TO_COOK:
-                actionSuccess = this.performInstantAction();
-                break;
-            default:
-                break;
-        }
-        if(actionSuccess){
-            handledEvents.add(event);
-        }
-        else{
-            this.todoList.add(event);
-        }
         completeCurrentAction();
     }
 
