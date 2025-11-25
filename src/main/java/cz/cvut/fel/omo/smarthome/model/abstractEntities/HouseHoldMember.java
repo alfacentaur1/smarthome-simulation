@@ -125,14 +125,20 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
      * Retrieves a concrete Appliance. No Proxy wrapping here.
      */
     protected Optional<Appliance> getFreeAppliance(List<HouseholdItem> appliances) {
+       //instead of returning the first available, return a random one
+        List<Appliance> candidates = new ArrayList<>();
         for (HouseholdItem item : appliances) {
             if (item instanceof Appliance appliance) {
                 if (appliance.isAvailable() && isAllowedToUse(appliance)) {
-                    return Optional.of(appliance);
+                    candidates.add(appliance);
                 }
             }
         }
-        return empty(); //no free appliance found
+        if (candidates.isEmpty()) {
+            return Optional.empty();
+        }
+        Random rand = new Random();
+        return Optional.of(candidates.get(rand.nextInt(candidates.size())));
     }
 
     protected boolean useSportsEquipment(SportsEquipment equipment) {

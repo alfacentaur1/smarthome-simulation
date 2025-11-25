@@ -16,7 +16,7 @@ public class Ventilation extends Appliance {
     protected void processEvent(Event event) {
         boolean actionSuccess = false;
         switch (event.getEventType()) {
-            case FIRE_ALARM:
+            case FIRE_ALARM, SHOWERING, TIME_TO_COOK:
                 actionSuccess = this.turnOnState();
                 break;
             default:

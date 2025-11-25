@@ -9,11 +9,6 @@ Room: Kitchen
   Sensor: SmokeDetector
 
 Room: Living Room
-  Member: Diana
-  Member: Alice
-  Member: Rex
-  Member: Charlie
-  Member: Eve
   Appliance: MainAlarm
   Appliance: LivingBlinds
   Appliance: LivingLight
@@ -26,7 +21,7 @@ Room: Bedroom
   Appliance: BedroomLight
   Appliance: BedroomBlinds
   Appliance: BedroomHeating
-  Appliance: Bowl
+  Appliance: Bowl1
   Sensor: LightSensor
 
 Room: Kids Room
@@ -42,7 +37,6 @@ Room: Bathroom
   Sensor: Humidifier
 
 Room: Gym
-  Member: Bob
   Appliance: AC
   Appliance: GymLight
   Equipment: Treadmill
@@ -51,8 +45,14 @@ Room: Gym
   Equipment: HangBoard
 
 Room: Garden
+  Member: Alice
+  Member: Bob
+  Member: Rex
+  Member: Charlie
+  Member: Diana
+  Member: Eve
   Appliance: Sprinklers
   Appliance: GardenLight
-  Appliance: Bowl
+  Appliance: Bowl2
   Sensor: WindGauge
   Sensor: MotionSensor
