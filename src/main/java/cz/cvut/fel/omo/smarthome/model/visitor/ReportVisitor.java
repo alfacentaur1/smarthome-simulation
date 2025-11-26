@@ -6,10 +6,11 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
 
 public interface ReportVisitor {
-    void visit(Room room);
-    void visit(HouseHoldMember member);
-    void visit(HouseholdItem item);
-    void visit(Sensor sensor);
+
+    default void visit(Room room){};
+    default void visit(HouseHoldMember member){};
+    default void visit(HouseholdItem item){};
+    default void visit(Sensor sensor){};
 
     void getReport();
 }

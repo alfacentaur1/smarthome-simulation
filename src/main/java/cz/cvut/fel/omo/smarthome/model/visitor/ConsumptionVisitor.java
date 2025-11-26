@@ -21,10 +21,6 @@ public class ConsumptionVisitor implements ReportVisitor {
         }
     }
 
-    @Override public void visit(Room room) {}
-    @Override public void visit(HouseHoldMember member) {}
-    @Override public void visit(Sensor sensor) {}
-
     @Override
     public void getReport() {
         try(PrintWriter writer = new PrintWriter(new FileWriter("consumption.txt")) ) {

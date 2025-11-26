@@ -1,9 +1,6 @@
 package cz.cvut.fel.omo.smarthome.model.visitor;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
-import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
-import cz.cvut.fel.omo.smarthome.simulation.Room;
-import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 
 import java.io.FileWriter;
@@ -13,42 +10,46 @@ import java.util.Map;
 
 public class ActivityReportVisitor implements ReportVisitor {
 
-    private Map<String, Map<String, Integer>> usageByPerson = new HashMap<>();
+    private final Map<String, PersonStats> stats = new HashMap<>();
+
+    private static class PersonStats {
+        private final Map<String, Integer> deviceUsage = new HashMap<>();
+
+        void recordDeviceUsage(String deviceName) {
+            deviceUsage.merge(deviceName, 1, Integer::sum);
+        }
+
+        Map<String, Integer> getDeviceUsage() {
+            return deviceUsage;
+        }
+    }
 
     @Override
     public void visit(HouseHoldMember member) {
         for (Event event : member.getHandledEvents()) {
             event.getItemToUse().ifPresent(item -> {
-                usageByPerson.putIfAbsent(member.getName(), new HashMap<>());
-
-                Map<String, Integer> devices = usageByPerson.get(member.getName());
-                String itemName = item.getName();
-
-                devices.put(itemName, devices.getOrDefault(itemName, 0) + 1);
+                stats.computeIfAbsent(member.getName(), k -> new PersonStats())
+                        .recordDeviceUsage(item.getName());
             });
         }
     }
 
     @Override
-    public void visit(HouseholdItem item) {
-    }
-
-    @Override public void visit(Room room) {}
-    @Override public void visit(Sensor sensor) {}
-
-    @Override
     public void getReport() {
-        try(PrintWriter writer = new PrintWriter(new FileWriter("activity.txt")) ) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter("activity.txt"))) {
             writer.println("=== Activity Report ===");
-            for (String personName : usageByPerson.keySet()) {
+
+            for (Map.Entry<String, PersonStats> entry : stats.entrySet()) {
+                String personName = entry.getKey();
+                PersonStats personStats = entry.getValue();
+
                 writer.println("Person: " + personName);
-                Map<String, Integer> devices = usageByPerson.get(personName);
-                for (String deviceName : devices.keySet()) {
-                    int count = devices.get(deviceName);
-                    writer.println("    Device: " + deviceName + " - Used: " + count + " times");
-                }
+
+                personStats.getDeviceUsage().forEach((deviceName, count) ->
+                        writer.println("    Device: " + deviceName + " - Used: " + count + " times")
+                );
             }
-        }catch(Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

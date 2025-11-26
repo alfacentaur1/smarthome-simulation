@@ -3,7 +3,6 @@
 Room: Kitchen
   Member: Alice
   Member: Charlie
-  Member: Eve
   Appliance: MainFridge
   Appliance: CoffeeMaker
   Appliance: KitchenHeating
@@ -14,6 +13,7 @@ Room: Kitchen
   Sensor: Clock2
 
 Room: Living Room
+  Member: Diana
   Appliance: MainAlarm
   Appliance: LivingBlinds
   Appliance: LivingLight
@@ -23,6 +23,8 @@ Room: Living Room
   Sensor: Clock
 
 Room: Bedroom
+  Member: Eve
+  Member: Rex
   Appliance: BedroomLight
   Appliance: BedroomBlinds
   Appliance: BedroomHeating
@@ -30,20 +32,19 @@ Room: Bedroom
   Sensor: LightSensor
 
 Room: Kids Room
-  Member: Diana
   Appliance: KidsLight
   Appliance: KidsBlinds
   Appliance: KidsHeating
   Equipment: Dumbbells
 
 Room: Bathroom
+  Member: Bob
   Appliance: BathFan
   Appliance: TowelRail
   Appliance: BathLight
   Sensor: Humidifier
 
 Room: Gym
-  Member: Bob
   Appliance: AC
   Appliance: GymLight
   Equipment: Treadmill
@@ -52,7 +53,6 @@ Room: Gym
   Equipment: HangBoard
 
 Room: Garden
-  Member: Rex
   Appliance: Sprinklers
   Appliance: GardenLight
   Appliance: Bowl2

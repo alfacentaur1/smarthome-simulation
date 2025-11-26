@@ -7,9 +7,12 @@ import lombok.Getter;
 public class Simulation {
     private House house;
     private SmartHomeFacade facade;
-    public Simulation(String filename,int ticks){
+    public Simulation(String filename){
         loadDataFromFile(filename);
         this.facade = new SmartHomeFacade(this.house);
+    }
+
+    public void run(int ticks) {
         facade.run(ticks);
         this.house = facade.getHouse();
     }

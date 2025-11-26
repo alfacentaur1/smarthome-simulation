@@ -10,23 +10,21 @@ import lombok.extern.java.Log;
 
 @Log
 public class StartSimulation {
-    private static int ticks = 200;
+    private static int ticks = 50;
     private static String fileName = "data.txt";
     public static void main(String[] args) {
 
         // 3. Run Simulation
         log.info(">> Starting Simulation...");
-        Simulation simulation = new Simulation(fileName, ticks);
-        log.info(">> Simulation Finished.");
+        Simulation simulation = new Simulation(fileName);
         House house = simulation.getHouse();
+        simulation.run(ticks);
+        log.info(">> Simulation Finished.");
 
         // 4. Generate Reports using Visitors
         log.info(">> Generating Reports...");
 
         // A. Configuration Report
-        HouseConfigVisitor configVisitor = new HouseConfigVisitor();
-        house.collectData(configVisitor);
-        configVisitor.getReport();
 
         // B. Event Report
         EventVisitor eventVisitor = new EventVisitor();

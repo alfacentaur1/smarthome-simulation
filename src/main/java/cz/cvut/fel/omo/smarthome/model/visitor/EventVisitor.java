@@ -2,8 +2,6 @@ package cz.cvut.fel.omo.smarthome.model.visitor;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
-import cz.cvut.fel.omo.smarthome.simulation.Room;
-import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
 
@@ -14,20 +12,41 @@ import java.util.List;
 import java.util.Map;
 
 public class EventVisitor implements ReportVisitor {
-    private Map<EventType, Map<String, Map<String, Integer>>> buffer = new HashMap<>();
+
+    private final Map<EventType, EventTypeStats> stats = new HashMap<>();
+    private static class EventSourceStats {
+        private final Map<String, Integer> handlerCounts = new HashMap<>();
+
+        void addHandler(String handlerName) {
+            handlerCounts.merge(handlerName, 1, Integer::sum);
+        }
+
+        Map<String, Integer> getHandlerCounts() {
+            return handlerCounts;
+        }
+    }
+
+
+    private static class EventTypeStats {
+        private final Map<String, EventSourceStats> sources = new HashMap<>();
+
+        void recordEvent(String sourceName, String handlerName) {
+            sources.computeIfAbsent(sourceName, k -> new EventSourceStats())
+                    .addHandler(handlerName);
+        }
+
+        Map<String, EventSourceStats> getSources() {
+            return sources;
+        }
+    }
 
 
     private void processEvents(String handlerName, List<Event> events) {
         for (Event event : events) {
             EventType type = event.getEventType();
             String source = (event.getRoom() != null) ? event.getRoom().getName() : "Unknown Source";
-            buffer.putIfAbsent(type, new HashMap<>());
-            Map<String, Map<String, Integer>> sourceMap = buffer.get(type);
-
-            sourceMap.putIfAbsent(source, new HashMap<>());
-            Map<String, Integer> targetMap = sourceMap.get(source);
-
-            targetMap.put(handlerName, targetMap.getOrDefault(handlerName, 0) + 1);
+            stats.computeIfAbsent(type, k -> new EventTypeStats())
+                    .recordEvent(source, handlerName);
         }
     }
 
@@ -41,28 +60,26 @@ public class EventVisitor implements ReportVisitor {
         processEvents(item.getName(), item.getHandledEvents());
     }
 
-    @Override public void visit(Room room) {}
-    @Override public void visit(Sensor sensor) {}
-
     @Override
     public void getReport() {
-        try(PrintWriter writer = new PrintWriter(new FileWriter("events.txt")) ) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter("events.txt"))) {
             writer.println("=== Event Report ===");
-            for (EventType type : buffer.keySet()) {
-                writer.println("Event Type: " + type);
-                Map<String, Map<String, Integer>> sourceMap = buffer.get(type);
-                for (String source : sourceMap.keySet()) {
-                    writer.println("  Source: " + source);
-                    Map<String, Integer> targetMap = sourceMap.get(source);
-                    for (String handler : targetMap.keySet()) {
-                        int count = targetMap.get(handler);
-                        writer.println("    Handler: " + handler + " - Handled: " + count + " times");
-                    }
+
+            for (Map.Entry<EventType, EventTypeStats> typeEntry : stats.entrySet()) {
+                writer.println("Event Type: " + typeEntry.getKey());
+
+                EventTypeStats typeStats = typeEntry.getValue();
+
+                for (Map.Entry<String, EventSourceStats> sourceEntry : typeStats.getSources().entrySet()) {
+                    writer.println("  Source: " + sourceEntry.getKey());
+
+                    EventSourceStats sourceStats = sourceEntry.getValue();
+                    sourceStats.getHandlerCounts().forEach((handler, count) ->
+                            writer.println("    Handler: " + handler + " - Handled: " + count + " times")
+                    );
                 }
             }
-
-
-        }catch(Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
