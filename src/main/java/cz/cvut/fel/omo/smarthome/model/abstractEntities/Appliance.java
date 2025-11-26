@@ -26,10 +26,12 @@ import java.util.PriorityQueue;
 @Log
 public abstract class Appliance extends HouseholdItem implements ApplianceInterface, PowerConsumption, Observer, Element {
 
+    private boolean wasUsedThisTick = false;
+
     //fields for Strategy
     private double totalEnergyConsumed = 0;
     private PowerConsumptionStrategy powerStrategy;
-    private static final int POWER_SAVING_THRESHOLD = 200; //threshold to switch modes
+    private static final int POWER_SAVING_THRESHOLD = 25; //threshold to switch modes
     protected double powerConsumption;
 
     protected Queue<Event> todoList;
@@ -55,7 +57,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     public void update(Event event) {
         log.info("APPLIANCE (" + getName() + "): Received event: " + event.getEventType());
 
-        if (this.isInUse()) {
+        if (this.wasUsedThisTick) {
             log.info("    APPLIANCE (" + getName() + "): Busy. Adding to to-do list.");
             this.todoList.add(event);
         } else {
@@ -65,7 +67,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     }
 
     public void updateSimulationTick() {
-        if (!isInUse() && !todoList.isEmpty()) {
+        if (!wasUsedThisTick && !todoList.isEmpty()) {
             Event eventToProcess = todoList.poll();
             log.info("APPLIANCE (" + getName() + "): Processing old task from queue: " + eventToProcess.getEventType());
 
@@ -115,30 +117,30 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
         setUsageLifetime(current - 1);
     }
 
-    public boolean isAvailable(){
-        return this.state.isAvailable();
-    }
-
-    public boolean isInUse(){
-        return this.state.isInUse();
+    public boolean isAvailable() {
+        return this.state instanceof ApplianceOffState || this.state instanceof ApplianceOnState;
     }
 
     public boolean isBroken(){
-        return this.state.isBroken();
+        return this.state instanceof ApplianceBrokenState;
     }
 
-    public boolean isOff(){
-        return this.state.isOff();
-    }
+    public boolean isOff() { return this.state instanceof ApplianceOffState; }
 
     protected boolean performInstantAction() {
+        if (this.wasUsedThisTick) {
+            log.info(getName() + " was already used this tick. Cannot perform instant action.");
+            return false;
+        }
+
         ApplianceInterface proxy = new ApplianceProxy(this);
-        if (this.state instanceof ApplianceOffState) {
+        if (this.isOff()) {
             log.info("Auto-turning on " + getName() + " to perform action.");
             proxy.turnOn();
         }
         proxy.use();
-        return !this.isInUse();
+        //the 'use' method sets wasUsedThisTick to true, we return true to indicate success
+        return true;
     }
 
     protected boolean turnOnState() {
@@ -149,5 +151,15 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     protected boolean turnOffState() {
         this.turnOff();
         return this.state instanceof ApplianceOffState;
+    }
+
+    @Override
+    public void setUsedThisTick(boolean wasUsedThisTick) {
+        this.wasUsedThisTick = wasUsedThisTick;
+    }
+
+    @Override
+    public void resetWasUsedThisTick() {
+        this.wasUsedThisTick = false;
     }
 }

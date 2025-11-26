@@ -28,15 +28,4 @@ public class ApplianceOffState implements ApplianceState {
         log.info(appliance.getName() + " cannot be repaired while it is off and not broken.");
         return this;
     }
-
-    @Override
-    public boolean isAvailable() {
-        return true;
-    }
-
-    @Override
-    public boolean isOff() {
-        return true;
-    }
-
 }

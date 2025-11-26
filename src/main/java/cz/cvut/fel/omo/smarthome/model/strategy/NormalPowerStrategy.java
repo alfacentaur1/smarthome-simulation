@@ -9,7 +9,7 @@ public class NormalPowerStrategy implements PowerConsumptionStrategy {
 
     @Override
     public double calculateConsumption(double baseConsumption) {
-       // 1% chance of power surge doubling consumption
+       //1% chance of power surge doubling consumption
         if (random.nextDouble() < 0.01) {
             log.info("    ...POWER SURGE! Double power consumption detected.");
             return baseConsumption * 2;

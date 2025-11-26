@@ -10,11 +10,14 @@ public interface ApplianceInterface {
     void repair();
 
     boolean isAvailable();
-    boolean isInUse();
 
-    int getUsageLifetime();
     void updatePowerUsageAndLifetime();
 
+    void setUsedThisTick(boolean wasUsedThisTick);
+
+    void resetWasUsedThisTick();
+
     String getName();
+
     Room getRoom();
 }

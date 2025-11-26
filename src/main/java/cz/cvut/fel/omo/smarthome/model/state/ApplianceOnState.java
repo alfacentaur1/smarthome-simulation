@@ -27,6 +27,7 @@ public class ApplianceOnState implements ApplianceState {
         }
         log.info(appliance.getName() + " finished using.");
         appliance.completeCurrentAction();
+        appliance.setUsedThisTick(true);
         return new ApplianceOffState(); //return to Off state
     }
 
@@ -34,10 +35,5 @@ public class ApplianceOnState implements ApplianceState {
     public ApplianceState repair(Appliance appliance) {
         log.info(appliance.getName() + " cannot be repaired while it is on.");
         return this;
-    }
-
-    @Override
-    public boolean isAvailable() {
-        return true;
     }
 }
