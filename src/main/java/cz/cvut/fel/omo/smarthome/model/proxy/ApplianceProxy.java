@@ -77,18 +77,18 @@ public class ApplianceProxy implements ApplianceInterface {
     }
 
     @Override
-    public boolean isInUse() {
-        return appliance.isInUse();
-    }
-
-    @Override
-    public int getUsageLifetime() {
-        return appliance.getUsageLifetime();
-    }
-
-    @Override
     public void updatePowerUsageAndLifetime() {
         appliance.updatePowerUsageAndLifetime();
+    }
+
+    @Override
+    public void setUsedThisTick(boolean wasUsedThisTick) {
+        appliance.setUsedThisTick(wasUsedThisTick);
+    }
+
+    @Override
+    public void resetWasUsedThisTick() {
+        appliance.resetWasUsedThisTick();
     }
 
     @Override

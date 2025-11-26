@@ -2,7 +2,6 @@ package cz.cvut.fel.omo.smarthome.model.facade;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
-import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.AlarmSystem;
@@ -54,6 +53,7 @@ public class SmartHomeFacade {
             }
             this.handleEventAppliances();
             this.handleEventMembers();
+            this.resetApplianceUsedTick();
             ticks++;
         }
     }
@@ -137,6 +137,12 @@ public class SmartHomeFacade {
                     sensor.attach(appliance);
                 }
             }
+        }
+    }
+
+    private void resetApplianceUsedTick() {
+        for (Appliance appliance: house.getAllAppliances()) {
+            appliance.resetWasUsedThisTick();
         }
     }
 }

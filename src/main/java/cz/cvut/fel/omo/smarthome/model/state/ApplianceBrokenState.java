@@ -30,9 +30,4 @@ public class ApplianceBrokenState implements ApplianceState {
         log.info(appliance.getName() + " has been repaired.");
         return new ApplianceOffState();
     }
-
-    @Override
-    public boolean isBroken() {
-        return true;
-    }
 }
