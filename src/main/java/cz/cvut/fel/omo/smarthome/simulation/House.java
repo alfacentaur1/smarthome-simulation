@@ -1,7 +1,6 @@
 package cz.cvut.fel.omo.smarthome.simulation;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.*;
-import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +38,14 @@ public class House {
             appliances.addAll(room.getAppliances());
         }
         return appliances;
+    }
+
+    public List<SportsEquipment> getAllSportsEquipment() {
+        List<SportsEquipment> sportsEquipments = new ArrayList<>();
+        for (Room room : rooms) {
+            sportsEquipments.addAll(room.getSportsEquipment());
+        }
+        return sportsEquipments;
     }
 
     public void collectData(ReportVisitor visitor) {

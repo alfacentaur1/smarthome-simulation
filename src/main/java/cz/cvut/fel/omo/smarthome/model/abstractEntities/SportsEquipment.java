@@ -23,7 +23,10 @@ public abstract class SportsEquipment extends HouseholdItem {
     }
 
     public boolean isAvailable(){
-        return this.state.isAvailable();
+        return this.state instanceof SportsEquipmentNotInUseState;
     }
 
+    public void resetState(){
+        this.state = new SportsEquipmentNotInUseState();
+    }
 }

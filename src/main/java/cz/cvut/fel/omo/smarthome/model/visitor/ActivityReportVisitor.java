@@ -24,7 +24,7 @@ public class ActivityReportVisitor implements ReportVisitor {
         }
     }
 
-    @Override
+
     public void visit(HouseHoldMember member) {
         for (Event event : member.getHandledEvents()) {
             event.getItemToUse().ifPresent(item -> {
@@ -32,6 +32,11 @@ public class ActivityReportVisitor implements ReportVisitor {
                         .recordDeviceUsage(item.getName());
             });
         }
+    }
+
+    @Override
+    public void visit(Element element) {
+
     }
 
     @Override

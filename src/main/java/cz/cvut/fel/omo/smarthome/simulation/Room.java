@@ -2,7 +2,6 @@ package cz.cvut.fel.omo.smarthome.simulation;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
-import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import lombok.Getter;
 import lombok.Setter;
 

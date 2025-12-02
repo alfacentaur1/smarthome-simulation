@@ -9,7 +9,6 @@ import cz.cvut.fel.omo.smarthome.model.strategy.NormalPowerStrategy;
 import cz.cvut.fel.omo.smarthome.model.strategy.PowerConsumptionStrategy;
 import cz.cvut.fel.omo.smarthome.model.strategy.PowerSavingStrategy;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
-import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import lombok.Getter;

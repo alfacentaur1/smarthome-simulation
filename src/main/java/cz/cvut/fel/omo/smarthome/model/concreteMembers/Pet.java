@@ -64,7 +64,7 @@ public class Pet extends HouseHoldMember {
     @Override
     protected boolean tryAppliance() {
         for (HouseholdItem item : this.house.getAllHouseholdItems()) {
-            if (item instanceof PetFeeder && item instanceof Appliance appliance) {
+            if (item instanceof PetFeeder && item instanceof Appliance appliance && !appliance.isWasUsedThisTick()) { //changed before visitor
                 if (appliance.isAvailable()) {
                     if (appliance.isOff()) {
                         appliance.turnOn();

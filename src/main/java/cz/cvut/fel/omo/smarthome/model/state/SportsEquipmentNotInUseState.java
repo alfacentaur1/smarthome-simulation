@@ -10,9 +10,4 @@ public class SportsEquipmentNotInUseState implements SportsEquipmentState {
         log.info(sportsEquipment.getName() + " is now in use.");
         return new SportsEquipmentInUseState();
     }
-
-    @Override
-    public boolean isAvailable() {
-        return true;
-    }
 }

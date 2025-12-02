@@ -41,7 +41,7 @@ public class HouseConfigVisitor implements ReportVisitor {
 
     @Override
     public void getReport() {
-        try (PrintWriter writer = new PrintWriter(new FileWriter("house_config.txt"))) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter("house_data_report.txt"))) {
             writer.print(output.toString());
         } catch (IOException e) {
             e.printStackTrace();

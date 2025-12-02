@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.smarthome.model.facade;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseHoldMember;
+import cz.cvut.fel.omo.smarthome.model.abstractEntities.SportsEquipment;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.AlarmSystem;
@@ -54,6 +55,7 @@ public class SmartHomeFacade {
             this.handleEventAppliances();
             this.handleEventMembers();
             this.resetApplianceUsedTick();
+            this.resetSportsEquipment();
             ticks++;
         }
     }
@@ -143,6 +145,12 @@ public class SmartHomeFacade {
     private void resetApplianceUsedTick() {
         for (Appliance appliance: house.getAllAppliances()) {
             appliance.resetWasUsedThisTick();
+        }
+    }
+
+    public void resetSportsEquipment(){
+        for (SportsEquipment sportsEquipment : house.getAllSportsEquipment()) {
+            sportsEquipment.resetState();
         }
     }
 }

@@ -2,7 +2,6 @@ package cz.cvut.fel.omo.smarthome.model.abstractEntities;
 
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
-import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,6 +21,7 @@ public abstract class HouseholdItem implements Element {
     private Room room;
     @Getter
     private int usageLifetime;
+    private boolean wasUsedThisTick = false;
 
     public HouseholdItem(String name, String manufacturer, String model, Room room) {
         this.name = name;
