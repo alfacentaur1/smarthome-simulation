@@ -1,37 +1,35 @@
 === Activity Report ===
 Person: Diana
     Device: CoffeeMaker - Used: 1 times
-    Device: MainFridge - Used: 3 times
-    Device: KitchenBlinds - Used: 4 times
-    Device: LivingBlinds - Used: 2 times
-    Device: BedroomBlinds - Used: 2 times
-    Device: YogaMat - Used: 1 times
-Person: Rex
-    Device: Bowl1 - Used: 10 times
+    Device: KidsBlinds - Used: 1 times
+    Device: Dumbbells - Used: 1 times
+    Device: KitchenBlinds - Used: 2 times
+    Device: LivingBlinds - Used: 1 times
+    Device: BedroomBlinds - Used: 3 times
 Person: Bob
-    Device: CoffeeMaker - Used: 2 times
-    Device: AC - Used: 1 times
+    Device: CoffeeMaker - Used: 1 times
     Device: HangBoard - Used: 1 times
-    Device: BathFan - Used: 1 times
-    Device: KitchenFan - Used: 3 times
+    Device: BathFan - Used: 2 times
+    Device: PullUpBar - Used: 1 times
+    Device: Sprinklers - Used: 1 times
+    Device: Treadmill - Used: 1 times
+    Device: KitchenFan - Used: 1 times
+Person: Rex
+    Device: Bowl1 - Used: 5 times
 Person: Eve
-    Device: BedroomHeating - Used: 2 times
-    Device: BathLight - Used: 1 times
+    Device: BathLight - Used: 2 times
     Device: LivingLight - Used: 1 times
+    Device: GardenLight - Used: 2 times
     Device: TowelRail - Used: 1 times
-    Device: KidsHeating - Used: 1 times
-    Device: BedroomLight - Used: 1 times
-    Device: KidsLight - Used: 1 times
     Device: LivingHeating - Used: 1 times
+    Device: BedroomLight - Used: 2 times
     Device: GymLight - Used: 1 times
 Person: Alice
-    Device: MainFridge - Used: 1 times
-    Device: Sprinklers - Used: 5 times
-    Device: Treadmill - Used: 1 times
+    Device: MainFridge - Used: 4 times
+    Device: Sprinklers - Used: 2 times
+    Device: YogaMat - Used: 1 times
 Person: Charlie
-    Device: CoffeeMaker - Used: 1 times
+    Device: CoffeeMaker - Used: 2 times
     Device: AC - Used: 1 times
     Device: BathFan - Used: 3 times
-    Device: MainFridge - Used: 3 times
-    Device: Dumbbells - Used: 1 times
-    Device: PullUpBar - Used: 1 times
+    Device: MainFridge - Used: 2 times

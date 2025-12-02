@@ -6,7 +6,6 @@ import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
 import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceProxy;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
-import cz.cvut.fel.omo.smarthome.model.visitor.ReportVisitor;
 import cz.cvut.fel.omo.smarthome.simulation.House;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import lombok.Getter;
@@ -46,7 +45,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     }
 
 
-
+// todo add concrete visitors
     @Override
     public void accept(ReportVisitor visitor) {
         visitor.visit(this);
@@ -129,7 +128,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         List<Appliance> candidates = new ArrayList<>();
         for (HouseholdItem item : appliances) {
             if (item instanceof Appliance appliance) {
-                if (appliance.isAvailable() && isAllowedToUse(appliance)) {
+                if (appliance.isAvailable() && isAllowedToUse(appliance) && !appliance.isWasUsedThisTick()) { //changed before visitor
                     candidates.add(appliance);
                 }
             }
