@@ -5,9 +5,12 @@ import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 import cz.cvut.fel.omo.smarthome.model.observer.Subject;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
+import cz.cvut.fel.omo.smarthome.model.visitor.HouseConfigVisitorInterface;
+import cz.cvut.fel.omo.smarthome.model.visitor.Report;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.extern.java.Log;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +18,7 @@ import java.util.Optional;
 
 @Setter
 @Getter
+@Log
 public abstract class Sensor implements Subject, Element {
     protected List<Observer> observers;
 
@@ -72,8 +76,14 @@ public abstract class Sensor implements Subject, Element {
         return Optional.empty();
     }
 
-    public void accept(ReportVisitor visitor) {
-        visitor.visit(this);
+    @Override
+    public void accept(Report visitor) {
+        if (visitor instanceof HouseConfigVisitorInterface) {
+            accept((HouseConfigVisitorInterface) visitor);
+        }
     }
 
+    public void accept(HouseConfigVisitorInterface visitor) {
+        visitor.visit(this);
+    }
 }

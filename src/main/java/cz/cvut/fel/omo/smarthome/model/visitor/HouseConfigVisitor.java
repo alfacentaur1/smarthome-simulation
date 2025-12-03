@@ -7,7 +7,7 @@ import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.io.IOException;
 
-public class HouseConfigVisitor implements ReportVisitor {
+public class HouseConfigVisitor implements Report {
 
     private StringBuilder output = new StringBuilder();
 
@@ -15,17 +15,14 @@ public class HouseConfigVisitor implements ReportVisitor {
         output.append("=== HOUSE REPORT ===\n");
     }
 
-    @Override
     public void visit(Room room) {
         output.append("\nRoom: ").append(room.getName()).append("\n");
     }
 
-    @Override
     public void visit(HouseHoldMember member) {
         output.append("  Member: ").append(member.getName()).append("\n");
     }
 
-    @Override
     public void visit(HouseholdItem item) {
         if (item instanceof Appliance) {
             output.append("  Appliance: ").append(item.getName()).append("\n");
@@ -33,8 +30,6 @@ public class HouseConfigVisitor implements ReportVisitor {
             output.append("  Equipment: ").append(item.getName()).append("\n");
         }
     }
-
-    @Override
     public void visit(Sensor sensor) {
         output.append("  Sensor: ").append(sensor.getName()).append("\n");
     }

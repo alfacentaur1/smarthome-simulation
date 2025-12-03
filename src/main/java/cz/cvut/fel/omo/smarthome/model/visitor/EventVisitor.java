@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class EventVisitor implements ReportVisitor {
+public class EventVisitor implements Report, EventVisitorInterface {
 
     private final Map<EventType, EventTypeStats> stats = new HashMap<>();
     private static class EventSourceStats {

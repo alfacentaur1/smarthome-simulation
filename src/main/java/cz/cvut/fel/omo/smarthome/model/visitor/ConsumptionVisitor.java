@@ -1,27 +1,23 @@
 package cz.cvut.fel.omo.smarthome.model.visitor;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.*;
-import cz.cvut.fel.omo.smarthome.simulation.Room;
 
 import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.util.HashMap;
 import java.util.Map;
 
-public class ConsumptionVisitor implements ReportVisitor {
+public class ConsumptionVisitor implements Report, ConsumptionVisitorInterface {
     private Map<String, Double> consumptionByAppliance = new HashMap<>();
     private double totalElectricity = 0;
 
     @Override
-    public void visit(HouseholdItem item) {
-        if (item instanceof Appliance appliance) {
-            double consumption = appliance.getTotalEnergyConsumed();
-            consumptionByAppliance.put(appliance.getName(), consumption);
-            this.totalElectricity += consumption;
-        }
+    public void visit(Appliance appliance) {
+        double consumption = appliance.getTotalEnergyConsumed();
+        consumptionByAppliance.put(appliance.getName(), consumption);
+        this.totalElectricity += consumption;
     }
 
-    @Override
     public void getReport() {
         try(PrintWriter writer = new PrintWriter(new FileWriter("consumption.txt")) ) {
             writer.println("=== Consumption Report ===");
