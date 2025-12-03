@@ -47,7 +47,6 @@ public abstract class HouseholdItem implements Element {
         visitor.visit(this);
     }
 
-    // 3. Konkrétní metoda pro Config
     public void accept(HouseConfigVisitorInterface visitor) {
         visitor.visit(this);
     }
