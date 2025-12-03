@@ -5,7 +5,7 @@ import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
 import cz.cvut.fel.omo.smarthome.model.observer.Observer;
 import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceInterface;
 import cz.cvut.fel.omo.smarthome.model.proxy.ApplianceProxy;
-import cz.cvut.fel.omo.smarthome.model.visitor.Element;
+import cz.cvut.fel.omo.smarthome.model.visitor.*;
 import cz.cvut.fel.omo.smarthome.simulation.House;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import lombok.Getter;
@@ -37,17 +37,34 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         this.currentRoom = startRoom;
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();
-        this.currentRoom = startRoom;
     }
 
     public void setRoom(Room room) {
         this.currentRoom = room;
     }
 
-
-// todo add concrete visitors
     @Override
-    public void accept(ReportVisitor visitor) {
+    public void accept(Report visitor) {
+        if (visitor instanceof ActivityReportVisitorInterface) {
+            accept((ActivityReportVisitorInterface) visitor);
+        }
+        else if (visitor instanceof EventVisitorInterface) {
+            accept((EventVisitorInterface) visitor);
+        }
+        else if (visitor instanceof HouseConfigVisitorInterface) {
+            accept((HouseConfigVisitorInterface) visitor);
+        }
+    }
+
+    public void accept(ActivityReportVisitorInterface visitor) {
+        visitor.visit(this);
+    }
+
+    public void accept(EventVisitorInterface visitor) {
+        visitor.visit(this);
+    }
+
+    public void accept(HouseConfigVisitorInterface visitor) {
         visitor.visit(this);
     }
 
@@ -96,13 +113,8 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
         }
         toRoom.addMember(this);
         this.currentRoom = toRoom;
-    };
-
-    public void addPermission(Collection<Class<? extends HouseholdItem>> types) {
-        if (types != null) {
-            this.allowedItems.addAll(types);
-        }
     }
+
 
     protected boolean isAllowedToUse(HouseholdItem item) {
         return this.allowedItems.contains(item.getClass());
@@ -185,7 +197,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
             return Optional.empty();
         }
 
-        boolean actionStarted = false;
+        boolean actionStarted;
         if (dice < 0.2) {
             actionStarted = trySport();
             if (!actionStarted) {

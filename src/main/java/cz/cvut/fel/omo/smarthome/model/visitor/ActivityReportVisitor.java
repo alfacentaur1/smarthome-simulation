@@ -8,7 +8,7 @@ import java.io.PrintWriter;
 import java.util.HashMap;
 import java.util.Map;
 
-public class ActivityReportVisitor implements ReportVisitor {
+public class ActivityReportVisitor implements Report, ActivityReportVisitorInterface {
 
     private final Map<String, PersonStats> stats = new HashMap<>();
 
@@ -25,6 +25,7 @@ public class ActivityReportVisitor implements ReportVisitor {
     }
 
 
+    @Override
     public void visit(HouseHoldMember member) {
         for (Event event : member.getHandledEvents()) {
             event.getItemToUse().ifPresent(item -> {
@@ -32,11 +33,6 @@ public class ActivityReportVisitor implements ReportVisitor {
                         .recordDeviceUsage(item.getName());
             });
         }
-    }
-
-    @Override
-    public void visit(Element element) {
-
     }
 
     @Override

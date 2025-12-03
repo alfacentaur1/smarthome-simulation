@@ -2,6 +2,8 @@ package cz.cvut.fel.omo.smarthome.simulation;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.Element;
+import cz.cvut.fel.omo.smarthome.model.visitor.HouseConfigVisitorInterface;
+import cz.cvut.fel.omo.smarthome.model.visitor.Report;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -62,19 +64,17 @@ public class Room implements InfoAboutRoom, Element {
 
 
     @Override
-    public void accept(ReportVisitor visitor) {
+    public void accept(Report visitor) {
+        if (visitor instanceof HouseConfigVisitorInterface) {
+            accept((HouseConfigVisitorInterface) visitor);
+        }
+        if (householdMembers != null) householdMembers.forEach(m -> m.accept(visitor));
+        if (appliances != null) appliances.forEach(a -> a.accept(visitor));
+        if (sportsEquipment != null) sportsEquipment.forEach(s -> s.accept(visitor));
+        if (sensors != null) sensors.forEach(s -> s.accept(visitor));
+    }
+
+    public void accept(HouseConfigVisitorInterface visitor) {
         visitor.visit(this);
-        if (householdMembers != null) {
-            for (HouseHoldMember m : householdMembers) m.accept(visitor);
-        }
-        if (appliances != null) {
-            for (Appliance a : appliances) a.accept(visitor);
-        }
-        if (sportsEquipment != null) {
-            for (SportsEquipment s : sportsEquipment) s.accept(visitor);
-        }
-        if (sensors != null) {
-            for (Sensor s : sensors) s.accept(visitor);
-        }
     }
 }

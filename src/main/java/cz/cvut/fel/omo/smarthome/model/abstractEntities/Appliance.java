@@ -8,7 +8,7 @@ import cz.cvut.fel.omo.smarthome.model.state.*;
 import cz.cvut.fel.omo.smarthome.model.strategy.NormalPowerStrategy;
 import cz.cvut.fel.omo.smarthome.model.strategy.PowerConsumptionStrategy;
 import cz.cvut.fel.omo.smarthome.model.strategy.PowerSavingStrategy;
-import cz.cvut.fel.omo.smarthome.model.visitor.Element;
+import cz.cvut.fel.omo.smarthome.model.visitor.*;
 
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import lombok.Getter;
@@ -48,7 +48,15 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     }
 
     @Override
-    public void accept(ReportVisitor visitor) {
+    public void accept(Report visitor) {
+        if (visitor instanceof ConsumptionVisitorInterface) {
+            accept((ConsumptionVisitorInterface) visitor);
+        } else {
+            super.accept(visitor);
+        }
+    }
+
+    public void accept(ConsumptionVisitorInterface visitor) {
         visitor.visit(this);
     }
 
