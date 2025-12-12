@@ -11,11 +11,26 @@ import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
 import java.util.Optional;
 import java.util.Random;
 
+/**
+ * Concrete implementation of a sensor that detects humidity/moisture levels.
+ * Generates events related to leaks, showering, or dry conditions, targeting relevant appliances.
+ */
 public class HumiditySensor extends Sensor {
+    /**
+     * Constructs a new HumiditySensor.
+     *
+     * @param name The sensor's name.
+     * @param model The sensor's model.
+     * @param room The room location.
+     */
     public HumiditySensor(String name, String model, Room room) {
         super(name, model, room);
     }
 
+    /**
+     * Generates an event based on random chance.
+     * Events include {@code PIPE_LEAK}, {@code SHOWERING} (high humidity), or {@code LOW_HUMIDITY_DETECTED}.
+     */
     @Override
     public void generateEvent() {
         Random rand = new Random();
@@ -25,7 +40,7 @@ public class HumiditySensor extends Sensor {
         String description = "";
 
         if (random < 0.05) {
-            itemOpt = findApplianceInCurrentRoom(WateringSystem.class);
+            itemOpt = findApplianceInCurrentRoom(WateringSystem.class); // Assuming pipe leak might be related to watering system
             type = EventType.PIPE_LEAK;
             description = "PIPE_LEAK_DETECTED";
 

@@ -17,6 +17,11 @@ import lombok.extern.java.Log;
 
 import java.util.Optional;
 import java.util.Set;
+
+/**
+ * Concrete implementation of a {@link HouseHoldMember} representing the father/dad.
+ * Dad is typically allowed to use strength-based sports equipment and handles repairs and emergencies.
+ */
 @Log
 public class Dad extends HouseHoldMember {
     private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
@@ -29,13 +34,24 @@ public class Dad extends HouseHoldMember {
             Ventilation.class,
             WateringSystem.class
     );
+
+    /**
+     * Constructs a new Dad member, setting allowed items.
+     *
+     * @param name The member's name.
+     * @param age The member's age.
+     * @param room The starting room.
+     */
     public Dad(String name, int age, Room room) {
         super(name, age, room);
         this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
     }
 
     /**
-     * Dad's unique "brain".
+     * Dad's unique event processing logic.
+     * Handles repairs ({@code REPAIR_NEEDED}), water leaks ({@code PIPE_LEAK}), general usage, and emergencies.
+     *
+     * @param event The event to process.
      */
     @Override
     protected void processEvent(Event event) {
@@ -99,7 +115,13 @@ public class Dad extends HouseHoldMember {
         completeCurrentAction();
     }
 
-    // we are not decreasing durability when closing the main water valve
+    /**
+     * Turns off the target appliance (e.g., WateringSystem acting as a main valve).
+     * Does not decrease durability, as this is a protective action.
+     *
+     * @param wateringSystem The appliance representing the main water valve.
+     * @return true, as the action is always successful.
+     */
     private boolean closeMainWaterValve(Appliance wateringSystem) {
         ApplianceInterface proxy = new ApplianceProxy(wateringSystem);
         proxy.turnOff();
@@ -107,12 +129,23 @@ public class Dad extends HouseHoldMember {
         return true;
     }
 
+    /**
+     * Executes the repair action on the broken appliance.
+     *
+     * @param item The appliance to repair.
+     * @return true, as the repair attempt is always successful in initiating the repair process.
+     */
     private boolean repairAppliance(Appliance item) {
         log.info("    ...Dad is repairing " + item.getName() + "...");
         item.repair();
         return true;
     }
 
+    /**
+     * Attempts to generate a random appliance-related event (Shower or Coffee) if a free appliance is found.
+     *
+     * @return {@code true} if an event was generated, {@code false} otherwise.
+     */
     @Override
     protected boolean tryAppliance() {
         Optional<Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());

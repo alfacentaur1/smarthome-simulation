@@ -15,6 +15,11 @@ import lombok.extern.java.Log;
 
 import java.util.Optional;
 import java.util.Set;
+
+/**
+ * Concrete implementation of a {@link HouseHoldMember} representing the mother/mom.
+ * Mom typically handles domestic duties like cooking (fridge), watering plants, light exercise, and general access (door).
+ */
 @Log
 public class Mom extends HouseHoldMember {
     private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
@@ -25,27 +30,44 @@ public class Mom extends HouseHoldMember {
             Door.class
     );
 
+    /**
+     * Constructs a new Mom member, setting allowed items.
+     *
+     * @param name The member's name.
+     * @param age The member's age.
+     * @param startRoom The starting room.
+     */
     public Mom(String name, int age, Room startRoom) {
         super(name, age, startRoom);
         this.allowedItems.addAll(DEFAULT_ALLOWED_TYPES);
     }
 
+    /**
+     * Mom's event processing logic.
+     * Handles cooking (fridge), watering, sports, and emergencies.
+     *
+     * @param event The event to process.
+     */
     @Override
     protected void processEvent(Event event) {
         boolean actionSuccess = false;
         Optional<HouseholdItem> itemOpt = event.getItemToUse();
 
+        // 1. Move to the item's room if necessary
         if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
             moveToRoom(itemOpt.get().getRoom());
         }
+
         switch (event.getEventType()) {
             case TIME_TO_COOK:
             case TIME_TO_WATER:
+                // Use appliances (Fridge, WateringSystem)
                 if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance)
                     actionSuccess = this.useAppliance((Appliance) itemOpt.get());
                 break;
 
             case SPORTS_TIME:
+                // Use sports equipment
                 if (itemOpt.isPresent() && itemOpt.get() instanceof SportsEquipment) {
                     actionSuccess = this.useSportsEquipment((SportsEquipment) itemOpt.get());
                 }
@@ -53,6 +75,7 @@ public class Mom extends HouseHoldMember {
 
             case FIRE_ALARM:
             case BURGLAR_ALARM:
+                // Emergency: move to the source room
                 this.moveToRoom(event.getRoom());
                 actionSuccess = true;
                 break;
@@ -69,6 +92,11 @@ public class Mom extends HouseHoldMember {
         completeCurrentAction();
     }
 
+    /**
+     * Attempts to generate a random appliance-related event (Cooking or Watering) if a free appliance is found.
+     *
+     * @return {@code true} if an event was generated, {@code false} otherwise.
+     */
     @Override
     protected boolean tryAppliance() {
         Optional<Appliance> applianceOpt = getFreeAppliance(this.house.getAllHouseholdItems());

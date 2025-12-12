@@ -10,11 +10,27 @@ import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
 import java.util.Optional;
 import java.util.Random;
 
+/**
+ * Concrete implementation of a sensor that detects movement.
+ * Primarily used to detect unauthorized movement and trigger a burglar alarm.
+ */
 public class MoveSensor extends Sensor {
+    /**
+     * Constructs a new MoveSensor.
+     *
+     * @param name The sensor's name.
+     * @param model The sensor's model.
+     * @param room The room location.
+     */
     public MoveSensor(String name, String model, Room room) {
         super(name, model, room);
     }
 
+    /**
+     * Generates a {@code BURGLAR_ALARM} event based on a very small random chance,
+     * simulating unauthorized movement detection.
+     * The event targets the {@link AlarmSystem} in the current room.
+     */
     @Override
     public void generateEvent() {
         Random rand = new Random();

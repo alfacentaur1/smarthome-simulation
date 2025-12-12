@@ -16,6 +16,11 @@ import lombok.extern.java.Log;
 
 import java.util.Optional;
 import java.util.Random;
+
+/**
+ * Facade pattern implementation that simplifies the interaction with the complex smart home system.
+ * It manages the simulation loop, event generation, and coordination between sensors, members, and appliances.
+ */
 @NoArgsConstructor
 @Log
 @Setter
@@ -25,13 +30,23 @@ public class SmartHomeFacade {
     private int ticks;
 
 
+    /**
+     * Constructs the facade, setting up the house and initial observers.
+     *
+     * @param house The main house structure.
+     */
     public SmartHomeFacade(House house) {
         this.house = house;
         this.ticks = 0;
         attachObservers();
     }
 
-
+    /**
+     * Runs the main simulation loop for a specified number of ticks.
+     * The loop randomly triggers sensor events, member actions, or rare global emergency events.
+     *
+     * @param maxTicks The maximum number of simulation steps to execute.
+     */
     public void run(int maxTicks) {
         Random rand = new Random();
         while (ticks < maxTicks) {
@@ -61,24 +76,40 @@ public class SmartHomeFacade {
     }
 
 
+    /**
+     * Processes pending tasks/events for all appliances in the house.
+     */
     private void handleEventAppliances() {
         for (Appliance appliance : house.getAllAppliances()) {
             appliance.updateSimulationTick();
         }
     }
 
+    /**
+     * Processes pending tasks/events for all members in the house.
+     */
     private void handleEventMembers() {
         for (HouseHoldMember member : house.getAllMembers()) {
             member.updateSimulationTick();
         }
     }
 
+    /**
+     * Finds the designated "Garden" room for global events, falling back to "Living Room" if needed.
+     *
+     * @return The target room, or null if neither is found.
+     */
     private Room findGardenRoom() {
         return house.getRoom("Garden")
                 .orElseGet(() -> house.getRoom("Living Room")
                         .orElse(null));
     }
 
+    /**
+     * Generates and broadcasts a critical global event (Burglar or Fire Alarm).
+     *
+     * @param id The ID determining the type of global event (0 for Burglar, 1 for Fire).
+     */
     private void generateGlobalEvent(int id) {
         Room targetRoom = findGardenRoom();
         if (targetRoom == null && !house.getAllSensors().isEmpty()) {
@@ -115,6 +146,11 @@ public class SmartHomeFacade {
         }
     }
 
+    /**
+     * Broadcasts a critical event to all relevant observers: AlarmSystems, all HouseholdMembers, and all Sensors.
+     *
+     * @param event The critical {@link Event} to broadcast.
+     */
     private void broadcastEvent(Event event) {
         house.getAllAppliances().stream()
                 .filter(a -> a instanceof AlarmSystem)
@@ -128,6 +164,10 @@ public class SmartHomeFacade {
             sensor.notifyObservers(event);
         }
     }
+
+    /**
+     * Attaches all household members and local room appliances to the relevant sensors as observers.
+     */
     private void attachObservers() {
         for (Sensor sensor : house.getAllSensors()) {
             for (HouseHoldMember member : house.getAllMembers()) {
@@ -142,12 +182,18 @@ public class SmartHomeFacade {
         }
     }
 
+    /**
+     * Resets the {@code wasUsedThisTick} flag for all appliances for the next simulation step.
+     */
     private void resetApplianceUsedTick() {
         for (Appliance appliance: house.getAllAppliances()) {
             appliance.resetWasUsedThisTick();
         }
     }
 
+    /**
+     * Resets the state of all sports equipment, making them available for the next tick.
+     */
     public void resetSportsEquipment(){
         for (SportsEquipment sportsEquipment : house.getAllSportsEquipment()) {
             sportsEquipment.resetState();
