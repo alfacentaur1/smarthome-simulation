@@ -4,7 +4,22 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.SportsEquipment;
 import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
 
+/**
+ * Concrete factory implementing {@link HouseholdItemsFactory}.
+ * Responsible for creating specific {@link SportsEquipment} objects based on a type string (Factory Method pattern).
+ */
 public class SportsEquipmentFactory extends HouseholdItemsFactory{
+    /**
+     * Creates a concrete sports equipment instance based on the provided type string.
+     *
+     * @param itemType The string identifier for the equipment type (e.g., "treadmill", "jogamat").
+     * @param name The name of the equipment.
+     * @param manufacturer The manufacturer.
+     * @param model The model identifier.
+     * @param room The room location.
+     * @return A new {@link SportsEquipment} instance.
+     * @throws IllegalArgumentException if the equipment type is unknown.
+     */
     @Override
     public SportsEquipment createItem(String itemType, String name, String manufacturer, String model, Room room) {
 

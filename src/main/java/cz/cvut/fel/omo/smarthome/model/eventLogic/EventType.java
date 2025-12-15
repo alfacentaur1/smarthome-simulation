@@ -1,5 +1,8 @@
 package cz.cvut.fel.omo.smarthome.model.eventLogic;
 
+/**
+ * Enumeration defining all possible types of events that can occur in the smart home system.
+ */
 public enum EventType {
     FIRE_ALARM,
     PIPE_LEAK,
@@ -20,5 +23,5 @@ public enum EventType {
     HUNGER,
     START_KNITTING,
     STUDY,
-    EMPTY
+    EMPTY // Used as a null/placeholder type
 }

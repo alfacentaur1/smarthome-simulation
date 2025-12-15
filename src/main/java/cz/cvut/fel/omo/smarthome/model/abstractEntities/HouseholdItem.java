@@ -1,10 +1,7 @@
 package cz.cvut.fel.omo.smarthome.model.abstractEntities;
 
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
-import cz.cvut.fel.omo.smarthome.model.visitor.Element;
-import cz.cvut.fel.omo.smarthome.model.visitor.EventVisitorInterface;
-import cz.cvut.fel.omo.smarthome.model.visitor.HouseConfigVisitorInterface;
-import cz.cvut.fel.omo.smarthome.model.visitor.Report;
+import cz.cvut.fel.omo.smarthome.model.visitor.*;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,6 +10,10 @@ import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Abstract base class for all items in the household (Appliances, Sports Equipment).
+ * Implements the {@link Element} interface.
+ */
 @Getter
 @Setter
 @NoArgsConstructor
@@ -26,6 +27,14 @@ public abstract class HouseholdItem implements Element {
     private int usageLifetime;
     private boolean wasUsedThisTick = false;
 
+    /**
+     * Constructs a new HouseholdItem.
+     *
+     * @param name         the name of the item
+     * @param manufacturer the manufacturer of the item
+     * @param model        the model identifier
+     * @param room         the room where the item is located
+     */
     public HouseholdItem(String name, String manufacturer, String model, Room room) {
         this.name = name;
         this.manufacturer = manufacturer;
@@ -34,29 +43,58 @@ public abstract class HouseholdItem implements Element {
         this.usageLifetime = 10;
     }
 
-    @Override
-    public void accept(Report visitor) {
-        if (visitor instanceof EventVisitorInterface) {
-            accept((EventVisitorInterface) visitor);
-        } else if (visitor instanceof HouseConfigVisitorInterface) {
-            accept((HouseConfigVisitorInterface) visitor);
-        }
-    }
-
-    public void accept(EventVisitorInterface visitor) {
-        visitor.visit(this);
-    }
-
-    public void accept(HouseConfigVisitorInterface visitor) {
-        visitor.visit(this);
-    }
-
+    /**
+     * Repairs the item, resetting its lifetime.
+     */
     public void repair() {
         this.usageLifetime = 10;
     }
 
+    /**
+     * Resets the usage lifetime to the default value.
+     */
     public void resetUsageLifetime() {
         this.usageLifetime = 10;
     }
 
+    /**
+     * Accepts the configuration visitor.
+     *
+     * @param visitor the visitor interface
+     */
+    @Override
+    public void accept(HouseConfigVisitorInterface visitor) {
+        visitor.visit(this);
+    }
+
+    /**
+     * Accepts the event visitor.
+     *
+     * @param visitor the visitor interface
+     */
+    @Override
+    public void accept(EventVisitorInterface visitor) {
+        visitor.visit(this);
+    }
+
+    /**
+     * Accepts the consumption visitor.
+     * By default, household items do not consume energy (overridden by Appliance).
+     *
+     * @param visitor the visitor interface
+     */
+    @Override
+    public void accept(ConsumptionVisitorInterface visitor) {
+        // By default, household items do not consume energy
+    }
+    /**
+     * Accepts the activity report visitor.
+     * Items are not active participants, so they are ignored by this visitor.
+     *
+     * @param visitor the visitor interface
+     */
+    @Override
+    public void accept(ActivityReportVisitorInterface visitor) {
+        // Not relevant for items
+    }
 }

@@ -10,11 +10,26 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 import java.util.Optional;
 import java.util.Random;
 
+/**
+ * Concrete implementation of a sensor that detects external wind speed.
+ * Generates events when high wind is detected, primarily targeting smart {@link Blinds}.
+ */
 public class WindSensor extends Sensor {
+    /**
+     * Constructs a new WindSensor.
+     *
+     * @param name The sensor's name.
+     * @param model The sensor's model.
+     * @param room The room location.
+     */
     public WindSensor(String name, String model, Room room) {
         super(name, model, room);
     }
 
+    /**
+     * Generates a {@code HIGH_WIND_DETECTED} event based on random chance.
+     * The event targets {@link Blinds} in the current room, prompting them to close for protection.
+     */
     @Override
     public void generateEvent() {
         Random rand = new Random();

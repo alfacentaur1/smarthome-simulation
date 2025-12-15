@@ -8,10 +8,15 @@ import cz.cvut.fel.omo.smarthome.simulation.House;
 import cz.cvut.fel.omo.smarthome.simulation.Simulation;
 import lombok.extern.java.Log;
 
+/**
+ * Main entry point for the Smart Home simulation.
+ * Configures the simulation, runs it, and generates reports using Visitors.
+ */
 @Log
 public class StartSimulation {
     private static int ticks = 50;
     private static String fileName = "config.txt";
+
     public static void main(String[] args) {
 
         // 3. Run Simulation
@@ -25,24 +30,25 @@ public class StartSimulation {
         log.info(">> Generating Reports...");
 
         // A. Configuration Report
+        HouseConfigVisitor configVisitor = new HouseConfigVisitor();
+        house.accept(configVisitor);
+        configVisitor.getReport();
 
         // B. Event Report
         EventVisitor eventVisitor = new EventVisitor();
-        house.collectData(eventVisitor);
+        house.accept(eventVisitor);
         eventVisitor.getReport();
 
         // C. Consumption Report
         ConsumptionVisitor consumptionVisitor = new ConsumptionVisitor();
-        house.collectData(consumptionVisitor);
+        house.accept(consumptionVisitor);
         consumptionVisitor.getReport();
 
         // D. Activity Report
         ActivityReportVisitor activityVisitor = new ActivityReportVisitor();
-        house.collectData(activityVisitor);
+        house.accept(activityVisitor);
         activityVisitor.getReport();
 
         log.info(">> Reports generated in project root folder.");
-
     }
-
 }
