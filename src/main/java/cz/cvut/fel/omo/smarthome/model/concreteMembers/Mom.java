@@ -23,7 +23,7 @@ import java.util.Set;
 @Log
 public class Mom extends HouseHoldMember {
     private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
-            JogaMat.class,
+            YogaMat.class,
             Treadmill.class,
             Fridge.class,
             WateringSystem.class,

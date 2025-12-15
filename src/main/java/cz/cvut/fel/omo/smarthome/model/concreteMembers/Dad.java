@@ -28,7 +28,7 @@ public class Dad extends HouseHoldMember {
             PullUpBar.class,
             Dumbbells.class,
             HangBoard.class,
-            JogaMat.class,
+            YogaMat.class,
             Treadmill.class,
             CoffeeMachine.class,
             Ventilation.class,

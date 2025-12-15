@@ -9,7 +9,7 @@ import lombok.extern.java.Log;
  * Represents a concrete Smart Watering System appliance (e.g., automated sprinkler controller or drip irrigation)
  * in the smart home.
  * <p>
- * This appliance manages indoor or outdoor hydration by switching its state (ON/OFF)
+ * This appliance manages indoor or outdoor plant hydration by switching its state (ON/OFF)
  * based on soil moisture or humidity sensor readings.
  */
 @Log

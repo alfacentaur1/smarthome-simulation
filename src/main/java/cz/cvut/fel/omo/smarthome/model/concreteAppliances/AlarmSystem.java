@@ -66,5 +66,4 @@ public class AlarmSystem extends Appliance {
         // Action completed, frees up the appliance for the next tick
         completeCurrentAction();
     }
-
 }
