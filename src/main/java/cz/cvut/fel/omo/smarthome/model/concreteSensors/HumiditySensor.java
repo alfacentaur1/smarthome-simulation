@@ -40,7 +40,7 @@ public class HumiditySensor extends Sensor {
         String description = "";
 
         if (random < 0.05) {
-            itemOpt = findApplianceInCurrentRoom(WateringSystem.class); // Assuming pipe leak might be related to watering system
+            itemOpt = findApplianceInCurrentRoom(WateringSystem.class);
             type = EventType.PIPE_LEAK;
             description = "PIPE_LEAK_DETECTED";
 

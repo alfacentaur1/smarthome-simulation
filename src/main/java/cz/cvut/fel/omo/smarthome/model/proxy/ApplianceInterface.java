@@ -38,7 +38,7 @@ public interface ApplianceInterface {
     void setUsedThisTick(boolean wasUsedThisTick);
 
     /** Resets the usage flag at the start of a new simulation tick. */
-    void resetUsedThisTick();
+    void resetWasUsedThisTick();
 
     /**
      * Gets the name of the appliance.
