@@ -4,18 +4,18 @@ import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.SportsEquipment;
 
 /**
- * Concrete implementation of {@link SportsEquipment} representing a yoga/joga mat.
+ * Concrete implementation of {@link SportsEquipment} representing a yoga mat.
  */
-public class JogaMat extends SportsEquipment {
+public class YogaMat extends SportsEquipment {
     /**
-     * Constructs a new JogaMat instance.
+     * Constructs a new YogaMat instance.
      *
      * @param name The name of the equipment.
      * @param manufacturer The manufacturer.
      * @param model The model identifier.
      * @param room The room location.
      */
-    public JogaMat(String name, String manufacturer, String model, Room room) {
+    public YogaMat(String name, String manufacturer, String model, Room room) {
         super(name, manufacturer, model, room);
     }
 

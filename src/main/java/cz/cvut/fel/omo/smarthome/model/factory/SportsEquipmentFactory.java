@@ -26,7 +26,7 @@ public class SportsEquipmentFactory extends HouseholdItemsFactory{
         return switch (itemType.toLowerCase()) {
             case "treadmill" -> new Treadmill(name, manufacturer, model, room);
             case "hangboard" -> new HangBoard(name, manufacturer, model, room);
-            case "jogamat" -> new JogaMat(name, manufacturer, model, room);
+            case "jogamat" -> new YogaMat(name, manufacturer, model, room);
             case "pullupbar" -> new PullUpBar(name, manufacturer, model, room);
             case "dumbbells" -> new Dumbbells(name, manufacturer, model, room);
             default -> throw new IllegalArgumentException("Unknown sports equipment type: " + itemType);
