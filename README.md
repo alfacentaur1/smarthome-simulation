@@ -57,69 +57,73 @@ Architektura systému je založena na **objektově orientovaném návrhu (OOP)**
 ## Use Case Diagram
 ![img_1.png](img_1.png)
 
-## 3. User Manual
+## 3. Uživatelská příručka
 
-### Simulation Concept
-This application is a **discrete tick-based simulation**. This means time does not flow continuously but in specific steps (ticks).
-*   **1 Tick** represents a unit of time defined by you (the user).
-*   It is up to you to decide if 1 tick equals 1 minute, 15 minutes, or 1 hour.
-*   **Important:** All configuration parameters (power consumption, duration) must be aligned with your chosen time unit.
+### Koncept simulace
+Tato aplikace je **diskrétní simulace založená na krocích (ticích)**. Simulace neprobíhá "spojitě" v čase, ale v konkrétních krocích.
+*   **1 Tik** představuje časovou jednotku definovanou uživatelem.
+*   Je na vás, zda 1 tik odpovídá 1 minutě, 15 minutám nebo 1 hodině.
+*   **Důležité:** Všechny konfigurační parametry (spotřeba energie, trvání simulace) musí být sladěny s Vámi zvolenou časovou jednotkou.
 
-### Customizing the Simulation
-To tailor the simulation to your specific scenario, you will need to modify specific Java files in the source code.
+**Tip pro ladění času:**
+Pro jemné doladění časové jednotky doporučujeme po spuštění simulace zkontrolovat soubor `activity.txt`. Zde uvidíte, kolik akcí jednotliví členové domácnosti vykonali. Pokud se vám zdá, že toho stihli příliš málo nebo naopak nereálně mnoho na Vámi zamýšlený časový úsek (např. 1 den), upravte délku trvání simulace nebo interpretaci jednoho tiku.
 
-#### 1. Changing Simulation Duration
-To change how long the simulation runs, modify the main simulation loop.
-*   **File:** `src/main/java/.../simulation/StartSimulation.java` (or the file containing your `main` method).
-*   **Action:** Change the loop condition (e.g., `for (int i = 0; i < 100; i++)`).
-    *   *Example:* If you decide 1 tick = 1 hour and you want to simulate a week, set the loop to `24 * 7 = 168` ticks.
+### Přizpůsobení simulace
+Chcete-li simulaci přizpůsobit vašemu konkrétnímu scénáři, budete muset upravit specifické Java soubory ve zdrojovém kódu.
 
-#### 2. Adjusting Power Consumption
-Power consumption is calculated per tick. You must adjust these values based on what "1 tick" represents to you.
-*   **File:** Specific concrete appliance classes (e.g., `src/main/java/.../concreteAppliances/Fridge.java`, `AlarmSystem.java`, etc.).
-*   **Action:** Modify the static constant (e.g., `ALARM_POWER_CONSUMPTION`).
-    *   *Logic:* If 1 tick = 1 hour, enter the device's kWh consumption. If 1 tick = 1 minute, divide the hourly consumption by 60.
+#### 1. Změna délky simulace
+Chcete-li změnit, jak dlouho simulace běží, upravte hlavní smyčku simulace.
+*   **Soubor:** `src/main/java/.../simulation/StartSimulation.java`.
+*   **Akce:** Změňte podmínku smyčky (např. `for (int i = 0; i < 100; i++)`).
+    *   *Příklad:* Pokud se rozhodnete, že 1 tik = 1 hodina a chcete simulovat týden, nastavte smyčku na `24 * 7 = 168` tiků.
 
-#### 3. Power Saving Threshold
-The system automatically switches appliances to a power-saving strategy if total consumption exceeds a certain limit.
-*   **File:** `src/main/java/.../abstractEntities/Appliance.java`
-*   **Action:** Modify `private static final int POWER_SAVING_THRESHOLD = 25;`.
-    *   Adjust this value to fit the scale of your simulation (e.g., increase it if you are simulating a large mansion with high-consumption devices).
+#### 2. Úprava spotřeby energie
+Spotřeba energie se počítá za jeden tik. Tyto hodnoty musíte upravit podle toho, co pro vás "1 tik" představuje.
+*   **Soubor:** Konkrétní třídy spotřebičů (např. `src/main/java/.../concreteAppliances/Fridge.java`, `AlarmSystem.java` atd.).
+*   **Akce:** Upravte statickou konstantu (např. `ALARM_POWER_CONSUMPTION`).
+    *   *Logika:* Pokud 1 tik = 1 hodina, zadejte spotřebu zařízení v kWh. Pokud 1 tik = 1 minuta, vydělte hodinovou spotřebu 60.
 
-### Configuration File Guide (`config.txt`)
-The simulation loads the house structure from `config.txt`. The file uses a CSV-like format. Below are the supported keywords and their required parameters.
+#### 3. Práh úspory energie (Power Saving Threshold)
+Systém automaticky přepne spotřebiče do úsporného režimu, pokud celková spotřeba překročí určitý limit.
+*   **Soubor:** `src/main/java/.../abstractEntities/Appliance.java`
+*   **Akce:** Upravte `private static final int POWER_SAVING_THRESHOLD = 25;`.
+    *   Upravte tuto hodnotu tak, aby odpovídala měřítku vaší simulace (např. zvyšte ji, pokud simulujete velké sídlo se spotřebiči s vysokou spotřebou).
 
-**General Rules:**
-*   Each line represents one entity.
-*   Parameters are separated by commas `,`.
-*   Entities are added to the last defined `ROOM`.
+### Průvodce konfiguračním souborem (`config.txt`)
+Simulace načítá strukturu domu ze souboru `config.txt`. Soubor používá formát podobný CSV. Níže jsou uvedena podporovaná klíčová slova a jejich povinné parametry.
 
-**Keywords:**
+**Obecná pravidla:**
+*   Každý řádek představuje jednu entitu.
+*   Parametry jsou odděleny čárkami `,`.
+*   Entity jsou přidány do naposledy definované místnosti (`ROOM`).
 
-1.  **ROOM**
-    *   Defines a new room context. All subsequent items are placed here until a new ROOM is defined.
-    *   Format: `ROOM, [Room Name], [Size]`
-    *   *Example:* `ROOM, Kitchen, 25`
+**Klíčová slova:**
 
-2.  **MEMBER**
-    *   Adds a person or pet to the room.
-    *   Format: `MEMBER, [Role], [Name], [Age]`
-    *   *Example:* `MEMBER, Mom, Alice, 40`
+1.  **ROOM (Místnost)**
+    *   Definuje nový kontext místnosti. Všechny následující položky jsou umístěny zde, dokud není definována nová ROOM.
+    *   Formát: `ROOM, [Název místnosti], [Velikost v metrech čtverčních]`
+    *   *Příklad:* `ROOM, Kitchen, 25`
 
-3.  **APPLIANCE**
-    *   Adds an electrical appliance.
-    *   Format: `APPLIANCE, [Type], [Name], [Manufacturer], [Model]`
-    *   *Supported Types:* `fridge`, `heating`, `coffeemachine`, `blinds`, `alarmsystem`, `door`, `lightningsystem`, `petfeeder`, `ventilation`, `wateringsystem`.
-    *   *Example:* `APPLIANCE, fridge, MainFridge, Samsung, CoolMax`
+2.  **MEMBER (Člen domácnosti)**
+    *   Přidá osobu nebo zvíře do místnosti.
+    *   Formát: `MEMBER, [Role v rodině], [Jméno], [Věk]`
+    *Podporované role v rodině:* `Dad`, `Mom`, `Son`, `Daughter`, `Granny`, `Pet`
+    *   *Příklad:* `MEMBER, Mom, Alice, 40`
 
-4.  **SENSOR**
-    *   Adds a sensor to the room.
-    *   Format: `SENSOR, [Type], [Name], [Manufacturer]`
-    *   *Supported Types:* `SmokeSensor`, `TimeSensor`, `TemperatureInsideSensor`, `LightSensor`, `HumiditySensor`, `WindSensor`, `MoveSensor`.
-    *   *Example:* `SENSOR, SmokeSensor, SmokeDetector, Basic`
+3.  **APPLIANCE (Spotřebič)**
+    *   Přidá elektrický spotřebič.
+    *   Formát: `APPLIANCE, [Typ], [Název], [Výrobce], [Model]`
+    *   *Podporované typy:* `fridge`, `heating`, `coffeemachine`, `blinds`, `alarmsystem`, `door`, `lightningsystem`, `petfeeder`, `ventilation`, `wateringsystem`.
+    *   *Příklad:* `APPLIANCE, fridge, MainFridge, Samsung, CoolMax`
 
-5.  **EQUIPMENT**
-    *   Adds sports equipment (non-electrical).
-    *   Format: `EQUIPMENT, [Type], [Name], [Manufacturer], [SpecificParam]`
-    *   *Supported Types:* `dumbbells`, `treadmill`, `pullupbar`, `jogamat`, `hangboard`.
-    *   *Example:* `EQUIPMENT, dumbbells, Dumbbells, Decathlon, 5kg`
+4.  **SENSOR (Senzor)**
+    *   Přidá senzor do místnosti.
+    *   Formát: `SENSOR, [Typ], [Název], [Výrobce]`
+    *   *Podporované typy:* `SmokeSensor`, `TimeSensor`, `TemperatureInsideSensor`, `LightSensor`, `HumiditySensor`, `WindSensor`, `MoveSensor`.
+    *   *Příklad:* `SENSOR, SmokeSensor, SmokeDetector, Basic`
+
+5.  **EQUIPMENT (Vybavení)**
+    *   Přidá sportovní vybavení (neelektrické).
+    *   Formát: `EQUIPMENT, [Typ], [Název], [Výrobce], [SpecifickýParametr]`
+    *   *Podporované typy:* `dumbbells`, `treadmill`, `pullupbar`, `jogamat`, `hangboard`.
+    *   *Příklad:* `EQUIPMENT, dumbbells, Dumbbells, Decathlon, 5kg`
