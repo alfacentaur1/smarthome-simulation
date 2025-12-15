@@ -107,7 +107,7 @@ Simulace načítá strukturu domu ze souboru `config.txt`. Soubor používá for
 2.  **MEMBER (Člen domácnosti)**
     *   Přidá osobu nebo zvíře do místnosti.
     *   Formát: `MEMBER, [Role v rodině], [Jméno], [Věk]`
-    *Podporované role v rodině:* `Dad`, `Mom`, `Son`, `Daughter`, `Granny`, `Pet`
+    *   Podporované role v rodině:* `Dad`, `Mom`, `Son`, `Daughter`, `Granny`, `Pet`
     *   *Příklad:* `MEMBER, Mom, Alice, 40`
 
 3.  **APPLIANCE (Spotřebič)**
