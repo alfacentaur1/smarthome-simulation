@@ -62,11 +62,11 @@ Architektura systému je založena na **objektově orientovaném návrhu (OOP)**
 ### Koncept simulace
 Tato aplikace je **diskrétní simulace založená na krocích (ticích)**. Simulace neprobíhá "spojitě" v čase, ale v konkrétních krocích.
 *   **1 Tik** představuje časovou jednotku definovanou uživatelem.
-*   Je na vás, zda 1 tik odpovídá 1 minutě, 15 minutám nebo 1 hodině.
+*   Je na Vás, zda 1 tik odpovídá 1 minutě, 15 minutám nebo 1 hodině.
 *   **Důležité:** Všechny konfigurační parametry (spotřeba energie, trvání simulace) musí být sladěny s Vámi zvolenou časovou jednotkou.
 
 **Tip pro ladění času:**
-Pro jemné doladění časové jednotky doporučujeme po spuštění simulace zkontrolovat soubor `activity.txt`. Zde uvidíte, kolik akcí jednotliví členové domácnosti vykonali. Pokud se vám zdá, že toho stihli příliš málo nebo naopak nereálně mnoho na Vámi zamýšlený časový úsek (např. 1 den), upravte délku trvání simulace nebo interpretaci jednoho tiku.
+Pro jemné doladění časové jednotky doporučujeme po spuštění simulace zkontrolovat soubor `activity.txt`. Zde uvidíte, kolik akcí jednotliví členové domácnosti vykonali. Pokud se vám zdá, že toho stihli příliš málo nebo naopak nereálně mnoho na Vámi zamýšlený časový úsek (např. 1 den), upravte délku trvání simulace.
 
 ### Přizpůsobení simulace
 Chcete-li simulaci přizpůsobit vašemu konkrétnímu scénáři, budete muset upravit specifické Java soubory ve zdrojovém kódu.
@@ -107,7 +107,7 @@ Simulace načítá strukturu domu ze souboru `config.txt`. Soubor používá for
 2.  **MEMBER (Člen domácnosti)**
     *   Přidá osobu nebo zvíře do místnosti.
     *   Formát: `MEMBER, [Role v rodině], [Jméno], [Věk]`
-    *   Podporované role v rodině:* `Dad`, `Mom`, `Son`, `Daughter`, `Granny`, `Pet`
+    *   *Podporované role v rodině:* `Dad`, `Mom`, `Son`, `Daughter`, `Granny`, `Pet`
     *   *Příklad:* `MEMBER, Mom, Alice, 40`
 
 3.  **APPLIANCE (Spotřebič)**
