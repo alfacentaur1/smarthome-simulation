@@ -112,7 +112,7 @@ public class ApplianceProxy implements ApplianceInterface {
 
     /** Delegates to the real appliance. */
     @Override
-    public void resetUsedThisTick() {
+    public void resetWasUsedThisTick() { 
         appliance.resetWasUsedThisTick();
     }
 

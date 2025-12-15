@@ -288,6 +288,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
     /**
      * Resets the usage flag at the beginning of a new simulation tick.
      */
+    @Override
     public void resetWasUsedThisTick() {
         this.wasUsedThisTick = false;
     }

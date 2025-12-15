@@ -63,7 +63,7 @@ public class SmartHomeFacade {
                     member.generateEvent();
                 }
             }
-            else if(random>0.998 ) {
+            else if(random>0.9999 ) {
                 int eventId = rand.nextInt(2);
                 generateGlobalEvent(eventId);
             }
@@ -113,7 +113,7 @@ public class SmartHomeFacade {
     private void generateGlobalEvent(int id) {
         Room targetRoom = findGardenRoom();
         if (targetRoom == null && !house.getAllSensors().isEmpty()) {
-            targetRoom = house.getAllSensors().get(0).getRoom();
+            targetRoom = house.getAllSensors().getFirst().getRoom();
         }
 
         switch (id) {
@@ -154,7 +154,7 @@ public class SmartHomeFacade {
     private void broadcastEvent(Event event) {
         house.getAllAppliances().stream()
                 .filter(a -> a instanceof AlarmSystem)
-                .forEach(alarm -> ((AlarmSystem) alarm).update(event));
+                .forEach(alarm -> (alarm).update(event));
 
         for (HouseHoldMember member : house.getAllMembers()) {
             member.update(event);
