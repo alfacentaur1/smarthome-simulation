@@ -44,12 +44,12 @@ public class HumiditySensor extends Sensor {
             type = EventType.PIPE_LEAK;
             description = "PIPE_LEAK_DETECTED";
 
-        } else if (random < 0.1) {
+        } else if (random < 0.07) {
             itemOpt = findApplianceInCurrentRoom(Ventilation.class);
             type = EventType.SHOWERING;
             description = "SHOWER_HUMIDITY_HIGH";
 
-        } else if (random < 0.15) {
+        } else if (random < 0.1) {
             itemOpt = findApplianceInCurrentRoom(WateringSystem.class);
             type = EventType.LOW_HUMIDITY_DETECTED;
             description = "GARDEN_HUMIDITY_LOW";
