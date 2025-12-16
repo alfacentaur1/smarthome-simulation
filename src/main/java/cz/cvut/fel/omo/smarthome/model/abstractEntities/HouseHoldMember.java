@@ -203,11 +203,10 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
      */
     protected Optional<SportsEquipment> getFreeSportsEquipment(List<HouseholdItem> sportsEquipments) {
         for (HouseholdItem item : sportsEquipments) {
-            if (item instanceof SportsEquipment equipment) {
-                if (equipment.isAvailable() && isAllowedToUse(equipment)) {
+            if (item instanceof SportsEquipment equipment && equipment.isAvailable() && isAllowedToUse(equipment)) {
                     return Optional.of(equipment);
                 }
-            }
+
         }
         return empty();
     }
@@ -222,12 +221,10 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
     protected Optional<Appliance> getFreeAppliance(List<HouseholdItem> appliances) {
         List<Appliance> candidates = new ArrayList<>();
         for (HouseholdItem item : appliances) {
-            if (item instanceof Appliance appliance) {
-                // Must be available (On/Off) and not used in this specific tick
-                if (appliance.isAvailable() && isAllowedToUse(appliance) && !appliance.isWasUsedThisTick()) {
+            if (item instanceof Appliance appliance && appliance.isAvailable() && isAllowedToUse(appliance) && !appliance.isWasUsedThisTick()) {
                     candidates.add(appliance);
                 }
-            }
+
         }
         if (candidates.isEmpty()) {
             return Optional.empty();
@@ -285,31 +282,22 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
      */
     public Optional<Event> generateEvent() {
         Random rand = new Random();
-        if (this.isInAction) {
-            return Optional.empty();
-        }
-
         double dice = rand.nextDouble();
         // Small chance the member just chills and does nothing this tick.
-        if (dice > 0.4) {
+        if (dice > 0.4 || this.house == null || this.isInAction) {
             return Optional.empty();
         }
-
-        if (this.house == null) {
-            return Optional.empty();
-        }
-
         boolean actionStarted;
         // Randomly prioritize either sport or appliance usage
         if (dice < 0.2) {
             actionStarted = trySport();
             if (!actionStarted) {
-                actionStarted = tryAppliance();
+                tryAppliance();
             }
         } else {
             actionStarted = tryAppliance();
             if (!actionStarted) {
-                actionStarted = trySport();
+                trySport();
             }
         }
         return Optional.empty(); // The action was handled internally by calling update/processEvent
@@ -327,7 +315,7 @@ public abstract class HouseHoldMember implements MemberActions, Observer, Elemen
             Event sportEvent = new Event(
                     "SPORTS_ACTIVITY",
                     equipmentOpt.get().getRoom(),
-                    10, // Activity duration
+                    10,
                     EventType.SPORTS_TIME,
                     Optional.of(equipmentOpt.get())
             );

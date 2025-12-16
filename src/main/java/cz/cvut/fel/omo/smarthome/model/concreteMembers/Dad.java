@@ -85,14 +85,12 @@ public class Dad extends HouseHoldMember {
                     actionSuccess = this.repairAppliance((Appliance) itemOpt.get());
                 break;
 
-            case COFFEE_READY:
-            case SHOWERING:
+            case COFFEE_READY, SHOWERING:
                 if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance)
                     actionSuccess = this.useAppliance((Appliance) itemOpt.get());
                 break;
 
-            case FIRE_ALARM:
-            case BURGLAR_ALARM:
+            case FIRE_ALARM, BURGLAR_ALARM:
                 this.moveToRoom(event.getRoom());
                 actionSuccess = true;
                 break;

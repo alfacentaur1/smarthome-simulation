@@ -31,7 +31,7 @@ public class HouseConfigReader {
      * @return The fully constructed {@link House} object.
      */
     public House loadHouse(String filename) {
-        HouseBuilder builder = new HouseBuilder("Smart House", "Configured Location");
+        HouseBuilder builder = new HouseBuilder("My Smart Home", "1234 Elm Street");
         Room currentRoom = null;
         int lineNumber = 0;
 
@@ -62,7 +62,7 @@ public class HouseConfigReader {
 
                             currentRoom = new Room(roomName, area,
                                     new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), null);
-                            builder.addRoom(currentRoom);
+                            builder = builder.addRoom(currentRoom);
                         }
                         case "MEMBER" -> {
                             ensureRoomExists(currentRoom, lineNumber);
@@ -70,7 +70,7 @@ public class HouseConfigReader {
                             validateLength(parts, 4, lineNumber, "MEMBER");
 
                             HouseHoldMember member = createMember(parts[1], parts[2], parseIntSafe(parts[3], lineNumber), currentRoom);
-                            builder.addMember(member);
+                            builder = builder.addMember(member);
                         }
                         case "APPLIANCE" -> {
                             ensureRoomExists(currentRoom, lineNumber);
@@ -78,7 +78,7 @@ public class HouseConfigReader {
                             validateLength(parts, 5, lineNumber, "APPLIANCE");
 
                             Appliance app = (Appliance) appFactory.createItem(parts[1], parts[2], parts[3], parts[4], currentRoom);
-                            builder.addAppliance(app);
+                            builder = builder.addAppliance(app);
                         }
                         case "EQUIPMENT" -> {
                             ensureRoomExists(currentRoom, lineNumber);
@@ -86,7 +86,7 @@ public class HouseConfigReader {
                             validateLength(parts, 5, lineNumber, "EQUIPMENT");
 
                             SportsEquipment equip = sportFactory.createItem(parts[1], parts[2], parts[3], parts[4], currentRoom);
-                            builder.addSportsEquipment(equip);
+                            builder = builder.addSportsEquipment(equip);
                         }
                         case "SENSOR" -> {
                             ensureRoomExists(currentRoom, lineNumber);
@@ -94,7 +94,7 @@ public class HouseConfigReader {
                             validateLength(parts, 4, lineNumber, "SENSOR");
 
                             Sensor sensor = createSensor(parts[1], parts[2], parts[3], currentRoom);
-                            builder.addSensor(sensor);
+                            builder = builder.addSensor(sensor);
                         }
                         default -> log.warning("Line " + lineNumber + ": Unknown entity type '" + type + "'. Skipping.");
                     }
