@@ -75,7 +75,7 @@ Chcete-li simulaci přizpůsobit vašemu konkrétnímu scénáři, budete muset 
 Chcete-li změnit, jak dlouho simulace běží, upravte hlavní smyčku simulace.
 * **Soubor:** `src/main/java/.../smarthome/StartSimulation.java`.
 * **Akce:** Změňte proměnnou TICKS (např. `private static final int TICKS = 50;`).
-    * *Příklad:* Pokud se rozhodnete, že 1 tik = 1 hodina a chcete simulovat týden, nastavte smyčku na `24 * 7 = 168` tiků.
+    * *Příklad:* Pokud se rozhodnete, že 1 tik = 1 hodina a chcete simulovat týden, nastavte proměnnou na `24 * 7 = 168` tiků.
 
 #### 2. Úprava spotřeby energie
 Spotřeba energie se počítá za jeden tik. Tyto hodnoty musíte upravit podle toho, co pro vás "1 tik" představuje.
