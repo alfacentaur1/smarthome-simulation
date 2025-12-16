@@ -14,7 +14,7 @@ import lombok.extern.java.Log;
 public class AlarmSystem extends Appliance {
 
     /** The base power consumption of the alarm system (0.30 kWh). */
-    private static final double ALARM_POWER_CONSUMPTION = 0.30;
+    private static final double ALARM_POWER_CONSUMPTION = 0.1;
 
     /**
      * Constructs a new AlarmSystem and sets its state to Always On.
@@ -37,7 +37,7 @@ public class AlarmSystem extends Appliance {
      */
     @Override
     protected void processEvent(Event event) {
-        boolean actionSuccess = false;
+        boolean actionSuccess;
 
         switch (event.getEventType()) {
             case BURGLAR_ALARM, FIRE_ALARM:
