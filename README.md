@@ -58,7 +58,6 @@ Architektura systému je založena na **objektově orientovaném návrhu (OOP)**
 ![img_1.png](img_1.png)
 
 ## 3. Uživatelská příručka
-Javadoc: https://alfacentaur1.github.io/omo_objectModel/
 
 ### Koncept simulace
 Tato aplikace je **diskrétní simulace založená na krocích (ticích)**. Simulace neprobíhá "spojitě" v čase, ale v konkrétních krocích.
