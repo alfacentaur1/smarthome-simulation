@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.smarthome.simulation;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.*;
 import cz.cvut.fel.omo.smarthome.model.visitor.*;
+import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +16,13 @@ import java.util.Optional;
 public class House implements Element {
     private String name;
     private String location;
+    /**
+     * -- GETTER --
+     *  Returns the list of all rooms in the house.
+     *
+     * @return List of Room objects.
+     */
+    @Getter
     private List<Room> rooms = new ArrayList<>();
 
     /**

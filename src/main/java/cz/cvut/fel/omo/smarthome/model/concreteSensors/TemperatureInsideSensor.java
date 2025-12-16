@@ -28,17 +28,6 @@ public class TemperatureInsideSensor extends Sensor {
     }
 
     /**
-     * Overrides the default notifyObservers to prevent notifications, as the logic
-     * is moved to the {@code generateEvent} method in this specific implementation.
-     *
-     * @param event The event to broadcast (ignored here).
-     */
-    @Override
-    public void notifyObservers(Event event) {
-
-    }
-
-    /**
      * Generates events based on random chance, simulating temperature fluctuations.
      * Events include {@code TEMPERATURE_LOW} (targets heating) and {@code TEMPERATURE_HIGH} (targets ventilation).
      */

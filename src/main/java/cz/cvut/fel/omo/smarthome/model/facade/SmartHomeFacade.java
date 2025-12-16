@@ -112,8 +112,21 @@ public class SmartHomeFacade {
      */
     private void generateGlobalEvent(int id) {
         Room targetRoom = findGardenRoom();
+
         if (targetRoom == null && !house.getAllSensors().isEmpty()) {
             targetRoom = house.getAllSensors().getFirst().getRoom();
+        }
+
+        // Fallback to a RANDOM room if the specific ones are missing
+        if (targetRoom == null && !house.getRooms().isEmpty()) {
+            Random rand = new Random();
+            targetRoom = house.getRooms().get(rand.nextInt(house.getRooms().size()));
+        }
+
+        // If targetRoom is still null (e.g., empty house), don't generate global event to prevent crash.
+        if (targetRoom == null) {
+            log.warning("Skipping Global Event: No valid room found to target.");
+            return;
         }
 
         switch (id) {
@@ -142,7 +155,6 @@ public class SmartHomeFacade {
             default -> {
                 log.info("Bad global event id");
             }
-
         }
     }
 

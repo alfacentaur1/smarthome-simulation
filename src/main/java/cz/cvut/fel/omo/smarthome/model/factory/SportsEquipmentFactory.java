@@ -12,7 +12,7 @@ public class SportsEquipmentFactory extends HouseholdItemsFactory{
     /**
      * Creates a concrete sports equipment instance based on the provided type string.
      *
-     * @param itemType The string identifier for the equipment type (e.g., "treadmill", "jogamat").
+     * @param itemType The string identifier for the equipment type (e.g., "treadmill", "yogamat").
      * @param name The name of the equipment.
      * @param manufacturer The manufacturer.
      * @param model The model identifier.
@@ -26,7 +26,7 @@ public class SportsEquipmentFactory extends HouseholdItemsFactory{
         return switch (itemType.toLowerCase()) {
             case "treadmill" -> new Treadmill(name, manufacturer, model, room);
             case "hangboard" -> new HangBoard(name, manufacturer, model, room);
-            case "jogamat" -> new YogaMat(name, manufacturer, model, room);
+            case "yogamat" -> new YogaMat(name, manufacturer, model, room);
             case "pullupbar" -> new PullUpBar(name, manufacturer, model, room);
             case "dumbbells" -> new Dumbbells(name, manufacturer, model, room);
             default -> throw new IllegalArgumentException("Unknown sports equipment type: " + itemType);

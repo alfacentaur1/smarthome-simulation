@@ -7,7 +7,7 @@ import cz.cvut.fel.omo.smarthome.model.abstractEntities.SportsEquipment;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Door;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.HeatingSystem;
-import cz.cvut.fel.omo.smarthome.model.concreteAppliances.LightningSystem;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.LightingSystem;
 import cz.cvut.fel.omo.smarthome.model.concreteEquipment.*;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
@@ -25,7 +25,7 @@ public class Granny extends HouseHoldMember {
     private static final Set<Class<? extends HouseholdItem>> DEFAULT_ALLOWED_TYPES = Set.of(
             Treadmill.class,
             HeatingSystem.class,
-            LightningSystem.class,
+            LightingSystem.class,
             Door.class
     );
 
@@ -52,9 +52,16 @@ public class Granny extends HouseHoldMember {
         boolean actionSuccess = false;
         Optional<HouseholdItem> itemOpt = event.getItemToUse();
 
-        // 1. Move to the item's room if necessary
-        if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
-            moveToRoom(itemOpt.get().getRoom());
+        if (itemOpt.isPresent()) {
+            HouseholdItem item = itemOpt.get();
+            if (!isAllowedToUse(item)) {
+                log.info("    " + this.getName() + ": Can't use this item " + item.getName());
+                completeCurrentAction();
+                return;
+            }
+            if (item.getRoom() != this.currentRoom) {
+                moveToRoom(item.getRoom());
+            }
         }
 
         switch (event.getEventType()) {
@@ -83,10 +90,13 @@ public class Granny extends HouseHoldMember {
                 completeCurrentAction();
                 return;
         }
+
+        // Re-queue logic added here
         if (actionSuccess) {
             handledEvents.add(event);
         } else {
-            log.info("    " + this.getName() + ": Action failed (device busy?), skipping event " + event.getEventType());
+            log.info("    " + this.getName() + ": Action failed (device busy?), re-queuing event " + event.getEventType());
+            this.todoList.add(event);
         }
         completeCurrentAction();
     }
@@ -104,7 +114,7 @@ public class Granny extends HouseHoldMember {
             if (app instanceof HeatingSystem) {
                 this.update(new Event("COLD_FEET", app.getRoom(), 10, EventType.TEMPERATURE_LOW, Optional.of(app)));
                 return true;
-            } else if (app instanceof LightningSystem) {
+            } else if (app instanceof LightingSystem) {
                 this.update(new Event("KNITTING_TIME", app.getRoom(), 10, EventType.START_KNITTING, Optional.of(app)));
                 return true;
             }

@@ -4,7 +4,7 @@ import cz.cvut.fel.omo.smarthome.model.abstractEntities.HouseholdItem;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Sensor;
 import cz.cvut.fel.omo.smarthome.model.concreteAppliances.Blinds;
-import cz.cvut.fel.omo.smarthome.model.concreteAppliances.LightningSystem;
+import cz.cvut.fel.omo.smarthome.model.concreteAppliances.LightingSystem;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
 
@@ -40,13 +40,13 @@ public class LightSensor extends Sensor {
             // Morning light detected
             Optional<HouseholdItem> blindsOpt = findApplianceInCurrentRoom(Blinds.class);
             if (blindsOpt.isEmpty()) {
-                blindsOpt = findApplianceInCurrentRoom(LightningSystem.class);
+                blindsOpt = findApplianceInCurrentRoom(LightingSystem.class);
             }
             notifyObservers(new Event("LIGHT_BRIGHT_MORNING", this.getRoom(), 10, EventType.TIME_TO_WAKE_UP, blindsOpt));
         }
         else if (random < 0.1) {
             // Evening light detected
-            Optional<HouseholdItem> lightsOpt = findApplianceInCurrentRoom(LightningSystem.class);
+            Optional<HouseholdItem> lightsOpt = findApplianceInCurrentRoom(LightingSystem.class);
             if (lightsOpt.isPresent()) {
                 notifyObservers(new Event("LIGHT_DARK_EVENING", this.getRoom(), 10, EventType.EVENING_MODE, lightsOpt));
             }

@@ -3,7 +3,7 @@ MEMBER, Mom, Alice, 40
 APPLIANCE, fridge, MainFridge, Samsung, CoolMax
 APPLIANCE, coffeemachine, CoffeeMaker, DeLonghi, Magnifica
 APPLIANCE, heating, KitchenHeating, Siemens, HeatPro
-APPLIANCE, lightningsystem, KitchenLight, Philips, Hue
+APPLIANCE, lightingsystem, KitchenLight, Philips, Hue
 APPLIANCE, blinds, KitchenBlinds, Somfy, V1
 APPLIANCE, ventilation, KitchenFan, Sencor, SFN
 SENSOR, SmokeSensor, SmokeDetector, Basic
@@ -14,14 +14,14 @@ MEMBER, Dad, Bob, 42
 MEMBER, Pet, Rex, 5
 APPLIANCE, alarmsystem, MainAlarm, Jablotron, 100
 APPLIANCE, blinds, LivingBlinds, Somfy, V2
-APPLIANCE, lightningsystem, LivingLight, Philips, Hue
+APPLIANCE, lightingsystem, LivingLight, Philips, Hue
 APPLIANCE, heating, LivingHeating, Siemens, HeatPro
 APPLIANCE, door, GardenDoor, Hormann, Secure
 SENSOR, TemperatureInsideSensor, Thermostat, Honeywell
 SENSOR, TimeSensor, Clock, Casio
 
 ROOM, Bedroom, 20
-APPLIANCE, lightningsystem, BedroomLight, Ikea, Tradfri
+APPLIANCE, lightingsystem, BedroomLight, Ikea, Tradfri
 APPLIANCE, blinds, BedroomBlinds, Velux, Solar
 APPLIANCE, heating, BedroomHeating, Korado, Radik
 APPLIANCE, PetFeeder, Bowl1, PetSafe, SmartFeed
@@ -30,7 +30,7 @@ SENSOR, LightSensor, LightSensor, Xiaomi
 ROOM, Kids Room, 25
 MEMBER, Son, Charlie, 15
 MEMBER, Daughter, Diana, 12
-APPLIANCE, lightningsystem, KidsLight, Ikea, Smart
+APPLIANCE, lightingsystem, KidsLight, Ikea, Smart
 APPLIANCE, blinds, KidsBlinds, Velux, Manual
 APPLIANCE, heating, KidsHeating, Korado, Radik
 EQUIPMENT, dumbbells, Dumbbells, Decathlon, 5kg
@@ -38,21 +38,21 @@ EQUIPMENT, dumbbells, Dumbbells, Decathlon, 5kg
 ROOM, Bathroom, 15
 APPLIANCE, ventilation, BathFan, Cata, E100
 APPLIANCE, heating, TowelRail, Koralux, Linear
-APPLIANCE, lightningsystem, BathLight, Philips, Aqua
+APPLIANCE, lightingsystem, BathLight, Philips, Aqua
 SENSOR, HumiditySensor, Humidifier, Sonoff
 
 ROOM, Gym, 30
 MEMBER, Granny, Eve, 70
 APPLIANCE, ventilation, AC, Daikin, Comfora
-APPLIANCE, lightningsystem, GymLight, Osram, Led
+APPLIANCE, lightingsystem, GymLight, Osram, Led
 EQUIPMENT, treadmill, Treadmill, Insportline, T400
 EQUIPMENT, pullupbar, PullUpBar, Magnos, Door
-EQUIPMENT, jogamat, YogaMat, YogaDesign, Cork
+EQUIPMENT, yogamat, YogaMat, YogaDesign, Cork
 EQUIPMENT, hangboard, HangBoard, Ocun, Finger
 
 ROOM, Garden, 100
 APPLIANCE, wateringsystem, Sprinklers, Gardena, SmartSys
-APPLIANCE, lightningsystem, GardenLight, Steinel, SensorLight
+APPLIANCE, lightingsystem, GardenLight, Steinel, SensorLight
 APPLIANCE, PetFeeder, Bowl2, PetSafe, SmartFeed
 SENSOR, WindSensor, WindGauge, Eltako
 SENSOR, MoveSensor, MotionSensor, Hue
