@@ -62,7 +62,7 @@ Architektura systému je založena na **objektově orientovaném návrhu (OOP)**
 ### Koncept simulace
 Tato aplikace je **diskrétní simulace založená na krocích (ticích)**. Simulace neprobíhá "spojitě" v čase, ale v konkrétních krocích.
 * **1 Tik** představuje časovou jednotku definovanou uživatelem.
-* Je na Vás, zda 1 tik odpovídá např. 1 hodině nebo 1 dnu.
+* Je na Vás, zda 1 tik odpovídá např. 30 minutám nebo 1 hodině.
 * **Důležité:** Všechny konfigurační parametry (např. spotřeba energie, trvání simulace) musí být sladěny s Vámi zvolenou časovou jednotkou.
 
 **Tip pro ladění času:**
