@@ -37,7 +37,7 @@ public class AlarmSystem extends Appliance {
      */
     @Override
     protected void processEvent(Event event) {
-        boolean actionSuccess = false;
+        boolean actionSuccess;
 
         switch (event.getEventType()) {
             case BURGLAR_ALARM, FIRE_ALARM:
