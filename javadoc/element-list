@@ -1,4 +1,5 @@
 cz.cvut.fel.omo.smarthome
+cz.cvut.fel.omo.smarthome.exception
 cz.cvut.fel.omo.smarthome.model.abstractEntities
 cz.cvut.fel.omo.smarthome.model.builder
 cz.cvut.fel.omo.smarthome.model.concreteAppliances
