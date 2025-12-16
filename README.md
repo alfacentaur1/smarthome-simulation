@@ -62,8 +62,8 @@ Architektura systému je založena na **objektově orientovaném návrhu (OOP)**
 ### Koncept simulace
 Tato aplikace je **diskrétní simulace založená na krocích (ticích)**. Simulace neprobíhá "spojitě" v čase, ale v konkrétních krocích.
 * **1 Tik** představuje časovou jednotku definovanou uživatelem.
-* Je na Vás, zda 1 tik odpovídá 1 minutě, 15 minutám nebo 1 hodině.
-* **Důležité:** Všechny konfigurační parametry (spotřeba energie, trvání simulace) musí být sladěny s Vámi zvolenou časovou jednotkou.
+* Je na Vás, zda 1 tik odpovídá např. 1 hodině nebo 1 dnu.
+* **Důležité:** Všechny konfigurační parametry (např. spotřeba energie, trvání simulace) musí být sladěny s Vámi zvolenou časovou jednotkou.
 
 **Tip pro ladění času:**
 Pro jemné doladění časové jednotky doporučujeme po spuštění simulace zkontrolovat soubor `activity.txt`. Zde uvidíte, kolik akcí jednotliví členové domácnosti vykonali. Pokud se vám zdá, že toho stihli příliš málo nebo naopak nereálně mnoho na Vámi zamýšlený časový úsek (např. 1 den), upravte délku trvání simulace.
@@ -82,7 +82,7 @@ Spotřeba energie se počítá za jeden tik. Tyto hodnoty musíte upravit podle 
 * **Soubor:** Konkrétní třídy spotřebičů (např. `src/main/java/.../concreteAppliances/Fridge.java`, `AlarmSystem.java` atd.).
 * **Akce:** Upravte statickou konstantu (např. `private static final double ALARM_POWER_CONSUMPTION = 0.1;`).
     * *Logika:* Pokud 1 tik = 1 hodina, zadejte spotřebu zařízení v kWh. Pokud 1 tik = 1 minuta, vydělte hodinovou spotřebu 60.
-    * **Poznámka k ladění (Fine Tuning):** Mějte na paměti, že spotřebiče **Lednice (`Fridge`)** a **Alarm (`AlarmSystem`)** jsou zapnuté **nepřetržitě (24/7)**. Jejich spotřeba se tedy započítává konstantně, na rozdíl od ostatních zařízení, která spotřebovávají energii pouze při aktivním používání.
+    * **Poznámka k ladění:** Mějte na paměti, že spotřebiče **Lednice (`Fridge`)** a **Alarm (`AlarmSystem`)** jsou zapnuté **nepřetržitě (24/7)**. Jejich spotřeba se tedy započítává konstantně, na rozdíl od ostatních zařízení, která spotřebovávají energii pouze při aktivním používání.
 
 #### 3. Úsporný režim (Power Saving Threshold)
 Systém automaticky přepne spotřebiče do úsporného režimu, pokud celková spotřeba překročí určitý limit.
