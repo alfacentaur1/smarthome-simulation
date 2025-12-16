@@ -16,6 +16,7 @@ import lombok.extern.java.Log;
 public class Fridge extends Appliance {
 
     /** The base power consumption of the refrigerator motor/cooling cycle. */
+    // Modify if needed, alarm has 0.30 - note for consumption report
     private static final double FRIDGE_POWER_CONSUMPTION = 0.40;
 
     /**
