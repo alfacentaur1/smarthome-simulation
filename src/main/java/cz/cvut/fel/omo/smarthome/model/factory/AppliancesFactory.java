@@ -32,7 +32,7 @@ public class AppliancesFactory extends HouseholdItemsFactory {
             case "blinds" -> new Blinds(name, manufacturer, model, room);
             case "alarmsystem" -> new AlarmSystem(name, manufacturer, model, room);
             case "door" -> new Door(name, manufacturer, model, room);
-            case "lightningsystem" -> new LightningSystem(name, manufacturer, model, room);
+            case "lightingsystem" -> new LightingSystem(name, manufacturer, model, room);
             case "petfeeder" -> new PetFeeder(name, manufacturer, model, room);
             case "ventilation" -> new Ventilation(name, manufacturer, model, room);
             case "wateringsystem" -> new WateringSystem(name, manufacturer, model, room);

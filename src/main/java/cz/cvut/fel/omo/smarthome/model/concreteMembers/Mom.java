@@ -53,9 +53,18 @@ public class Mom extends HouseHoldMember {
         boolean actionSuccess = false;
         Optional<HouseholdItem> itemOpt = event.getItemToUse();
 
-        // 1. Move to the item's room if necessary
-        if (itemOpt.isPresent() && itemOpt.get().getRoom() != this.currentRoom) {
-            moveToRoom(itemOpt.get().getRoom());
+        // Check for allowed items
+        if (itemOpt.isPresent()) {
+            HouseholdItem item = itemOpt.get();
+            if (!isAllowedToUse(item)) {
+                log.info("    " + this.getName() + ": Can't use this item " + item.getName());
+                completeCurrentAction();
+                return;
+            }
+            // Move to the item's room if necessary (only if allowed).
+            if (item.getRoom() != this.currentRoom) {
+                moveToRoom(item.getRoom());
+            }
         }
 
         switch (event.getEventType()) {
@@ -84,10 +93,13 @@ public class Mom extends HouseHoldMember {
                 completeCurrentAction();
                 return;
         }
+
+        // Re-queue logic
         if (actionSuccess) {
             handledEvents.add(event);
         } else {
-            log.info("    " + this.getName() + ": Action failed (device busy?), skipping event " + event.getEventType());
+            log.info("    " + this.getName() + ": Action failed (device busy?), re-queuing event " + event.getEventType());
+            this.todoList.add(event);
         }
         completeCurrentAction();
     }

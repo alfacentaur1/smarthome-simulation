@@ -14,8 +14,8 @@ import lombok.extern.java.Log;
  */
 @Log
 public class StartSimulation {
-    private static int ticks = 50;
-    private static String fileName = "config.txt";
+    private static final int ticks = 50;
+    private static final String fileName = "config.txt";
 
     public static void main(String[] args) {
 
