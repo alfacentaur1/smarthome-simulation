@@ -37,9 +37,9 @@ public class ConsumptionVisitor implements Report, ConsumptionVisitorInterface {
             writer.println("=== Consumption Report ===");
             for (String applianceName : consumptionByAppliance.keySet()) {
                 double consumption = consumptionByAppliance.get(applianceName);
-                writer.println("Appliance: " + applianceName + " - Consumption: " + consumption + " kWh");
+                writer.println("Appliance: " + applianceName + " - Consumption: " + String.format("%.2f", consumption) + " kWh");
             }
-            writer.println("Total Electricity Consumption: " + totalElectricity + " kWh");
+            writer.println("Total Electricity Consumption: " + String.format("%.2f", totalElectricity) + " kWh");
         }catch(Exception e){
             e.printStackTrace();
         }
