@@ -2,21 +2,20 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
+import cz.cvut.fel.omo.smarthome.model.state.ApplianceAlwaysOnState;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import lombok.extern.java.Log;
 
 /**
  * Represents a concrete Fridge (Refrigerator) appliance in the smart home.
  * <p>
- * Unlike many other appliances, the Fridge is assumed to be constantly running
- * to maintain temperature and its primary interaction is continuous power consumption
- * rather than reaction to specific external events.
+ * This appliance uses {@link ApplianceAlwaysOnState} to ensure it stays active
+ * and consumes power continuously without transitioning to an OFF state.
  */
 @Log
 public class Fridge extends Appliance {
 
     /** The base power consumption of the refrigerator motor/cooling cycle. */
-    // Modify if needed, alarm has 0.30 - note for consumption report
     private static final double FRIDGE_POWER_CONSUMPTION = 0.40;
 
     /**
@@ -29,26 +28,37 @@ public class Fridge extends Appliance {
      */
     public Fridge(String name, String manufacturer, String model, Room room) {
         super(name, manufacturer, model, room, FRIDGE_POWER_CONSUMPTION);
-        // Fridges typically run 24/7, so we can ensure they start in the ON state
-        this.turnOn();
+        // Fridges run 24/7, so we set the state to AlwaysOn immediately
+        this.setState(new ApplianceAlwaysOnState());
     }
 
     /**
      * Processes events relevant to the Fridge.
      * <p>
-     * In this basic implementation, the Fridge does not react to external events
-     * (like wake-up time or alarms) and simply completes the current action immediately.
-     * Its primary function (cooling and power consumption) is handled by the {@code updateSimulationTick()}
-     * method in the abstract {@code Appliance} class, which is called continuously.
+     * For a Fridge, events are typically just acknowledged or logged as it
+     * maintains its operation regardless of external triggers.
      *
-     * @param event The event to process (currently ignored).
+     * @param event The event to process.
      */
     @Override
     protected void processEvent(Event event) {
-        // Since the Fridge primarily runs continuously and doesn't react to most events,
-        // we just mark the current action as complete (in case an external system sends it an event).
+        log.info(getName() + " acknowledging event: " + event.getEventType());
+        // Since it's always on, it just marks the interaction as complete
         completeCurrentAction();
     }
 
+    /**
+     * Updates consumption but ignores Power Saving Mode threshold.
+     * Refrigerator must maintain a constant temperature 24/7.
+     */
+    @Override
+    public void updatePowerUsageAndLifetime() {
+        double currentConsumption = getPowerConsumption();
 
+        // Add the constant consumption based on the 0.40 kWh setting
+        setTotalEnergyConsumed(getTotalEnergyConsumed() + currentConsumption);
+
+        // Decrease usage lifetime if wear and tear is simulated
+        decreaseUsageLifetime();
+    }
 }
