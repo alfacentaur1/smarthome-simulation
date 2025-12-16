@@ -16,7 +16,7 @@ public interface MemberActions {
      * Executes the necessary logic for the member during each simulation tick.
      * This usually involves checking the to-do list and processing pending tasks.
      */
-    public void updateSimulationTick();
+    void updateSimulationTick();
 
     /**
      * Attempts to generate a spontaneous new event based on the member's current state
@@ -24,6 +24,6 @@ public interface MemberActions {
      *
      * @return An {@code Optional} containing the generated event, or empty if no event is generated this tick.
      */
-    public Optional<Event> generateEvent();
+    Optional<Event> generateEvent();
 
 }

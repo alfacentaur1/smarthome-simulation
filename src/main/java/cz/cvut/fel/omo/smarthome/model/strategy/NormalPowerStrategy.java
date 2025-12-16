@@ -2,7 +2,6 @@ package cz.cvut.fel.omo.smarthome.model.strategy;
 
 import lombok.extern.java.Log;
 
-import java.util.Random;
 
 /**
  * Concrete implementation of {@link PowerConsumptionStrategy} representing normal operating consumption.
@@ -10,7 +9,6 @@ import java.util.Random;
  */
 @Log
 public class NormalPowerStrategy implements PowerConsumptionStrategy {
-    private final Random random = new Random();
 
     /**
      * Calculates the consumption, which is the base consumption.

@@ -43,7 +43,7 @@ public class TimeSensor extends Sensor {
             notifyObservers(new Event("TIME_MORNING", this.getRoom(), 10, EventType.TIME_TO_WAKE_UP, itemOpt));
         }
         else if (random < 0.15) {
-            // Evening/night time
+            // Evening/nighttime
             Optional<HouseholdItem> itemOpt = findApplianceInCurrentRoom(Door.class);
             notifyObservers(new Event("TIME_EVENING", this.getRoom(), 10, EventType.EVENING_MODE, itemOpt));
         }

@@ -51,10 +51,8 @@ public class ActivityReportVisitor implements Report, ActivityReportVisitorInter
     @Override
     public void visit(HouseHoldMember member) {
         for (Event event : member.getHandledEvents()) {
-            event.getItemToUse().ifPresent(item -> {
-                stats.computeIfAbsent(member.getName(), k -> new PersonStats())
-                        .recordDeviceUsage(item.getName());
-            });
+            event.getItemToUse().ifPresent(item -> stats.computeIfAbsent(member.getName(), k -> new PersonStats())
+                    .recordDeviceUsage(item.getName()));
         }
     }
 

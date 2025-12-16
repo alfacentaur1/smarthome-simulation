@@ -13,7 +13,7 @@ import java.io.IOException;
  */
 public class HouseConfigVisitor implements Report, HouseConfigVisitorInterface {
 
-    private StringBuilder output = new StringBuilder();
+    private final StringBuilder output = new StringBuilder();
 
     /**
      * Initializes the visitor and starts the report header.
