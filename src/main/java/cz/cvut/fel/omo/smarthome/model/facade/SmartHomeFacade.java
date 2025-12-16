@@ -16,6 +16,7 @@ import lombok.extern.java.Log;
 
 import java.util.Optional;
 import java.util.Random;
+import java.util.stream.Stream;
 
 /**
  * Facade pattern implementation that simplifies the interaction with the complex smart home system.
@@ -163,17 +164,10 @@ public class SmartHomeFacade {
      * @param event The critical {@link Event} to broadcast.
      */
     private void broadcastEvent(Event event) {
-        house.getAllAppliances().stream()
-                .filter(a -> a instanceof AlarmSystem)
-                .forEach(alarm -> (alarm).update(event));
-
-        for (HouseHoldMember member : house.getAllMembers()) {
-            member.update(event);
-        }
-
-        for (Sensor sensor : house.getAllSensors()) {
-            sensor.notifyObservers(event);
-        }
+        Stream.concat(
+                house.getAllAppliances().stream(),
+                house.getAllMembers().stream()
+        ).forEach(observer -> observer.update(event));
     }
 
     /**
