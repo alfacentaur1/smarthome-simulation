@@ -44,6 +44,7 @@ public class SmartHomeFacade {
     /**
      * Runs the main simulation loop for a specified number of ticks.
      * The loop randomly triggers sensor events, member actions, or rare global emergency events.
+     * We don't want to overwhelm the simulation with too many events at once - there is a logical gap of 20%
      *
      * @param maxTicks The maximum number of simulation steps to execute.
      */

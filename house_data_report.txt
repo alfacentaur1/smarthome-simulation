@@ -29,7 +29,6 @@ Room: Bedroom
 
 Room: Kids Room
   Member: Diana
-  Member: Bob
   Appliance: KidsLight
   Appliance: KidsBlinds
   Appliance: KidsHeating
@@ -44,7 +43,6 @@ Room: Bathroom
 
 Room: Gym
   Member: Eve
-  Member: Alice
   Appliance: AC
   Appliance: GymLight
   Equipment: Treadmill
@@ -53,6 +51,8 @@ Room: Gym
   Equipment: HangBoard
 
 Room: Garden
+  Member: Alice
+  Member: Bob
   Appliance: Sprinklers
   Appliance: GardenLight
   Appliance: Bowl2

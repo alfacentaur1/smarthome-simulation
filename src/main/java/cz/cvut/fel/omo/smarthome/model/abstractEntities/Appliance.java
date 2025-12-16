@@ -93,6 +93,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
             log.info("    APPLIANCE (" + getName() + "): Busy. Adding to to-do list.");
             this.todoList.add(event);
         } else {
+            this.setUsedThisTick(true);
             log.info("    APPLIANCE (" + getName() + "): Free. Processing event now.");
             processEvent(event);
         }

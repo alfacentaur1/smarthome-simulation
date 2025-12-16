@@ -28,6 +28,8 @@ public class Fridge extends Appliance {
      */
     public Fridge(String name, String manufacturer, String model, Room room) {
         super(name, manufacturer, model, room, FRIDGE_POWER_CONSUMPTION);
+        // Fridges typically run 24/7, so we can ensure they start in the ON state
+        this.turnOn();
     }
 
     /**
