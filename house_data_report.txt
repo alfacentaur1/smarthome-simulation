@@ -10,7 +10,6 @@ Room: Kitchen
   Appliance: KitchenFan
   Sensor: SmokeDetector
   Sensor: Clock2
-  Sensor: s
 
 Room: Living Room
   Member: Bob

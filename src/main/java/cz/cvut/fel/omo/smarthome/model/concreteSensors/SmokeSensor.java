@@ -36,7 +36,7 @@ public class SmokeSensor extends Sensor {
         if (smokeDetected) {
             System.out.println("SENSOR: Smoke detected by " + getName());
             // High priority (1) ensures it is handled quickly
-            Event fireEvent = new Event("FIRE_ALARM", getRoom(), 1, EventType.FIRE_ALARM, Optional.empty());
+            Event fireEvent = new Event("FIRE_ALARM", getRoom(), 30, EventType.FIRE_ALARM, Optional.empty());
             notifyObservers(fireEvent);
         }
     }

@@ -37,7 +37,7 @@ public class MoveSensor extends Sensor {
         double x = rand.nextDouble();
         if (x < 0.0001) {
             Optional<HouseholdItem> alarmOpt = findApplianceInCurrentRoom(AlarmSystem.class);
-            notifyObservers(new Event("MOVEMENT_BURGLAR", this.getRoom(), 10, EventType.BURGLAR_ALARM, alarmOpt));
+            notifyObservers(new Event("MOVEMENT_BURGLAR", this.getRoom(), 25, EventType.BURGLAR_ALARM, alarmOpt));
         }
     }
 }
