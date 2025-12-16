@@ -14,6 +14,7 @@ import lombok.extern.java.Log;
 public class AlarmSystem extends Appliance {
 
     /** The base power consumption of the alarm system (e.g., in standby mode). */
+    // Modify if needed, fridge has 0.40 - note for consumption report
     private static final double ALARM_POWER_CONSUMPTION = 0.30;
 
     /**
