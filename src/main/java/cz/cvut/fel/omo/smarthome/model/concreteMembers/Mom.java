@@ -82,8 +82,7 @@ public class Mom extends HouseHoldMember {
                 }
                 break;
 
-            case FIRE_ALARM:
-            case BURGLAR_ALARM:
+            case FIRE_ALARM, BURGLAR_ALARM:
                 // Emergency: move to the source room
                 this.moveToRoom(event.getRoom());
                 actionSuccess = true;

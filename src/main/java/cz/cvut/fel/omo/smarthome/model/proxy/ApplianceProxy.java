@@ -46,7 +46,7 @@ public class ApplianceProxy implements ApplianceInterface {
 
         //check if it broke during use
         if (appliance.isBroken()) {
-            System.out.println("PROXY: " + appliance.getName() + " broke! Notifying Dad immediately.");
+            log.info("PROXY: " + appliance.getName() + " broke! Notifying Dad immediately.");
             notifyDadForRepair();
         }
     }

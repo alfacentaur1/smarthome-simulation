@@ -43,8 +43,7 @@ public class AlarmSystem extends Appliance {
         boolean actionSuccess = false;
 
         switch (event.getEventType()) {
-            case BURGLAR_ALARM:
-            case FIRE_ALARM:
+            case BURGLAR_ALARM, FIRE_ALARM:
                 // Alarm systems must react immediately, so we use the instant action proxy
                 log.info(getName() + " is handling critical event: " + event.getEventType());
                 actionSuccess = this.performInstantAction();
