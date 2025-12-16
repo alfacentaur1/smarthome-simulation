@@ -2,8 +2,11 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import lombok.extern.java.Log;
+
+import java.util.Objects;
 
 /**
  * Represents a concrete Pet Feeder appliance in the smart home.
@@ -41,14 +44,10 @@ public class PetFeeder extends Appliance {
     protected void processEvent(Event event) {
         boolean actionSuccess = false;
 
-        switch (event.getEventType()) {
-            case PET_NEEDS_FOOD:
-                log.info(getName() + " detected pet needs food. Dispensing portion instantly.");
-                actionSuccess = this.performInstantAction();
-                break;
-            default:
-                // Ignore other events
-                break;
+        // Ignore other events
+        if (Objects.requireNonNull(event.getEventType()) == EventType.PET_NEEDS_FOOD) {
+            log.info(getName() + " detected pet needs food. Dispensing portion instantly.");
+            actionSuccess = this.performInstantAction();
         }
 
         // Handle success/failure logging and queuing

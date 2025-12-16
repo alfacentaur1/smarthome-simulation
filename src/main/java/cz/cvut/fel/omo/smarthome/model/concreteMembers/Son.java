@@ -71,9 +71,7 @@ public class Son extends HouseHoldMember {
         }
 
         switch (event.getEventType()) {
-            case STUDY:
-            case SHOWERING:
-            case HUNGER:
+            case STUDY, SHOWERING, HUNGER:
                 // Use functional appliances (Coffee, Ventilation, Fridge)
                 if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance)
                     actionSuccess = this.useAppliance((Appliance) itemOpt.get());
@@ -86,8 +84,7 @@ public class Son extends HouseHoldMember {
                 }
                 break;
 
-            case FIRE_ALARM:
-            case BURGLAR_ALARM:
+            case FIRE_ALARM,BURGLAR_ALARM:
                 // Emergency: move to the source room
                 this.moveToRoom(event.getRoom());
                 actionSuccess = true;

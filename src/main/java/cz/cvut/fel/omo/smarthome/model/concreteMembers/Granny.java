@@ -65,8 +65,7 @@ public class Granny extends HouseHoldMember {
         }
 
         switch (event.getEventType()) {
-            case TEMPERATURE_LOW:
-            case START_KNITTING:
+            case TEMPERATURE_LOW, START_KNITTING:
                 // Use appliances for comfort (HeatingSystem, LightningSystem)
                 if (itemOpt.isPresent() && itemOpt.get() instanceof Appliance)
                     actionSuccess = this.useAppliance((Appliance) itemOpt.get());
@@ -79,8 +78,7 @@ public class Granny extends HouseHoldMember {
                 }
                 break;
 
-            case FIRE_ALARM:
-            case BURGLAR_ALARM:
+            case FIRE_ALARM, BURGLAR_ALARM:
                 // Emergency: move to the source room
                 this.moveToRoom(event.getRoom());
                 actionSuccess = true;

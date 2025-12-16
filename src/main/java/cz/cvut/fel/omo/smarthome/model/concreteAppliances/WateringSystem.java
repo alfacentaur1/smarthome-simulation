@@ -2,8 +2,11 @@ package cz.cvut.fel.omo.smarthome.model.concreteAppliances;
 
 import cz.cvut.fel.omo.smarthome.model.abstractEntities.Appliance;
 import cz.cvut.fel.omo.smarthome.model.eventLogic.Event;
+import cz.cvut.fel.omo.smarthome.model.eventLogic.EventType;
 import cz.cvut.fel.omo.smarthome.simulation.Room;
 import lombok.extern.java.Log;
+
+import java.util.Objects;
 
 /**
  * Represents a concrete Smart Watering System appliance (e.g., automated sprinkler controller or drip irrigation)
@@ -43,14 +46,10 @@ public class WateringSystem extends Appliance {
     protected void processEvent(Event event) {
         boolean actionSuccess = false;
 
-        switch (event.getEventType()) {
-            case LOW_HUMIDITY_DETECTED:
-                log.info(getName() + " detected low humidity/dry soil. Turning ON watering.");
-                actionSuccess = this.turnOnState();
-                break;
-            default:
-                // Other events are ignored
-                break;
+        // Other events are ignored
+        if (Objects.requireNonNull(event.getEventType()) == EventType.LOW_HUMIDITY_DETECTED) {
+            log.info(getName() + " detected low humidity/dry soil. Turning ON watering.");
+            actionSuccess = this.turnOnState();
         }
 
         // Handle success/failure logging and queuing

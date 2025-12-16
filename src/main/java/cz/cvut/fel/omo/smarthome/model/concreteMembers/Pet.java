@@ -96,15 +96,14 @@ public class Pet extends HouseHoldMember {
     @Override
     protected boolean tryAppliance() {
         for (HouseholdItem item : this.house.getAllHouseholdItems()) {
-            if (item instanceof PetFeeder && item instanceof Appliance appliance && !appliance.isWasUsedThisTick()) { //changed before visitor
-                if (appliance.isAvailable()) {
+            if (item instanceof PetFeeder && item instanceof Appliance appliance && !appliance.isWasUsedThisTick() && appliance.isAvailable()) {
                     if (appliance.isOff()) {
                         appliance.turnOn();
                     }
                     this.update(new Event("YUMMY", appliance.getRoom(), 10, EventType.PET_NEEDS_FOOD, Optional.of(item)));
                     return true;
                 }
-            }
+
         }
         return false;
     }
