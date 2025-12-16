@@ -73,22 +73,22 @@ Chcete-li simulaci přizpůsobit vašemu konkrétnímu scénáři, budete muset 
 
 #### 1. Změna délky simulace
 Chcete-li změnit, jak dlouho simulace běží, upravte hlavní smyčku simulace.
-* **Soubor:** `src/main/java/.../simulation/StartSimulation.java`.
-* **Akce:** Změňte podmínku smyčky (např. `for (int i = 0; i < 100; i++)`).
+* **Soubor:** `src/main/java/.../smarthome/StartSimulation.java`.
+* **Akce:** Změňte proměnnou TICKS (např. `private static final int TICKS = 50;`).
     * *Příklad:* Pokud se rozhodnete, že 1 tik = 1 hodina a chcete simulovat týden, nastavte smyčku na `24 * 7 = 168` tiků.
 
 #### 2. Úprava spotřeby energie
 Spotřeba energie se počítá za jeden tik. Tyto hodnoty musíte upravit podle toho, co pro vás "1 tik" představuje.
 * **Soubor:** Konkrétní třídy spotřebičů (např. `src/main/java/.../concreteAppliances/Fridge.java`, `AlarmSystem.java` atd.).
-* **Akce:** Upravte statickou konstantu (např. `ALARM_POWER_CONSUMPTION`).
+* **Akce:** Upravte statickou konstantu (např. `private static final double ALARM_POWER_CONSUMPTION = 0.1;`).
     * *Logika:* Pokud 1 tik = 1 hodina, zadejte spotřebu zařízení v kWh. Pokud 1 tik = 1 minuta, vydělte hodinovou spotřebu 60.
-    * **Poznámka k ladění (Fine Tuning):** Mějte na paměti, že spotřebiče typu **Lednice (`Fridge`)** a **Alarm (`AlarmSystem`)** jsou zapnuté **nepřetržitě (24/7)**. Jejich spotřeba se tedy započítává v každém tiku simulace, na rozdíl od ostatních zařízení, která spotřebovávají energii pouze při aktivním používání.
+    * **Poznámka k ladění (Fine Tuning):** Mějte na paměti, že spotřebiče **Lednice (`Fridge`)** a **Alarm (`AlarmSystem`)** jsou zapnuté **nepřetržitě (24/7)**. Jejich spotřeba se tedy započítává konstantně, na rozdíl od ostatních zařízení, která spotřebovávají energii pouze při aktivním používání.
 
-#### 3. Práh úspory energie (Power Saving Threshold)
+#### 3. Úsporný režim (Power Saving Threshold)
 Systém automaticky přepne spotřebiče do úsporného režimu, pokud celková spotřeba překročí určitý limit.
 * **Soubor:** `src/main/java/.../abstractEntities/Appliance.java`
 * **Akce:** Upravte `private static final int POWER_SAVING_THRESHOLD = 25;`.
-    * Upravte tuto hodnotu tak, aby odpovídala měřítku vaší simulace (např. zvyšte ji, pokud simulujete velké sídlo se spotřebiči s vysokou spotřebou).
+    * Upravte tuto hodnotu tak, aby odpovídala měřítku vaší simulace (např. pokud simulujete velké sídlo se spotřebiči s vysokou spotřebou).
 
 ### Průvodce konfiguračním souborem (`config.txt`)
 Simulace načítá strukturu domu ze souboru `config.txt`. Soubor používá formát podobný CSV. Níže jsou uvedena podporovaná klíčová slova a jejich povinné parametry.
@@ -97,7 +97,7 @@ Simulace načítá strukturu domu ze souboru `config.txt`. Soubor používá for
 * Každý řádek představuje jednu entitu.
 * Parametry jsou odděleny čárkami `,`.
 * Entity jsou přidány do naposledy definované místnosti (`ROOM`).
-* **Unikátní názvy:** Dvě entity (ať už jde o spotřebiče, místnosti nebo osoby) **nesmí mít stejný název**. Názvy musí být v rámci celého domu unikátní, aby nedocházelo ke kolizím v reportech a vyhledávání.
+* **Unikátní názvy:** Dvě entity (ať už jde o spotřebiče, místnosti nebo osoby) **nesmí mít stejný název**. Názvy musí být v rámci celého domu unikátní, aby nedocházelo ke kolizím v reportech.
 
 **Klíčová slova:**
 
@@ -105,7 +105,7 @@ Simulace načítá strukturu domu ze souboru `config.txt`. Soubor používá for
     * Definuje nový kontext místnosti. Všechny následující položky jsou umístěny zde, dokud není definována nová ROOM.
     * Formát: `ROOM, [Název místnosti], [Velikost v metrech čtverčních]`
     * *Příklad:* `ROOM, Kitchen, 25`
-    * **Důležité:** Pro správnou funkčnost globálních událostí (jako je požár nebo vloupání) musí konfigurace obsahovat místnosti s názvy **`Garden`** (Zahrada) a **`Living Room`** (Obývák). Tyto místnosti slouží jako výchozí body pro generování těchto událostí.
+    * **Důležité:** Pro správnou funkčnost globálních událostí (požár nebo vloupání) musí konfigurace obsahovat místnosti s názvy **`Garden`** (Zahrada) a **`Living Room`** (Obývák).
 
 2.  **MEMBER (Člen domácnosti)**
     * Přidá osobu nebo zvíře do místnosti.
@@ -116,7 +116,7 @@ Simulace načítá strukturu domu ze souboru `config.txt`. Soubor používá for
 3.  **APPLIANCE (Spotřebič)**
     * Přidá elektrický spotřebič.
     * Formát: `APPLIANCE, [Typ], [Název], [Výrobce], [Model]`
-    * *Podporované typy:* `fridge`, `heating`, `coffeemachine`, `blinds`, `alarmsystem`, `door`, `lightningsystem`, `petfeeder`, `ventilation`, `wateringsystem`.
+    * *Podporované typy:* `fridge`, `heating`, `coffeemachine`, `blinds`, `alarmsystem`, `door`, `lightingsystem`, `petfeeder`, `ventilation`, `wateringsystem`.
     * *Příklad:* `APPLIANCE, fridge, MainFridge, Samsung, CoolMax`
 
 4.  **SENSOR (Senzor)**
@@ -126,15 +126,7 @@ Simulace načítá strukturu domu ze souboru `config.txt`. Soubor používá for
     * *Příklad:* `SENSOR, SmokeSensor, SmokeDetector, Basic`
 
 5.  **EQUIPMENT (Vybavení)**
-    * Přidá sportovní vybavení (neelektrické).
-    * Formát: `EQUIPMENT, [Typ], [Název], [Výrobce], [SpecifickýParametr]`
-    * *Podporované typy:* `dumbbells`, `treadmill`, `pullupbar`, `jogamat`, `hangboard`.
-    * *Příklad:* `EQUIPMENT, dumbbells, Dumbbells, Decathlon, 5kg`
-    *   *Podporované typy:* `SmokeSensor`, `TimeSensor`, `TemperatureInsideSensor`, `LightSensor`, `HumiditySensor`, `WindSensor`, `MoveSensor`.
-    *   *Příklad:* `SENSOR, SmokeSensor, SmokeDetector, Basic`
-
-5.  **EQUIPMENT (Vybavení)**
     *   Přidá sportovní vybavení (neelektrické).
     *   Formát: `EQUIPMENT, [Typ], [Název], [Výrobce], [SpecifickýParametr]`
-    *   *Podporované typy:* `dumbbells`, `treadmill`, `pullupbar`, `jogamat`, `hangboard`.
+    *   *Podporované typy:* `dumbbells`, `treadmill`, `pullupbar`, `yogamat`, `hangboard`.
     *   *Příklad:* `EQUIPMENT, dumbbells, Dumbbells, Decathlon, 5kg`
