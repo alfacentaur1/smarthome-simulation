@@ -153,9 +153,7 @@ public class SmartHomeFacade {
                 );
                 broadcastEvent(event);
             }
-            default -> {
-                log.info("Bad global event id");
-            }
+            default -> log.info("Bad global event id");
         }
     }
 

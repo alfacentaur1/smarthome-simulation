@@ -10,7 +10,7 @@ import lombok.Getter;
 @Getter
 public class Simulation {
     private House house;
-    private SmartHomeFacade facade;
+    private final SmartHomeFacade facade;
 
     /**
      * Constructs the simulation, loading house configuration from a file and initializing the facade.

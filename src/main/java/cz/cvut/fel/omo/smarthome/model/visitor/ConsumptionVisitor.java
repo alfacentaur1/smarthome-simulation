@@ -13,7 +13,7 @@ import java.util.Map;
  * Implements the {@link ConsumptionVisitorInterface} and {@link Report} interfaces.
  */
 public class ConsumptionVisitor implements Report, ConsumptionVisitorInterface {
-    private Map<String, Double> consumptionByAppliance = new HashMap<>();
+    private final Map<String, Double> consumptionByAppliance = new HashMap<>();
     private double totalElectricity = 0;
 
     /**

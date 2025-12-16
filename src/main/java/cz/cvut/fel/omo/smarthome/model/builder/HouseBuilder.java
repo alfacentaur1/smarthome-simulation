@@ -11,7 +11,6 @@ import cz.cvut.fel.omo.smarthome.simulation.House;
  * Builder class for constructing {@link House} objects using the Builder design pattern.
  * This class provides a fluent interface (method chaining) and maintains contextual state
  * (the currently active room) to simplify the setup of the house structure and its contents.
- *
 
  [Image of the Builder design pattern diagram]
 
