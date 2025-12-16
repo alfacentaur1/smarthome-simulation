@@ -127,6 +127,6 @@ Simulace načítá strukturu domu ze souboru `config.txt`. Soubor používá for
 
 5.  **EQUIPMENT (Vybavení)**
     *   Přidá sportovní vybavení (neelektrické).
-    *   Formát: `EQUIPMENT, [Typ], [Název], [Výrobce], [SpecifickýParametr]`
+    *   Formát: `EQUIPMENT, [Typ], [Název], [Výrobce], [Model]`
     *   *Podporované typy:* `dumbbells`, `treadmill`, `pullupbar`, `yogamat`, `hangboard`.
     *   *Příklad:* `EQUIPMENT, dumbbells, Dumbbells, Decathlon, 5kg`
