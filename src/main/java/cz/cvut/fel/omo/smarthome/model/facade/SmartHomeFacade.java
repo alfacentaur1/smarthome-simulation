@@ -159,7 +159,7 @@ public class SmartHomeFacade {
     }
 
     /**
-     * Broadcasts a critical event to all relevant observers: AlarmSystems, all HouseholdMembers, and all Sensors.
+     * Broadcasts a critical event to all relevant observers
      *
      * @param event The critical {@link Event} to broadcast.
      */
