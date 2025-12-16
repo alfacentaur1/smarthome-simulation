@@ -14,14 +14,14 @@ import lombok.extern.java.Log;
  */
 @Log
 public class StartSimulation {
-    private static final int ticks = 50;
-    private static final String fileName = "config.txt";
+    private static final int TICKS = 50;
+    private static final String FILE_NAME = "config.txt";
 
     public static void main(String[] args) {
 
         // 3. Run Simulation
         log.info(">> Starting Simulation...");
-        Simulation simulation = new Simulation(fileName);
+        Simulation simulation = new Simulation(FILE_NAME);
         House house = simulation.getHouse();
 
         // A. Configuration Report
@@ -29,7 +29,7 @@ public class StartSimulation {
         house.accept(configVisitor);
         configVisitor.getReport();
 
-        simulation.run(ticks);
+        simulation.run(TICKS);
         log.info(">> Simulation Finished.");
 
         // 4. Generate Reports using Visitors
