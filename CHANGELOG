@@ -39,3 +39,9 @@
  
  15.12.
  -- added javadoc
+
+ 16.12.
+ -- fix for facade pattern
+ -- fixed parsing errors in config file
+ -- fixed state pattern issues
+ -- fixed visitor pattern issues
