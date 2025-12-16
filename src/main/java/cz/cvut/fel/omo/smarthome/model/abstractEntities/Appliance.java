@@ -58,7 +58,7 @@ public abstract class Appliance extends HouseholdItem implements ApplianceInterf
      * @param room             The room location.
      * @param powerConsumption The base power consumption (kW/tick).
      */
-    public Appliance(String name, String manufacturer, String model, Room room, double powerConsumption) {
+    protected Appliance(String name, String manufacturer, String model, Room room, double powerConsumption) {
         super(name, manufacturer, model, room);
         this.handledEvents = new ArrayList<>();
         this.todoList = new PriorityQueue<>();

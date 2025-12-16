@@ -13,17 +13,11 @@ import java.util.Optional;
  * It acts as the root {@link Element} for the Visitor pattern, containing and propagating
  * visitors to all rooms and their contents.
  */
+@Getter
 public class House implements Element {
-    private String name;
-    private String location;
-    /**
-     * -- GETTER --
-     *  Returns the list of all rooms in the house.
-     *
-     * @return List of Room objects.
-     */
-    @Getter
-    private List<Room> rooms = new ArrayList<>();
+    private final String name;
+    private final String location;
+    private final List<Room> rooms = new ArrayList<>();
 
     /**
      * Constructs a new House.
