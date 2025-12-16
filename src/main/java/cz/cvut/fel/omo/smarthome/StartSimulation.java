@@ -23,16 +23,17 @@ public class StartSimulation {
         log.info(">> Starting Simulation...");
         Simulation simulation = new Simulation(fileName);
         House house = simulation.getHouse();
-        simulation.run(ticks);
-        log.info(">> Simulation Finished.");
-
-        // 4. Generate Reports using Visitors
-        log.info(">> Generating Reports...");
 
         // A. Configuration Report
         HouseConfigVisitor configVisitor = new HouseConfigVisitor();
         house.accept(configVisitor);
         configVisitor.getReport();
+
+        simulation.run(ticks);
+        log.info(">> Simulation Finished.");
+
+        // 4. Generate Reports using Visitors
+        log.info(">> Generating Reports...");
 
         // B. Event Report
         EventVisitor eventVisitor = new EventVisitor();
